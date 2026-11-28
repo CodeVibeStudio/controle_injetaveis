@@ -24,6 +24,7 @@ import 'utils/calculadora_reconstituicao_ecra.dart';
 import 'utils/simulador_ciclos_ecra.dart';
 import 'utils/lab_exams_engine.dart';
 import 'utils/evolucao_clinica_ecra.dart';
+import 'features/peptidedb/screens/peptidedb_base_ecra.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -1723,13 +1724,14 @@ class _DashboardEcraState extends State<DashboardEcra> {
   }
 
   Widget _buildCardExames() {
+    const corCiano = Color(0xFF06B6D4);
     return Card(
       color: AppColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
           color: agendamentoAtivo != null
-              ? AppColors.border
+              ? corCiano.withValues(alpha: 0.45)
               : (diasParaExame <= 0
                     ? AppColors.error.withValues(alpha: 0.6)
                     : (diasParaExame <= 15
@@ -1750,7 +1752,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
                       ? Icons.event_available_rounded
                       : Icons.biotech_rounded,
                   color: agendamentoAtivo != null
-                      ? AppColors.primary
+                      ? corCiano
                       : (diasParaExame <= 0
                             ? AppColors.error
                             : (diasParaExame <= 15
@@ -2162,18 +2164,24 @@ class _DashboardEcraState extends State<DashboardEcra> {
                               color: AppColors.surface,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
-                                side: const BorderSide(color: AppColors.border),
+                                side: BorderSide(
+                                  color: AppColors.success.withValues(
+                                    alpha: 0.45,
+                                  ),
+                                ),
                               ),
                               child: ListTile(
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 18,
                                   vertical: 8,
                                 ),
-                                leading: const CircleAvatar(
-                                  backgroundColor: AppColors.navPillActive,
-                                  child: Icon(
+                                leading: CircleAvatar(
+                                  backgroundColor: AppColors.success.withValues(
+                                    alpha: 0.14,
+                                  ),
+                                  child: const Icon(
                                     Icons.analytics_rounded,
-                                    color: AppColors.primary,
+                                    color: AppColors.success,
                                   ),
                                 ),
                                 title: Text(
@@ -2192,13 +2200,63 @@ class _DashboardEcraState extends State<DashboardEcra> {
                                 ),
                                 trailing: const Icon(
                                   Icons.chevron_right_rounded,
-                                  color: AppColors.primary,
+                                  color: AppColors.success,
                                 ),
                                 onTap: () => Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) =>
                                         const EvolucaoClinicaEcra(),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Card(
+                              color: AppColors.surface,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                side: BorderSide(
+                                  color: const Color(0xFF8B5CF6)
+                                      .withValues(alpha: 0.5),
+                                ),
+                              ),
+                              child: ListTile(
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 8,
+                                ),
+                                leading: CircleAvatar(
+                                  backgroundColor: const Color(0xFF8B5CF6)
+                                      .withValues(alpha: 0.16),
+                                  child: const Icon(
+                                    Icons.menu_book_rounded,
+                                    color: Color(0xFFA78BFA),
+                                  ),
+                                ),
+                                title: const Text(
+                                  'PeptideDB BR',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                                subtitle: const Text(
+                                  'Base clínica de 117 compostos, misturas e assistente IA.',
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                  color: Color(0xFFA78BFA),
+                                ),
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        const PeptideDbBaseEcra(),
                                   ),
                                 ),
                               ),
@@ -2570,11 +2628,11 @@ class _SetupEcraState extends State<SetupEcra> {
               const SizedBox(height: 24),
 
               Card(
-                color: AppColors.surfaceHighlight,
+                color: AppColors.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
-                  side: const BorderSide(
-                    color: AppColors.borderHighlight,
+                  side: BorderSide(
+                    color: const Color(0xFF06B6D4).withValues(alpha: 0.45),
                     width: 1,
                   ),
                 ),
@@ -2583,11 +2641,12 @@ class _SetupEcraState extends State<SetupEcra> {
                     horizontal: 16,
                     vertical: 10,
                   ),
-                  leading: const CircleAvatar(
-                    backgroundColor: AppColors.navPillActive,
-                    child: Icon(
+                  leading: CircleAvatar(
+                    backgroundColor: const Color(0xFF06B6D4)
+                        .withValues(alpha: 0.14),
+                    child: const Icon(
                       Icons.auto_graph_rounded,
-                      color: AppColors.primary,
+                      color: Color(0xFF22D3EE),
                     ),
                   ),
                   title: Text(
@@ -2607,7 +2666,7 @@ class _SetupEcraState extends State<SetupEcra> {
                   trailing: const Icon(
                     Icons.chevron_right_rounded,
                     size: 22,
-                    color: AppColors.primary,
+                    color: Color(0xFF22D3EE),
                   ),
                   onTap: () {
                     Navigator.push(

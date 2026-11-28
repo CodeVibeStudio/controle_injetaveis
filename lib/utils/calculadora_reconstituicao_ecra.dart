@@ -11,7 +11,9 @@ import '../i18n/translations.g.dart';
 import '../theme/app_theme.dart';
 
 class CalculadoraReconstituicaoEcra extends StatefulWidget {
-  const CalculadoraReconstituicaoEcra({super.key});
+  final String? substanciaInicial;
+
+  const CalculadoraReconstituicaoEcra({super.key, this.substanciaInicial});
 
   @override
   State<CalculadoraReconstituicaoEcra> createState() =>
@@ -42,6 +44,10 @@ class _CalculadoraReconstituicaoEcraState
   @override
   void initState() {
     super.initState();
+    if (widget.substanciaInicial != null &&
+        widget.substanciaInicial!.isNotEmpty) {
+      substanciaSelecionada = widget.substanciaInicial!;
+    }
     _carregarCatalogo();
     volumeCtrl.addListener(_recalcular);
     concentracaoCtrl.addListener(_recalcular);

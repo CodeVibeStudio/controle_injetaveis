@@ -424,32 +424,72 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                       ),
                       const SizedBox(height: 8),
 
-                      // Campos agrupados
+                      // Campos agrupados por categoria clínica
                       Expanded(
                         child: ListView(
                           children: [
-                            ...listaAtual.map((m) {
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: TextField(
-                                  controller: ctrls[m.id],
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
+                            ...CategoriaMarcador.values.expand((cat) {
+                              final itensCat = listaAtual
+                                  .where((m) => m.categoria == cat)
+                                  .toList();
+                              if (itensCat.isEmpty) return <Widget>[];
+                              return [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 12,
+                                    bottom: 8,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 4,
+                                        height: 16,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.primary,
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
+                                        ),
                                       ),
-                                  decoration: InputDecoration(
-                                    labelText: '${m.nome} (${m.unidade})',
-                                    helperText:
-                                        'Ref: ${m.faixaTexto(isFeminino)}',
-                                    helperStyle: const TextStyle(
-                                      fontSize: 11,
-                                      color: AppColors.textMuted,
-                                    ),
-                                    isDense: true,
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        ClinicalTrackerEngine.nomeCategoria(cat)
+                                            .toUpperCase(),
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.primary,
+                                          letterSpacing: 0.6,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              );
+                                ...itensCat.map((m) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 10),
+                                    child: TextField(
+                                      controller: ctrls[m.id],
+                                      keyboardType:
+                                          const TextInputType.numberWithOptions(
+                                            decimal: true,
+                                          ),
+                                      decoration: InputDecoration(
+                                        labelText: '${m.nome} (${m.unidade})',
+                                        helperText:
+                                            'Ref: ${m.faixaTexto(isFeminino)}',
+                                        helperStyle: const TextStyle(
+                                          fontSize: 11,
+                                          color: AppColors.textMuted,
+                                        ),
+                                        isDense: true,
+                                      ),
+                                    ),
+                                  );
+                                }),
+                              ];
                             }),
+                            const SizedBox(height: 8),
                             TextField(
                               controller: obsCtrl,
                               maxLines: 2,

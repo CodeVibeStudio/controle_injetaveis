@@ -158,7 +158,7 @@ class ClinicalTrackerEngine {
     ),
     MarcadorDefinicao(
       id: 'ggt',
-      nome: 'Gama-GT',
+      nome: 'Gama-GT (GGT)',
       nomeCurto: 'Gama-GT',
       unidade: 'U/L',
       categoria: CategoriaMarcador.figadoRins,
@@ -166,6 +166,17 @@ class ClinicalTrackerEngine {
       maxFem: 40,
       criticoAltoMasc: 100,
       criticoAltoFem: 80,
+    ),
+    MarcadorDefinicao(
+      id: 'ureia',
+      nome: 'Ureia',
+      nomeCurto: 'Ureia',
+      unidade: 'mg/dL',
+      categoria: CategoriaMarcador.figadoRins,
+      minMasc: 13,
+      maxMasc: 43,
+      criticoAltoMasc: 60,
+      criticoAltoFem: 60,
     ),
     MarcadorDefinicao(
       id: 'creatinina',
@@ -179,6 +190,17 @@ class ClinicalTrackerEngine {
       maxFem: 1.1,
       criticoAltoMasc: 1.6,
       criticoAltoFem: 1.4,
+    ),
+    MarcadorDefinicao(
+      id: 'cpk',
+      nome: 'CPK (Creatinofosfoquinase)',
+      nomeCurto: 'CPK',
+      unidade: 'U/L',
+      categoria: CategoriaMarcador.figadoRins,
+      maxMasc: 200,
+      maxFem: 180,
+      criticoAltoMasc: 1000,
+      criticoAltoFem: 800,
     ),
     MarcadorDefinicao(
       id: 'cistatina_c',
@@ -225,6 +247,14 @@ class ClinicalTrackerEngine {
       criticoAltoFem: 160,
     ),
     MarcadorDefinicao(
+      id: 'vldl',
+      nome: 'Colesterol VLDL',
+      nomeCurto: 'VLDL',
+      unidade: 'mg/dL',
+      categoria: CategoriaMarcador.lipidios,
+      maxMasc: 30,
+    ),
+    MarcadorDefinicao(
       id: 'triglicerideos',
       nome: 'Triglicerídeos',
       nomeCurto: 'Triglicerídeos',
@@ -254,6 +284,30 @@ class ClinicalTrackerEngine {
       criticoAltoMasc: 5.0,
       criticoAltoFem: 5.0,
     ),
+    MarcadorDefinicao(
+      id: 'ferritina',
+      nome: 'Ferritina',
+      nomeCurto: 'Ferritina',
+      unidade: 'ng/mL',
+      categoria: CategoriaMarcador.lipidios,
+      minMasc: 30,
+      maxMasc: 400,
+      minFem: 15,
+      maxFem: 200,
+      criticoAltoMasc: 500,
+      criticoAltoFem: 300,
+    ),
+    MarcadorDefinicao(
+      id: 'ferro_serico',
+      nome: 'Ferro Sérico',
+      nomeCurto: 'Ferro',
+      unidade: 'µg/dL',
+      categoria: CategoriaMarcador.lipidios,
+      minMasc: 65,
+      maxMasc: 175,
+      minFem: 50,
+      maxFem: 170,
+    ),
 
     // 4. HORMONAL
     MarcadorDefinicao(
@@ -268,6 +322,30 @@ class ClinicalTrackerEngine {
       maxFem: 70,
       criticoAltoMasc: 1500,
       criticoAltoFem: 120,
+    ),
+    MarcadorDefinicao(
+      id: 'testosterona_livre',
+      nome: 'Testosterona Livre',
+      nomeCurto: 'Testo Livre',
+      unidade: 'ng/dL',
+      categoria: CategoriaMarcador.hormonal,
+      minMasc: 3.0,
+      maxMasc: 15.0,
+      minFem: 0.1,
+      maxFem: 1.1,
+    ),
+    MarcadorDefinicao(
+      id: 'dht',
+      nome: 'DHT (Dihidrotestosterona)',
+      nomeCurto: 'DHT',
+      unidade: 'pg/mL',
+      categoria: CategoriaMarcador.hormonal,
+      minMasc: 143,
+      maxMasc: 842,
+      minFem: 17,
+      maxFem: 596,
+      criticoAltoMasc: 1500,
+      criticoAltoFem: 800,
     ),
     MarcadorDefinicao(
       id: 'estradiol',
@@ -316,6 +394,15 @@ class ClinicalTrackerEngine {
       criticoAltoFem: 6.0,
     ),
     MarcadorDefinicao(
+      id: 't4_livre',
+      nome: 'T4 Livre',
+      nomeCurto: 'T4 Livre',
+      unidade: 'ng/dL',
+      categoria: CategoriaMarcador.hormonal,
+      minMasc: 0.54,
+      maxMasc: 1.24,
+    ),
+    MarcadorDefinicao(
       id: 'psa_total',
       nome: 'PSA Total',
       nomeCurto: 'PSA Total',
@@ -326,11 +413,20 @@ class ClinicalTrackerEngine {
       apenasMasculino: true,
       idadeMinima: 40,
     ),
+    MarcadorDefinicao(
+      id: 'psa_livre',
+      nome: 'PSA Livre',
+      nomeCurto: 'PSA Livre',
+      unidade: 'ng/mL',
+      categoria: CategoriaMarcador.hormonal,
+      apenasMasculino: true,
+      idadeMinima: 40,
+    ),
 
     // 5. METABÓLICO
     MarcadorDefinicao(
       id: 'glicemia',
-      nome: 'Glicemia em Jejum',
+      nome: 'Glicemia / Glicose em Jejum',
       nomeCurto: 'Glicemia',
       unidade: 'mg/dL',
       categoria: CategoriaMarcador.metabolico,
@@ -352,7 +448,7 @@ class ClinicalTrackerEngine {
     ),
     MarcadorDefinicao(
       id: 'hba1c',
-      nome: 'Hemoglobina Glicada (HbA1c)',
+      nome: 'HbA1c (Hemogl. Glicada/Glicosilada)',
       nomeCurto: 'HbA1c',
       unidade: '%',
       categoria: CategoriaMarcador.metabolico,
@@ -468,8 +564,12 @@ class ClinicalTrackerEngine {
   }) {
     final min = m.minRef(isFeminino);
     final max = m.maxRef(isFeminino);
-    final critAlto = isFeminino ? (m.criticoAltoFem ?? m.criticoAltoMasc) : m.criticoAltoMasc;
-    final critBaixo = isFeminino ? (m.criticoBaixoFem ?? m.criticoBaixoMasc) : m.criticoBaixoMasc;
+    final critAlto = isFeminino
+        ? (m.criticoAltoFem ?? m.criticoAltoMasc)
+        : m.criticoAltoMasc;
+    final critBaixo = isFeminino
+        ? (m.criticoBaixoFem ?? m.criticoBaixoMasc)
+        : m.criticoBaixoMasc;
 
     if (critAlto != null && valor >= critAlto) {
       return AvaliacaoMarcador(
@@ -477,7 +577,8 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.critico,
         direcao: 'alto',
-        mensagem: '${m.nome} elevado ($valor ${m.unidade}). Leve este resultado para avaliação médica.',
+        mensagem:
+            '${m.nome} elevado ($valor ${m.unidade}). Leve este resultado para avaliação médica.',
       );
     }
 
@@ -487,7 +588,8 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.critico,
         direcao: 'baixo',
-        mensagem: '${m.nome} muito baixo ($valor ${m.unidade}). Leve este resultado para avaliação médica.',
+        mensagem:
+            '${m.nome} muito baixo ($valor ${m.unidade}). Leve este resultado para avaliação médica.',
       );
     }
 
@@ -497,7 +599,8 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.atencao,
         direcao: 'alto',
-        mensagem: '${m.nome} acima da referência ($valor ${m.unidade}). Acompanhe com seu médico.',
+        mensagem:
+            '${m.nome} acima da referência ($valor ${m.unidade}). Acompanhe com seu médico.',
       );
     }
 
@@ -507,7 +610,8 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.atencao,
         direcao: 'baixo',
-        mensagem: '${m.nome} abaixo da referência ($valor ${m.unidade}). Acompanhe com seu médico.',
+        mensagem:
+            '${m.nome} abaixo da referência ($valor ${m.unidade}). Acompanhe com seu médico.',
       );
     }
 
