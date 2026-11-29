@@ -426,8 +426,8 @@ class ClinicalTrackerEngine {
     // 5. METABÓLICO
     MarcadorDefinicao(
       id: 'glicemia',
-      nome: 'Glicemia / Glicose em Jejum',
-      nomeCurto: 'Glicemia',
+      nome: 'Glicose em Jejum',
+      nomeCurto: 'Glicose Jejum',
       unidade: 'mg/dL',
       categoria: CategoriaMarcador.metabolico,
       minMasc: 70,

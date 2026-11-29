@@ -2359,7 +2359,11 @@ class _SetupEcraState extends State<SetupEcra> {
           .timeout(const Duration(seconds: 5));
 
       final listaFiltrada = res
-          .where((m) => !m['nome'].toString().startsWith('[Oculto]'))
+          .where(
+            (m) =>
+                !m['nome'].toString().startsWith('[Oculto]') &&
+                !m['nome'].toString().startsWith('[Arquivado]'),
+          )
           .toList();
 
       await prefs.setString('cache_medicamentos', jsonEncode(listaFiltrada));
@@ -3901,6 +3905,158 @@ class _FormularioMedicamentoEcraState extends State<FormularioMedicamentoEcra> {
     setState(() => carregando = false);
   }
 
+  Future<void> _desmembrarMix() async {
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.call_split_rounded, color: AppColors.warning, size: 26),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Desmembrar Mix',
+                style: TextStyle(
+                  color: AppColors.warning,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Os medicamentos individuais voltarão para o seu Banco de Medicamentos e as doses futuras deste Mix serão canceladas.\n\nO histórico de aplicações já realizadas será preservado.',
+          style: TextStyle(color: AppColors.textSecondary, height: 1.4),
+        ),
+        actions: [
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('Cancelar', maxLines: 1),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.warning,
+                    foregroundColor: AppColors.primaryDarkText,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('DESMEMBRAR', maxLines: 1),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    if (confirmar != true) return;
+
+    setState(() => carregando = true);
+    try {
+      final mixNome = widget.medicamentoEditado!['nome'].toString();
+      final nomesBaseLower = mixNome
+          .replaceFirst('Mix: ', '')
+          .split(' + ')
+          .map((e) => e.trim().toLowerCase())
+          .toSet();
+
+      final usuarioId = supabase.auth.currentUser!.id;
+      final dosesAplicadasMix = await supabase
+          .from('cronograma')
+          .select('data_aplicacao, local_aplicacao')
+          .eq('medicamento_id', widget.medicamentoEditado!['id'])
+          .eq('status_aplicado', true);
+
+      final ocultos = await supabase
+          .from('medicamentos')
+          .select('id, nome, detalhes_dose')
+          .eq('user_id', usuarioId)
+          .ilike('nome', '[Oculto] %')
+          .order('criado_em', ascending: false);
+
+      final Set<String> jaRestaurados = {};
+
+      for (final med in ocultos) {
+        final nomeLimpo = med['nome'].toString().replaceFirst('[Oculto] ', '');
+        final chave = nomeLimpo.trim().toLowerCase();
+        if (nomesBaseLower.contains(chave) && !jaRestaurados.contains(chave)) {
+          jaRestaurados.add(chave);
+          await supabase
+              .from('medicamentos')
+              .update({'nome': nomeLimpo})
+              .eq('id', med['id']);
+
+          if (dosesAplicadasMix.isNotEmpty) {
+            final doseIndividual = med['detalhes_dose']?.toString() ?? '';
+            final historicoHerdado = dosesAplicadasMix
+                .map(
+                  (d) => {
+                    'user_id': usuarioId,
+                    'medicamento_id': med['id'],
+                    'data_aplicacao': d['data_aplicacao'],
+                    'dose_ajustada': doseIndividual,
+                    'local_aplicacao': d['local_aplicacao'],
+                    'status_aplicado': true,
+                  },
+                )
+                .toList();
+            await supabase.from('cronograma').insert(historicoHerdado);
+          }
+        }
+      }
+
+      await supabase.from('cronograma').delete().match({
+        'medicamento_id': widget.medicamentoEditado!['id'],
+        'status_aplicado': false,
+      });
+
+      await supabase
+          .from('medicamentos')
+          .update({'nome': '[Arquivado] $mixNome'})
+          .eq('id', widget.medicamentoEditado!['id']);
+
+      await atualizarAlarmesNativos();
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Mix desmembrado! Os medicamentos individuais foram restaurados no Banco.',
+            ),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 4),
+          ),
+        );
+        Navigator.pop(context);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Erro ao desmembrar Mix: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+    if (mounted) setState(() => carregando = false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -4662,6 +4818,28 @@ class _FormularioMedicamentoEcraState extends State<FormularioMedicamentoEcra> {
                             padding: const EdgeInsets.symmetric(vertical: 16),
                           ),
                         ),
+                        if (modoEdicao && _isMix) ...[
+                          const SizedBox(height: 12),
+                          ElevatedButton.icon(
+                            onPressed: _desmembrarMix,
+                            icon: const Icon(
+                              Icons.call_split_rounded,
+                              color: AppColors.primaryDarkText,
+                            ),
+                            label: const Text(
+                              'DESMEMBRAR MIX',
+                              style: TextStyle(
+                                color: AppColors.primaryDarkText,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.warning,
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                            ),
+                          ),
+                        ],
                         if (modoEdicao) ...[
                           const SizedBox(height: 12),
                           ElevatedButton.icon(

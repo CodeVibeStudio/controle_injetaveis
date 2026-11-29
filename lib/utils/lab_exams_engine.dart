@@ -206,7 +206,7 @@ class LabExamsEngine {
     // =========================================================================
     final baseLab = <String, String>{
       'hemograma': 'Hemograma completo',
-      'glicemia_insulina': 'Glicemia em jejum, Insulina basal e Índice HOMA-IR',
+      'glicemia_insulina': 'Glicose em jejum, Insulina basal e Índice HOMA-IR',
       'hba1c': 'Hemoglobina Glicada (HbA1c)',
       'lipidograma': 'Colesterol Total, HDL, LDL, VLDL e Triglicerídeos',
       'apob_lpa': 'Apolipoproteína B (ApoB) e Lipoproteína(a) [Lp(a)]',
@@ -240,7 +240,7 @@ class LabExamsEngine {
     // Cardiológicos e Imagem (Base)
     addOrTag(
       id: 'pa_mapa',
-      nome: 'Pressão Arterial (Aferição domiciliar / MAPA 24h)',
+      nome: 'Pressão Arterial Sistólica e Diastólica (Aferição domiciliar / MAPA 24h)',
       secao: SecaoExame.cardiologicos,
       primeiroExame: '1 a 2 semanas',
       periodicidade: 'Quinzenal/Mensal (MAPA 6-12 meses)',

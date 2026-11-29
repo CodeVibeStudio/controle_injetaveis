@@ -466,6 +466,27 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                   ),
                                 ),
                                 ...itensCat.map((m) {
+                                  final nomeLower = m.nome.toLowerCase();
+                                  final bool ehGlicoseJejum = nomeLower
+                                      .contains('jejum');
+                                  final bool ehHbA1c =
+                                      m.id.toLowerCase().contains('hba1c') ||
+                                      nomeLower.contains('glicada') ||
+                                      nomeLower.contains('glicosilada');
+
+                                  final String labelExibida = ehGlicoseJejum
+                                      ? 'Glicose em Jejum (${m.unidade})'
+                                      : '${m.nome} (${m.unidade})';
+
+                                  String helperExibido =
+                                      'Ref: ${m.faixaTexto(isFeminino)}';
+                                  if (ehGlicoseJejum) {
+                                    helperExibido += ' • Use apenas a coleta em jejum (não a Glicemia Estimada da HbA1c)';
+                                  } else if (ehHbA1c) {
+                                    helperExibido +=
+                                        ' • Informe o valor em % (HbA1c)';
+                                  }
+
                                   return Padding(
                                     padding: const EdgeInsets.only(bottom: 10),
                                     child: TextField(
@@ -475,9 +496,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                             decimal: true,
                                           ),
                                       decoration: InputDecoration(
-                                        labelText: '${m.nome} (${m.unidade})',
-                                        helperText:
-                                            'Ref: ${m.faixaTexto(isFeminino)}',
+                                        labelText: labelExibida,
+                                        helperText: helperExibido,
+                                        helperMaxLines: 2,
                                         helperStyle: const TextStyle(
                                           fontSize: 11,
                                           color: AppColors.textMuted,

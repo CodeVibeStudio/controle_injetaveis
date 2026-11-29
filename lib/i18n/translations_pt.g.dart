@@ -1232,8 +1232,8 @@ class Translations$exames$nomes$pt {
 	/// pt: 'PSA Total e Livre (Próstata)'
 	String get psa => 'PSA Total e Livre (Próstata)';
 
-	/// pt: 'Glicemia em Jejum'
-	String get glicemia => 'Glicemia em Jejum';
+	/// pt: 'Glicose em Jejum'
+	String get glicemia => 'Glicose em Jejum';
 
 	/// pt: 'Insulina Basal'
 	String get insulina => 'Insulina Basal';
@@ -1514,7 +1514,7 @@ extension on Translations {
 			'exames.nomes.prolactina' => 'Prolactina',
 			'exames.nomes.tireoide' => 'Tireoide (TSH e T4 Livre)',
 			'exames.nomes.psa' => 'PSA Total e Livre (Próstata)',
-			'exames.nomes.glicemia' => 'Glicemia em Jejum',
+			'exames.nomes.glicemia' => 'Glicose em Jejum',
 			'exames.nomes.insulina' => 'Insulina Basal',
 			'exames.nomes.hba1c' => 'Hemoglobina Glicada (HbA1c)',
 			'complementos.intervalo_cada' => ({required Object dias}) => 'Intervalo: A cada ${dias} dias',
