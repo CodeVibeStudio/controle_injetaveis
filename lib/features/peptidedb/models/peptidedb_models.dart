@@ -92,18 +92,35 @@ class ProtocoloPPP {
 
 class GuiaReconstituicao {
   final String textoOriginalEn;
+  final String? textoPt;
+  final String? textoEs;
   final int? validadeDias;
   final String? fonte;
 
   GuiaReconstituicao({
     required this.textoOriginalEn,
+    this.textoPt,
+    this.textoEs,
     this.validadeDias,
     this.fonte,
   });
 
+  String textoParaIdioma(String codigoIdioma) {
+    final lang = codigoIdioma.toLowerCase();
+    if (lang.startsWith('pt') && (textoPt?.trim().isNotEmpty ?? false)) {
+      return textoPt!;
+    }
+    if (lang.startsWith('es') && (textoEs?.trim().isNotEmpty ?? false)) {
+      return textoEs!;
+    }
+    return textoOriginalEn;
+  }
+
   factory GuiaReconstituicao.fromMap(Map<String, dynamic> map) {
     return GuiaReconstituicao(
       textoOriginalEn: map['texto_original_en']?.toString() ?? '',
+      textoPt: map['texto_pt']?.toString(),
+      textoEs: map['texto_es']?.toString(),
       validadeDias: (map['validade_dias'] as num?)?.toInt(),
       fonte: map['fonte']?.toString(),
     );

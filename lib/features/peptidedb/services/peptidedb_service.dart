@@ -57,7 +57,7 @@ class PeptideDbService {
   obterDetalhesComposto(String compostoId) async {
     final guiaMap = await _supabase
         .from('guia_reconstituicao')
-        .select('texto_original_en, validade_dias, fonte')
+        .select('texto_original_en, texto_pt, texto_es, validade_dias, fonte')
         .eq('composto_id', compostoId)
         .maybeSingle();
 
