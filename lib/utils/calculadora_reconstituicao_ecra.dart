@@ -156,10 +156,8 @@ class _CalculadoraReconstituicaoEcraState
       double volFrasco = double.parse(volumeCtrl.text.replaceAll(',', '.'));
       int intervalo = int.parse(intervaloCtrl.text.replaceAll(',', '.'));
 
-      if (concentracao > 0) {
-        double fator = (intervalo == 3)
-            ? (doseSemanal / 2)
-            : ((doseSemanal / 7) * intervalo);
+      if (concentracao > 0 && intervalo > 0) {
+        double fator = (doseSemanal / 7) * intervalo;
 
         double doseCalcMg = fator;
         if (unidadeSelecionada == 'mL') {
@@ -215,9 +213,37 @@ class _CalculadoraReconstituicaoEcraState
             ),
           ],
         ),
-        content: Text(
-          t.calculadora.diluicao_desc,
-          style: const TextStyle(color: AppColors.textSecondary, height: 1.4),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              t.calculadora.diluicao_desc,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.warningBg,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: AppColors.warning.withValues(alpha: 0.45),
+                ),
+              ),
+              child: const Text(
+                'Use apenas para frascos em pó/liofilizados (onde o rótulo mostra o total do frasco, ex: 10 mg). Se o frasco já informa a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).',
+                style: TextStyle(
+                  color: AppColors.warning,
+                  fontSize: 12.5,
+                  height: 1.35,
+                ),
+              ),
+            ),
+          ],
         ),
         actions: [
           Row(
@@ -348,6 +374,7 @@ class _CalculadoraReconstituicaoEcraState
         : '${doseMgFinal.toStringAsFixed(2).replaceAll('.00', '')} $unidadeTexto';
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(
           t.calculadora.titulo,
@@ -633,6 +660,33 @@ class _CalculadoraReconstituicaoEcraState
                                 syringeSize: seringaSelecionada!,
                                 filledUnits: calcDoseUi,
                               ),
+                              if (calcVolumeMl > seringaSelecionada!.maxMl) ...[
+                                const SizedBox(height: 10),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.warningBg,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: AppColors.warning.withValues(
+                                        alpha: 0.5,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'Volume (${calcVolumeMl.toStringAsFixed(2).replaceAll('.', ',')} mL) excede a capacidade da seringa selecionada (${seringaSelecionada!.maxMl} mL).',
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: AppColors.warning,
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ],
                               const SizedBox(height: 16),
                               RichText(
                                 textAlign: TextAlign.center,

@@ -27,6 +27,7 @@ class _MainShellState extends State<MainShell> {
   int _ferramentasKey = 0;
 
   void _onTap(int index) {
+    FocusManager.instance.primaryFocus?.unfocus();
     if (_selectedIndex == index) return;
     HapticFeedback.selectionClick();
     setState(() {

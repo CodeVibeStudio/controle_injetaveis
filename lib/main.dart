@@ -3372,9 +3372,37 @@ class _FormularioMedicamentoEcraState extends State<FormularioMedicamentoEcra> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        content: Text(
-          t.formulario_extras.dialogo_rotulo_desc,
-          style: const TextStyle(color: AppColors.textSecondary, height: 1.4),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              t.formulario_extras.dialogo_rotulo_desc,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.warningBg,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: AppColors.warning.withValues(alpha: 0.45),
+                ),
+              ),
+              child: const Text(
+                'Use apenas para frascos em pó/liofilizados (onde o rótulo mostra o total do frasco, ex: 10 mg). Se o frasco já informa a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).',
+                style: TextStyle(
+                  color: AppColors.warning,
+                  fontSize: 12.5,
+                  height: 1.35,
+                ),
+              ),
+            ),
+          ],
         ),
         actions: [
           Row(
