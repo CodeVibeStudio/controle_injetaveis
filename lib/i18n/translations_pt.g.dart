@@ -633,6 +633,12 @@ class Translations$calculadora$pt {
 	/// pt: 'Deseja calcular a reconstituição ou descobrir a concentração de um frasco? Isto calculará automaticamente a Concentração cruzando a Massa Total da substância com a quantidade de líquido.'
 	String get diluicao_desc => 'Deseja calcular a reconstituição ou descobrir a concentração de um frasco?\n\nIsto calculará automaticamente a Concentração cruzando a Massa Total da substância com a quantidade de líquido.';
 
+	/// pt: 'Use apenas para frascos em pó/liofilizados (ex: peptídeos de 10 mg que precisam de diluição). Se o frasco já vem pronto com a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).'
+	String get diluicao_aviso_po => 'Use apenas para frascos em pó/liofilizados (ex: peptídeos de 10 mg que precisam de diluição). Se o frasco já vem pronto com a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).';
+
+	/// pt: 'Volume (${vol} mL) excede a capacidade da seringa selecionada (${max} mL).'
+	String alerta_volume_seringa({required Object vol, required Object max}) => 'Volume (${vol} mL) excede a capacidade da seringa selecionada (${max} mL).';
+
 	/// pt: 'Cálculo PASSO 1 DE 2:'
 	String get passo1 => 'Cálculo\nPASSO 1 DE 2:';
 
@@ -1401,6 +1407,8 @@ extension on Translations {
 			'calculadora.res_cada' => ' cada.',
 			'calculadora.diluicao_titulo' => 'Calculadora de Diluição',
 			'calculadora.diluicao_desc' => 'Deseja calcular a reconstituição ou descobrir a concentração de um frasco?\n\nIsto calculará automaticamente a Concentração cruzando a Massa Total da substância com a quantidade de líquido.',
+			'calculadora.diluicao_aviso_po' => 'Use apenas para frascos em pó/liofilizados (ex: peptídeos de 10 mg que precisam de diluição). Se o frasco já vem pronto com a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).',
+			'calculadora.alerta_volume_seringa' => ({required Object vol, required Object max}) => 'Volume (${vol} mL) excede a capacidade da seringa selecionada (${max} mL).',
 			'calculadora.passo1' => 'Cálculo\nPASSO 1 DE 2:',
 			'calculadora.passo1_label' => 'Total da Substância (mg)',
 			'calculadora.passo1_hint' => 'Ex: 5 (para frascos de 5mg)',

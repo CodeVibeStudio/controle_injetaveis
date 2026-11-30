@@ -204,8 +204,11 @@ class LabExamsEngine {
     // =========================================================================
     // A. BASE COMUM (Ambos os sexos — Todas as faixas etárias)
     // =========================================================================
+    final bool ehFeminino = input.sexo == SexoBiologico.feminino;
+
     final baseLab = <String, String>{
-      'hemograma': 'Hemograma completo',
+      'hemograma':
+          'Hemograma completo (atenção a Hematócrito, Hemoglobina e Plaquetas)',
       'glicemia_insulina': 'Glicose em jejum, Insulina basal e Índice HOMA-IR',
       'hba1c': 'Hemoglobina Glicada (HbA1c)',
       'lipidograma': 'Colesterol Total, HDL, LDL, VLDL e Triglicerídeos',
@@ -216,7 +219,9 @@ class LabExamsEngine {
       'cistatina_c': 'Cistatina C',
       'eletrolitos': 'Eletrólitos (Sódio, Potássio, Magnésio e Cálcio total)',
       'inflamatorios': 'PCR ultrassensível (PCR-us), Ferritina, Homocisteína, Ácido Úrico e CPK',
-      'hormonios_base': 'Testosterona Total/Livre, SHBG, Albumina, Estradiol (E2), Prolactina, LH, FSH, DHT, TSH e T4 Livre',
+      'hormonios_base': ehFeminino
+          ? 'Testosterona Total (LC-MS/MS, se possível), Testosterona Livre (calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH, FSH, DHT, TSH, T4 Livre e T3 Livre (quando indicado)'
+          : 'Testosterona Total/Livre (ou calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH e FSH (quando indicado), DHT, TSH, T4 Livre e T3 Livre (quando indicado)',
     };
 
     baseLab.forEach((id, nome) {
@@ -231,7 +236,7 @@ class LabExamsEngine {
 
     addOrTag(
       id: 'vitaminas',
-      nome: 'Vitaminas (25-OH Vitamina D, Vitamina B12 e Ácido Fólico)',
+      nome: 'Vitaminas e Minerais (25-OH Vitamina D, Vitamina B12, Ácido Fólico e Zinco)',
       secao: SecaoExame.laboratoriais,
       primeiroExame: '3 meses',
       periodicidade: '6 a 12 meses',
@@ -339,6 +344,14 @@ class LabExamsEngine {
     // C. SEXO BIOLÓGICO: MASCULINO (Zero exames ginecológicos/obstétricos)
     // =========================================================================
     if (input.sexo == SexoBiologico.masculino) {
+      addOrTag(
+        id: 'ferro_serico',
+        nome: 'Ferro Sérico',
+        secao: SecaoExame.laboratoriais,
+        primeiroExame: 'Basal',
+        periodicidade: 'Anual',
+        tag: 'Check-up Anual',
+      );
       if (input.idade >= 18 && input.idade <= 39) {
         addOrTag(
           id: 'espermograma',
@@ -408,6 +421,14 @@ class LabExamsEngine {
     // D. SEXO BIOLÓGICO: FEMININO (Zero PSA ou exames de próstata)
     // =========================================================================
     if (input.sexo == SexoBiologico.feminino) {
+      addOrTag(
+        id: 'ferro_transferrina',
+        nome: 'Ferro Sérico e Índice de Saturação de Transferrina',
+        secao: SecaoExame.laboratoriais,
+        primeiroExame: 'Basal',
+        periodicidade: '6 meses',
+        tag: 'Feminino',
+      );
       addOrTag(
         id: 'hormonios_fem',
         nome: 'Progesterona, DHEA-S e Androstenediona',
@@ -626,28 +647,39 @@ class LabExamsEngine {
     return agrupado;
   }
 
-  /// Define a validade (em dias) de cada exame para evitar repetições desnecessárias
+  /// Define a validade (em dias) em 3 níveis: Básico (90d), Intermediário (180d) e Completo (365d+)
   static int obterValidadeDias(String id) {
     const validades = {
+      // Intermediário (Semestral — 180 dias)
+      'glicemia_insulina': 180,
+      'hba1c': 180,
+      'cistatina_c': 180,
+      'eletrolitos': 180,
+      'inflamatorios': 180,
       'vitaminas': 180,
-      'cardio_base': 365,
-      'usg_abdome': 365,
+      'ferro_transferrina': 180,
       'bioimpedancia_dexa': 180,
       'espermograma': 180,
       'psa': 180,
+      // Completo (Anual — 365 dias)
+      'apob_lpa': 365,
+      'ferro_serico': 365,
+      'cardio_base': 365,
+      'usg_abdome': 365,
       'urologico_prostata': 365,
-      'escore_calcio': 1095, // 3 anos
       'doppler_carotidas': 365,
-      'dexa_ossea': 730, // 2 anos
-      'colonoscopia': 1825, // 5 anos
       'usg_pelvica_mamas': 365,
       'papanicolau': 365,
       'mamografia': 365,
       'totg_75g': 365,
       'fibroscan': 365,
-      'polissonografia': 730,
+      // Rastreamento prolongado
+      'dexa_ossea': 730, // 2 anos
+      'polissonografia': 730, // 2 anos
+      'escore_calcio': 1095, // 3 anos
+      'colonoscopia': 1825, // 5 anos
     };
-    return validades[id] ?? 90; // Padrão: 3 meses (90 dias)
+    return validades[id] ?? 90; // Padrão Básico (Trimestral): 90 dias
   }
 
   /// Remove exames que já foram feitos e ainda estão dentro da validade
@@ -696,8 +728,42 @@ class LabExamsEngine {
       buffer.writeln('');
     }
 
+    final bool painelFeminino = recomendacoes.values
+        .expand((l) => l)
+        .any((e) => e.id == 'hormonios_fem' || e.id == 'beta_hcg');
+
+    buffer.writeln('ORIENTAÇÕES DE COLETA E ACOMPANHAMENTO:');
     buffer.writeln(
-      'Aviso: Lista informativa para discussão médica. Não substitui prescrição ou avaliação profissional.',
+      '• Jejum de 8 a 12 horas (conforme orientação do laboratório).',
+    );
+    buffer.writeln(
+      '• Coleta no vale (trough): realizar no dia da aplicação, ANTES de injetar.',
+    );
+    buffer.writeln(
+      '• Evitar treino intenso nas 24–48h anteriores (evita alteração artificial de CPK e TGO/TGP).',
+    );
+    buffer.writeln(
+      '• Informar hormônios, medicamentos e suplementos em uso no momento da coleta.',
+    );
+    buffer.writeln(
+      '• Em uso contínuo de testosterona, LH e FSH tendem a permanecer suprimidos e podem ser solicitados apenas quando clinicamente indicado.',
+    );
+
+    if (painelFeminino) {
+      buffer.writeln('\nJANELA DO CICLO MENSTRUAL (PERFIL FEMININO):');
+      buffer.writeln(
+        '• LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular).',
+      );
+      buffer.writeln(
+        '• Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).',
+      );
+      buffer.writeln(
+        '• Atenção: exames normais não eliminam o risco de efeitos virilizantes irreversíveis (alteração vocal, hipertrofia clitoriana, alopecia).',
+      );
+    }
+
+    buffer.writeln(
+      '\nAviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.',
     );
     return buffer.toString();
   }

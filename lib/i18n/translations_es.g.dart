@@ -341,6 +341,8 @@ class _Translations$calculadora$es extends Translations$calculadora$pt {
 	@override String get res_cada => ' cada una.';
 	@override String get diluicao_titulo => 'Calculadora de Dilución';
 	@override String get diluicao_desc => '¿Desea calcular la reconstitución o descubrir la concentración de un vial?\n\nEsto calculará automáticamente la Concentración cruzando la Masa Total de la sustancia con la cantidad de líquido.';
+	@override String get diluicao_aviso_po => 'Use solo para viales en polvo/liofilizados (ej: péptidos de 10 mg que requieren dilución). Si el vial ya viene listo con la concentración por mL (ej: 250 mg/mL), haga clic en No y escriba directamente en Conc. (mg/mL).';
+	@override String alerta_volume_seringa({required Object vol, required Object max}) => 'El volumen (${vol} mL) excede la capacidad de la jeringa seleccionada (${max} mL).';
 	@override String get passo1 => 'Cálculo\nPASO 1 DE 2:';
 	@override String get passo1_label => 'Total de la Sustancia (mg)';
 	@override String get passo1_hint => 'Ej: 5 (para viales de 5mg)';
@@ -765,6 +767,8 @@ extension on TranslationsEs {
 			'calculadora.res_cada' => ' cada una.',
 			'calculadora.diluicao_titulo' => 'Calculadora de Dilución',
 			'calculadora.diluicao_desc' => '¿Desea calcular la reconstitución o descubrir la concentración de un vial?\n\nEsto calculará automáticamente la Concentración cruzando la Masa Total de la sustancia con la cantidad de líquido.',
+			'calculadora.diluicao_aviso_po' => 'Use solo para viales en polvo/liofilizados (ej: péptidos de 10 mg que requieren dilución). Si el vial ya viene listo con la concentración por mL (ej: 250 mg/mL), haga clic en No y escriba directamente en Conc. (mg/mL).',
+			'calculadora.alerta_volume_seringa' => ({required Object vol, required Object max}) => 'El volumen (${vol} mL) excede la capacidad de la jeringa seleccionada (${max} mL).',
 			'calculadora.passo1' => 'Cálculo\nPASO 1 DE 2:',
 			'calculadora.passo1_label' => 'Total de la Sustancia (mg)',
 			'calculadora.passo1_hint' => 'Ej: 5 (para viales de 5mg)',

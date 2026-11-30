@@ -179,6 +179,8 @@
     "res_cada": " each.",
     "diluicao_titulo": "Dilution Calculator",
     "diluicao_desc": "Do you want to calculate the reconstitution or find out the concentration of a vial?\n\nThis will automatically calculate the Concentration by crossing the Total Mass of the substance with the amount of liquid.",
+    "diluicao_aviso_po": "Use only for powder/lyophilized vials (e.g., 10 mg peptides that require dilution). If the vial already comes ready with a concentration per mL (e.g., 250 mg/mL), click No and type directly in Conc. (mg/mL).",
+    "alerta_volume_seringa": "Volume (${vol} mL) exceeds the selected syringe capacity (${max} mL).",
     "passo1": "Calculation\nSTEP 1 OF 2:",
     "passo1_label": "Total Substance (mg)",
     "passo1_hint": "Ex: 5 (for 5mg vials)",

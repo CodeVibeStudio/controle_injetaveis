@@ -3393,9 +3393,9 @@ class _FormularioMedicamentoEcraState extends State<FormularioMedicamentoEcra> {
                   color: AppColors.warning.withValues(alpha: 0.45),
                 ),
               ),
-              child: const Text(
-                'Use apenas para frascos em pó/liofilizados (onde o rótulo mostra o total do frasco, ex: 10 mg). Se o frasco já informa a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).',
-                style: TextStyle(
+              child: Text(
+                t.calculadora.diluicao_aviso_po,
+                style: const TextStyle(
                   color: AppColors.warning,
                   fontSize: 12.5,
                   height: 1.35,

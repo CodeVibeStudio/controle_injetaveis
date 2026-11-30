@@ -179,6 +179,8 @@
     "res_cada": " cada una.",
     "diluicao_titulo": "Calculadora de Dilución",
     "diluicao_desc": "¿Desea calcular la reconstitución o descubrir la concentración de un vial?\n\nEsto calculará automáticamente la Concentración cruzando la Masa Total de la sustancia con la cantidad de líquido.",
+    "diluicao_aviso_po": "Use solo para viales en polvo/liofilizados (ej: péptidos de 10 mg que requieren dilución). Si el vial ya viene listo con la concentración por mL (ej: 250 mg/mL), haga clic en No y escriba directamente en Conc. (mg/mL).",
+    "alerta_volume_seringa": "El volumen (${vol} mL) excede la capacidad de la jeringa seleccionada (${max} mL).",
     "passo1": "Cálculo\nPASO 1 DE 2:",
     "passo1_label": "Total de la Sustancia (mg)",
     "passo1_hint": "Ej: 5 (para viales de 5mg)",

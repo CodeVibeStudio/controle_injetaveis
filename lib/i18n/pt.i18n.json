@@ -179,6 +179,8 @@
     "res_cada": " cada.",
     "diluicao_titulo": "Calculadora de Diluição",
     "diluicao_desc": "Deseja calcular a reconstituição ou descobrir a concentração de um frasco?\n\nIsto calculará automaticamente a Concentração cruzando a Massa Total da substância com a quantidade de líquido.",
+    "diluicao_aviso_po": "Use apenas para frascos em pó/liofilizados (ex: peptídeos de 10 mg que precisam de diluição). Se o frasco já vem pronto com a concentração por mL (ex: 250 mg/mL), clique em Não e digite direto em Conc. (mg/mL).",
+    "alerta_volume_seringa": "Volume (${vol} mL) excede a capacidade da seringa selecionada (${max} mL).",
     "passo1": "Cálculo\nPASSO 1 DE 2:",
     "passo1_label": "Total da Substância (mg)",
     "passo1_hint": "Ex: 5 (para frascos de 5mg)",

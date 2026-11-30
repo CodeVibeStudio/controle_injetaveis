@@ -341,6 +341,8 @@ class _Translations$calculadora$en extends Translations$calculadora$pt {
 	@override String get res_cada => ' each.';
 	@override String get diluicao_titulo => 'Dilution Calculator';
 	@override String get diluicao_desc => 'Do you want to calculate the reconstitution or find out the concentration of a vial?\n\nThis will automatically calculate the Concentration by crossing the Total Mass of the substance with the amount of liquid.';
+	@override String get diluicao_aviso_po => 'Use only for powder/lyophilized vials (e.g., 10 mg peptides that require dilution). If the vial already comes ready with a concentration per mL (e.g., 250 mg/mL), click No and type directly in Conc. (mg/mL).';
+	@override String alerta_volume_seringa({required Object vol, required Object max}) => 'Volume (${vol} mL) exceeds the selected syringe capacity (${max} mL).';
 	@override String get passo1 => 'Calculation\nSTEP 1 OF 2:';
 	@override String get passo1_label => 'Total Substance (mg)';
 	@override String get passo1_hint => 'Ex: 5 (for 5mg vials)';
@@ -765,6 +767,8 @@ extension on TranslationsEn {
 			'calculadora.res_cada' => ' each.',
 			'calculadora.diluicao_titulo' => 'Dilution Calculator',
 			'calculadora.diluicao_desc' => 'Do you want to calculate the reconstitution or find out the concentration of a vial?\n\nThis will automatically calculate the Concentration by crossing the Total Mass of the substance with the amount of liquid.',
+			'calculadora.diluicao_aviso_po' => 'Use only for powder/lyophilized vials (e.g., 10 mg peptides that require dilution). If the vial already comes ready with a concentration per mL (e.g., 250 mg/mL), click No and type directly in Conc. (mg/mL).',
+			'calculadora.alerta_volume_seringa' => ({required Object vol, required Object max}) => 'Volume (${vol} mL) exceeds the selected syringe capacity (${max} mL).',
 			'calculadora.passo1' => 'Calculation\nSTEP 1 OF 2:',
 			'calculadora.passo1_label' => 'Total Substance (mg)',
 			'calculadora.passo1_hint' => 'Ex: 5 (for 5mg vials)',
