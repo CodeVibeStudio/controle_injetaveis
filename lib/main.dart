@@ -6038,7 +6038,10 @@ class _CronogramaEcraState extends State<CronogramaEcra> {
       future: obterCronograma(),
       builder: (context, snapshot) {
         final doses = snapshot.data ?? [];
-        final temPendentes = doses.any((d) => d['status_aplicado'] == false);
+        final totalPendentes = doses
+            .where((d) => d['status_aplicado'] != true)
+            .length;
+        final temPendentes = totalPendentes > 0;
         final estaCarregando =
             snapshot.connectionState == ConnectionState.waiting || carregando;
 
@@ -6152,9 +6155,11 @@ class _CronogramaEcraState extends State<CronogramaEcra> {
                             final dataFormatada =
                                 '${partesData[2]}/${partesData[1]}/${partesData[0]}';
                             final bool isUltimasDuas =
-                                index >= doses.length - 2;
+                                index >= totalPendentes - 2 &&
+                                index < totalPendentes;
                             final bool isPendenteEFinal =
-                                isUltimasDuas && !dose['status_aplicado'];
+                                isUltimasDuas &&
+                                dose['status_aplicado'] != true;
 
                             final bool aplicado =
                                 dose['status_aplicado'] == true;

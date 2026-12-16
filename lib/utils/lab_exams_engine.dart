@@ -212,16 +212,16 @@ class LabExamsEngine {
       'glicemia_insulina': 'Glicose em jejum, Insulina basal e Índice HOMA-IR',
       'hba1c': 'Hemoglobina Glicada (HbA1c)',
       'lipidograma': 'Colesterol Total, HDL, LDL, VLDL e Triglicerídeos',
-      'apob_lpa': 'Apolipoproteína B (ApoB) e Lipoproteína(a) [Lp(a)]',
+      'apob_lpa': 'Apolipoproteína B (ApoB) e Lipoproteína(a) [Lp(a) — apenas 1x na vida]',
       'hepatico':
           'TGO (AST), TGP (ALT), Gama-GT, Fosfatase Alcalina e Bilirrubinas',
       'renal': 'Ureia, Creatinina, TFGe, Urina tipo 1 (EAS) e Relação Albumina/Creatinina',
-      'cistatina_c': 'Cistatina C',
+      'cistatina_c': 'Cistatina C (opcional — recomendada se alta massa muscular ou Creatinina alterada)',
       'eletrolitos': 'Eletrólitos (Sódio, Potássio, Magnésio e Cálcio total)',
       'inflamatorios': 'PCR ultrassensível (PCR-us), Ferritina, Homocisteína, Ácido Úrico e CPK',
       'hormonios_base': ehFeminino
-          ? 'Testosterona Total (LC-MS/MS, se possível), Testosterona Livre (calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH, FSH, DHT, TSH, T4 Livre e T3 Livre (quando indicado)'
-          : 'Testosterona Total/Livre (ou calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH e FSH (quando indicado), DHT, TSH, T4 Livre e T3 Livre (quando indicado)',
+          ? 'Testosterona Total (LC-MS/MS, se possível), Testosterona Livre (calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH, FSH, DHT (quando indicado), TSH, T4 Livre e T3 Livre (quando indicado)'
+          : 'Testosterona Total/Livre (ou calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH e FSH (quando indicado), DHT (quando indicado), TSH, T4 Livre e T3 Livre (quando indicado)',
     };
 
     baseLab.forEach((id, nome) {
@@ -365,11 +365,11 @@ class LabExamsEngine {
       if (input.idade >= 40) {
         addOrTag(
           id: 'psa',
-          nome: 'PSA Total e Livre',
+          nome: 'PSA Total (PSA Livre apenas se Total alterado)',
           secao: SecaoExame.laboratoriais,
           primeiroExame: '3 meses',
           periodicidade: '6 a 12 meses',
-          tag: 'Masculino 40+',
+          tag: 'Masculino 45+ (ou 40+ se histórico familiar)',
         );
         addOrTag(
           id: 'urologico_prostata',
@@ -378,14 +378,14 @@ class LabExamsEngine {
           secao: SecaoExame.imagemRastreamento,
           primeiroExame: '12 meses',
           periodicidade: 'Anual',
-          tag: 'Masculino 40+',
+          tag: 'Masculino 45+ (ou 40+ se histórico familiar)',
         );
         addOrTag(
           id: 'escore_calcio',
-          nome: 'Escore de Cálcio Coronariano',
+          nome: 'Escore de Cálcio / Angiotomografia de Coronárias (a critério médico)',
           secao: SecaoExame.cardiologicos,
           primeiroExame: 'Basal',
-          periodicidade: '3 a 5 anos',
+          periodicidade: '3 a 5 anos (se normal)',
           tag: 'Masculino 40+',
         );
       }
@@ -492,10 +492,10 @@ class LabExamsEngine {
         );
         addOrTag(
           id: 'escore_calcio',
-          nome: 'Escore de Cálcio Coronariano',
+          nome: 'Escore de Cálcio / Angiotomografia de Coronárias (a critério médico)',
           secao: SecaoExame.cardiologicos,
           primeiroExame: 'Basal',
-          periodicidade: '3 a 5 anos',
+          periodicidade: '3 a 5 anos (se normal)',
           tag: '50+ anos',
         );
         addOrTag(
@@ -728,9 +728,11 @@ class LabExamsEngine {
       buffer.writeln('');
     }
 
-    final bool painelFeminino = recomendacoes.values
-        .expand((l) => l)
-        .any((e) => e.id == 'hormonios_fem' || e.id == 'beta_hcg');
+    final todosExames = recomendacoes.values.expand((l) => l).toList();
+    final bool painelFeminino = todosExames.any(
+      (e) => e.id == 'hormonios_fem' || e.id == 'beta_hcg',
+    );
+    final bool temAngio = todosExames.any((e) => e.id == 'escore_calcio');
 
     buffer.writeln('ORIENTAÇÕES DE COLETA E ACOMPANHAMENTO:');
     buffer.writeln(
@@ -759,6 +761,22 @@ class LabExamsEngine {
       );
       buffer.writeln(
         '• Atenção: exames normais não eliminam o risco de efeitos virilizantes irreversíveis (alteração vocal, hipertrofia clitoriana, alopecia).',
+      );
+    }
+
+    if (temAngio) {
+      buffer.writeln('\nPREPARO ESPECÍFICO — ANGIOTOMOGRAFIA DE CORONÁRIAS:');
+      buffer.writeln(
+        '• Exige Creatinina recente antes do exame (segurança renal para contraste iodado).',
+      );
+      buffer.writeln(
+        '• Jejum de 4 horas (diferente do jejum de 8–12h do sangue).',
+      );
+      buffer.writeln(
+        '• Zero cafeína, pré-treinos, energéticos ou estimulantes nas 24h anteriores (mantém a FC baixa para nitidez da imagem).',
+      );
+      buffer.writeln(
+        '• Informar ao médico alergias a contraste ou uso de metformina.',
       );
     }
 

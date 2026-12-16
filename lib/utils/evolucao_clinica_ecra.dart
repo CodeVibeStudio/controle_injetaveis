@@ -121,20 +121,21 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
     final confirmar = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text(
-          'Excluir Registro',
-          style: TextStyle(color: AppColors.error, fontWeight: FontWeight.w700),
+        title: Text(
+          t.evolucao.excluir_titulo,
+          style: const TextStyle(
+            color: AppColors.error,
+            fontWeight: FontWeight.w700,
+          ),
         ),
-        content: const Text(
-          'Tem certeza que deseja excluir este registro clínico? Esta ação não pode ser desfeita.',
-        ),
+        content: Text(t.evolucao.excluir_desc),
         actions: [
           Row(
             children: [
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Cancelar'),
+                  child: Text(t.geral.cancelar),
                 ),
               ),
               const SizedBox(width: 12),
@@ -145,7 +146,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Excluir'),
+                  child: Text(t.evolucao.btn_excluir),
                 ),
               ),
             ],
@@ -301,8 +302,8 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                           Expanded(
                             child: Text(
                               modoEdicao
-                                  ? 'Editar Registro Clínico'
-                                  : 'Novo Registro Clínico',
+                                  ? t.evolucao.modal_editar
+                                  : t.evolucao.modal_novo,
                               style: const TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w800,
@@ -346,7 +347,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                     ),
                                     alignment: Alignment.center,
                                     child: Text(
-                                      'Exame de Sangue',
+                                      t.evolucao.tipo_sangue,
                                       style: TextStyle(
                                         color: !modoCorpo
                                             ? AppColors.primary
@@ -371,7 +372,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                     ),
                                     alignment: Alignment.center,
                                     child: Text(
-                                      'Bioimpedância / Medidas',
+                                      t.evolucao.tipo_corpo,
                                       style: TextStyle(
                                         color: modoCorpo
                                             ? AppColors.primary
@@ -413,8 +414,8 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                           }
                         },
                         child: InputDecorator(
-                          decoration: const InputDecoration(
-                            labelText: 'Data do Registro',
+                          decoration: InputDecoration(
+                            labelText: t.evolucao.data_registro,
                             isDense: true,
                           ),
                           child: Row(
@@ -437,9 +438,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                         ),
                       ),
                       const SizedBox(height: 10),
-                      const Text(
-                        'Preencha apenas os marcadores presentes no seu laudo:',
-                        style: TextStyle(
+                      Text(
+                        t.evolucao.instrucao_laudo,
+                        style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.textSecondary,
                         ),
@@ -536,8 +537,8 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                             TextField(
                               controller: obsCtrl,
                               maxLines: 2,
-                              decoration: const InputDecoration(
-                                labelText: 'Observações (opcional)',
+                              decoration: InputDecoration(
+                                labelText: t.evolucao.obs_opcional,
                                 isDense: true,
                               ),
                             ),
@@ -705,7 +706,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                 }
                               },
                               icon: const Icon(Icons.save_rounded),
-                              label: const Text('SALVAR REGISTRO'),
+                              label: Text(t.evolucao.btn_salvar),
                             ),
                     ],
                   ),
@@ -756,29 +757,29 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
               borderRadius: BorderRadius.circular(20),
               side: const BorderSide(color: AppColors.border),
             ),
-            child: const Padding(
-              padding: EdgeInsets.all(20),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.biotech_rounded,
                     size: 42,
                     color: AppColors.primary,
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   Text(
-                    'Nenhum resultado registrado ainda',
-                    style: TextStyle(
+                    t.evolucao.sem_resultados,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  SizedBox(height: 6),
+                  const SizedBox(height: 6),
                   Text(
-                    'Toque no botão abaixo para registrar seu primeiro exame de sangue ou bioimpedância e acompanhar sua evolução.',
+                    t.evolucao.sem_resultados_desc,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,
                     ),
@@ -828,7 +829,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                       Expanded(
                         child: Text(
                           alertas.isEmpty
-                              ? 'Último Exame: Tudo na Faixa'
+                              ? t.evolucao.tudo_na_faixa
                               : '${alertas.length} Marcador(es) para Avaliação Médica',
                           style: const TextStyle(
                             fontSize: 16,
@@ -927,17 +928,17 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Row(
+                      Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.monitor_weight_rounded,
                             color: AppColors.primary,
                             size: 22,
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Text(
-                            'Última Bioimpedância',
-                            style: TextStyle(
+                            t.evolucao.ultima_bio,
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
@@ -984,9 +985,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
 
         if (examesComResultado.isNotEmpty || medicoes.isNotEmpty) ...[
           const SizedBox(height: 20),
-          const Text(
-            'Histórico de Registros',
-            style: TextStyle(
+          Text(
+            t.evolucao.historico_titulo,
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -1203,10 +1204,10 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
 
         Expanded(
           child: registros.isEmpty
-              ? const Center(
+              ? Center(
                   child: Text(
-                    'Sem registros nesta categoria.',
-                    style: TextStyle(color: AppColors.textMuted),
+                    t.evolucao.sem_categoria,
+                    style: const TextStyle(color: AppColors.textMuted),
                   ),
                 )
               : SingleChildScrollView(
@@ -1392,9 +1393,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
         DropdownButtonFormField<String>(
           initialValue: marcador.id,
           isExpanded: true,
-          decoration: const InputDecoration(
-            labelText: 'Escolha o Marcador para Visualizar',
-            prefixIcon: Icon(Icons.show_chart_rounded),
+          decoration: InputDecoration(
+            labelText: t.evolucao.escolha_marcador,
+            prefixIcon: const Icon(Icons.show_chart_rounded),
           ),
           items: todos.map((m) {
             return DropdownMenuItem(
@@ -1417,9 +1418,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Text(
-              'Nenhum dado registrado para este marcador.',
-              style: TextStyle(color: AppColors.textMuted),
+            child: Text(
+              t.evolucao.sem_dados_marcador,
+              style: const TextStyle(color: AppColors.textMuted),
             ),
           )
         else
@@ -1670,7 +1671,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
               Icons.monitor_heart_rounded,
               color: AppColors.primary,
             ),
-            tooltip: 'Pressão Arterial (MRPA)',
+            tooltip: t.pressao.titulo,
             onPressed: () {
               Navigator.push(
                 context,

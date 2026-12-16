@@ -32,6 +32,7 @@ class MarcadorDefinicao {
   final double? criticoBaixoFem;
 
   final bool apenasMasculino;
+  final bool apenasFeminino;
   final int idadeMinima;
 
   const MarcadorDefinicao({
@@ -49,6 +50,7 @@ class MarcadorDefinicao {
     this.criticoBaixoMasc,
     this.criticoBaixoFem,
     this.apenasMasculino = false,
+    this.apenasFeminino = false,
     this.idadeMinima = 0,
   });
 
@@ -190,6 +192,19 @@ class ClinicalTrackerEngine {
       maxMasc: 1.0,
       criticoAltoMasc: 1.25,
       criticoAltoFem: 1.25,
+    ),
+    MarcadorDefinicao(
+      id: 'acido_urico',
+      nome: 'Ácido Úrico',
+      nomeCurto: 'Ácido Úrico',
+      unidade: 'mg/dL',
+      categoria: CategoriaMarcador.figadoRins,
+      minMasc: 3.4,
+      maxMasc: 7.0,
+      minFem: 2.4,
+      maxFem: 6.0,
+      criticoAltoMasc: 8.5,
+      criticoAltoFem: 7.5,
     ),
 
     // 3. LIPÍDIOS & INFLAMAÇÃO
@@ -339,6 +354,14 @@ class ClinicalTrackerEngine {
       criticoAltoFem: 450,
     ),
     MarcadorDefinicao(
+      id: 'progesterona',
+      nome: 'Progesterona',
+      nomeCurto: 'Progesterona',
+      unidade: 'ng/mL',
+      categoria: CategoriaMarcador.hormonal,
+      apenasFeminino: true,
+    ),
+    MarcadorDefinicao(
       id: 'shbg',
       nome: 'SHBG',
       nomeCurto: 'SHBG',
@@ -445,6 +468,30 @@ class ClinicalTrackerEngine {
       criticoAltoMasc: 350,
       criticoAltoFem: 350,
     ),
+    MarcadorDefinicao(
+      id: 'vitamina_d',
+      nome: 'Vitamina D (25-OH)',
+      nomeCurto: 'Vitamina D',
+      unidade: 'ng/mL',
+      categoria: CategoriaMarcador.metabolico,
+      minMasc: 30,
+      maxMasc: 100,
+      criticoBaixoMasc: 20,
+      criticoBaixoFem: 20,
+      criticoAltoMasc: 150,
+      criticoAltoFem: 150,
+    ),
+    MarcadorDefinicao(
+      id: 'vitamina_b12',
+      nome: 'Vitamina B12',
+      nomeCurto: 'Vit. B12',
+      unidade: 'pg/mL',
+      categoria: CategoriaMarcador.metabolico,
+      minMasc: 300,
+      maxMasc: 900,
+      criticoBaixoMasc: 200,
+      criticoBaixoFem: 200,
+    ),
 
     // 6. CORPO & BIOIMPEDÂNCIA
     MarcadorDefinicao(
@@ -528,6 +575,7 @@ class ClinicalTrackerEngine {
   }) {
     return todosMarcadores.where((m) {
       if (m.apenasMasculino && isFeminino) return false;
+      if (m.apenasFeminino && !isFeminino) return false;
       if (idade < m.idadeMinima) return false;
       if (categoria != null && m.categoria != categoria) return false;
       return true;
