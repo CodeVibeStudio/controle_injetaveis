@@ -110,28 +110,6 @@ class ClinicalTrackerEngine {
       criticoAltoMasc: 18.5,
       criticoAltoFem: 16.5,
     ),
-    MarcadorDefinicao(
-      id: 'pa_sistolica',
-      nome: 'Pressão Arterial Sistólica',
-      nomeCurto: 'PA Sistólica',
-      unidade: 'mmHg',
-      categoria: CategoriaMarcador.seguranca,
-      minMasc: 90,
-      maxMasc: 129,
-      criticoAltoMasc: 140,
-      criticoAltoFem: 140,
-    ),
-    MarcadorDefinicao(
-      id: 'pa_diastolica',
-      nome: 'Pressão Arterial Diastólica',
-      nomeCurto: 'PA Diastólica',
-      unidade: 'mmHg',
-      categoria: CategoriaMarcador.seguranca,
-      minMasc: 60,
-      maxMasc: 84,
-      criticoAltoMasc: 90,
-      criticoAltoFem: 90,
-    ),
 
     // 2. FÍGADO & RINS
     MarcadorDefinicao(

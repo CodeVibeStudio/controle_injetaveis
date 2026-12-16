@@ -7,7 +7,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_theme.dart';
 import '../i18n/translations.g.dart';
+import '../services/subscription_service.dart';
+import '../widgets/soft_paywall_modal.dart';
 import 'clinical_tracker_engine.dart';
+import 'pressao_arterial_ecra.dart';
 
 class EvolucaoClinicaEcra extends StatefulWidget {
   const EvolucaoClinicaEcra({super.key});
@@ -184,6 +187,25 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
     Map? registroEditado,
   }) async {
     final bool modoEdicao = registroEditado != null;
+
+    if (!modoEdicao && !SubscriptionService.instance.isPro) {
+      final examesComResultado = exames
+          .where(
+            (e) =>
+                e['resultados'] is Map && (e['resultados'] as Map).isNotEmpty,
+          )
+          .length;
+      final totalRegistros = examesComResultado + medicoes.length;
+      if (totalRegistros >= SubscriptionService.freeMaxClinicalRecords) {
+        await showSoftPaywallModal(
+          context,
+          title: t.pro.features.clinicalEvolution,
+          description: t.pro.subtitle,
+          icon: Icons.show_chart_rounded,
+        );
+        return;
+      }
+    }
     bool modoCorpo = iniciarEmCorpo;
     DateTime dataSelecionada = DateTime.now();
     final Map<String, TextEditingController> ctrls = {
@@ -1605,6 +1627,15 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
   }
 
   Future<void> _enviarRelatorioEmail() async {
+    if (!SubscriptionService.instance.isPro) {
+      await showSoftPaywallModal(
+        context,
+        title: t.pro.features.labEngine,
+        description: t.pro.subtitle,
+        icon: Icons.email_outlined,
+      );
+      return;
+    }
     final emailUsuario = supabase.auth.currentUser?.email ?? '';
     final corpo = _gerarRelatorioMedico();
     final Uri emailUri = Uri(
@@ -1635,6 +1666,19 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
         ),
         actions: [
           IconButton(
+            icon: const Icon(
+              Icons.monitor_heart_rounded,
+              color: AppColors.primary,
+            ),
+            tooltip: 'Pressão Arterial (MRPA)',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PressaoArterialEcra()),
+              );
+            },
+          ),
+          IconButton(
             icon: const Icon(Icons.email_outlined),
             tooltip: t.evolucao.tooltip_email,
             onPressed: _enviarRelatorioEmail,
@@ -1642,8 +1686,18 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
           IconButton(
             icon: const Icon(Icons.copy_rounded),
             tooltip: t.evolucao.tooltip_copiar,
-            onPressed: () {
+            onPressed: () async {
+              if (!SubscriptionService.instance.isPro) {
+                await showSoftPaywallModal(
+                  context,
+                  title: t.pro.features.labEngine,
+                  description: t.pro.subtitle,
+                  icon: Icons.copy_rounded,
+                );
+                return;
+              }
               Clipboard.setData(ClipboardData(text: _gerarRelatorioMedico()));
+              if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(t.evolucao.msg_copiado),

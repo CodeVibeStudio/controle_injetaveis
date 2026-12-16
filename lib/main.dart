@@ -24,11 +24,15 @@ import 'utils/calculadora_reconstituicao_ecra.dart';
 import 'utils/simulador_ciclos_ecra.dart';
 import 'utils/lab_exams_engine.dart';
 import 'utils/evolucao_clinica_ecra.dart';
+import 'utils/pressao_arterial_ecra.dart';
 import 'features/peptidedb/screens/peptidedb_base_ecra.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'i18n/translations.g.dart';
+import 'services/subscription_service.dart';
+import 'screens/paywall_ecra.dart';
+import 'widgets/soft_paywall_modal.dart';
 
 // ==========================================================
 // MOTOR DE NOTIFICAÇÕES CORRIGIDO
@@ -161,6 +165,7 @@ bool sessaoRecemLogada = false;
 
 Future<void> sairDaConta(BuildContext context) async {
   sessaoRecemLogada = false;
+  await SubscriptionService.instance.logout();
   await Supabase.instance.client.auth.signOut();
   if (context.mounted) {
     Navigator.of(context).pushAndRemoveUntil(
@@ -217,6 +222,15 @@ void main() async {
       url: 'https://fdwrcrkjudadnwcqheoq.supabase.co',
       anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZkd3JjcmtqdWRhZG53Y3FoZW9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2OTUyODUsImV4cCI6MjEwNjI3MTI4NX0.0nzSgxmFp3Tc7PGcMKyBP3cTUrzXlR9mlj3NcVkQFUE',
     );
+
+    await SubscriptionService.instance.init();
+    final currentUserId = Supabase.instance.client.auth.currentUser?.id;
+    if (currentUserId != null) {
+      await SubscriptionService.instance.syncUser(currentUserId);
+    }
+    Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+      SubscriptionService.instance.syncUser(data.session?.user.id);
+    });
 
     runApp(TranslationProvider(child: const InjetaveisApp()));
   } catch (e, stackTrace) {
@@ -449,16 +463,13 @@ class _LoginEcraState extends State<LoginEcra> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: AppColors.navPillActive,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: const Icon(
-                            Icons.vaccines_rounded,
-                            size: 48,
-                            color: AppColors.primary,
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: Image.asset(
+                            'assets/icone_app.webp',
+                            width: 84,
+                            height: 84,
+                            fit: BoxFit.cover,
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -597,7 +608,7 @@ class _LoginEcraState extends State<LoginEcra> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(4),
                           child: Image.asset(
-                            'assets/logo.png',
+                            'assets/logo.webp',
                             height: 24,
                             width: 24,
                             fit: BoxFit.cover,
@@ -659,6 +670,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
   bool exigeExames = false;
 
   Map<String, dynamic>? agendamentoAtivo;
+  Map<String, dynamic>? ultimaPressao;
 
   Widget _formatarTextoDose(String textoOriginal) {
     final spans = <TextSpan>[];
@@ -732,9 +744,35 @@ class _DashboardEcraState extends State<DashboardEcra> {
     _arranqueSeguro();
   }
 
+  Future<void> _carregarUltimaPressao() async {
+    final userId = supabase.auth.currentUser?.id;
+    if (userId == null) return;
+    try {
+      final res = await supabase
+          .from('medicoes_pressao')
+          .select('sistolica, diastolica, bpm, data_hora')
+          .eq('user_id', userId)
+          .order('data_hora', ascending: false)
+          .limit(1);
+      if (mounted) {
+        setState(() {
+          ultimaPressao = res.isNotEmpty
+              ? Map<String, dynamic>.from(res.first)
+              : null;
+        });
+      }
+    } catch (e) {
+      debugPrint('Erro ao carregar última pressão: $e');
+    }
+  }
+
   Future<void> _arranqueSeguro() async {
     setState(() => carregando = true);
-    await Future.wait([_verificarAgendamentoAtivo(), _calcularExames()]);
+    await Future.wait([
+      _verificarAgendamentoAtivo(),
+      _calcularExames(),
+      _carregarUltimaPressao(),
+    ]);
     await _carregarResumo();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -2212,6 +2250,94 @@ class _DashboardEcraState extends State<DashboardEcra> {
                               ),
                             ),
                             const SizedBox(height: 12),
+                            Builder(
+                              builder: (context) {
+                                Color corCard = AppColors.primary;
+                                String subtitulo = t.pressao.card_subtitulo;
+
+                                if (ultimaPressao != null) {
+                                  final pas =
+                                      ultimaPressao!['sistolica'] as int;
+                                  final pad =
+                                      ultimaPressao!['diastolica'] as int;
+                                  final bpm = ultimaPressao!['bpm'];
+                                  final dt = DateTime.tryParse(
+                                    ultimaPressao!['data_hora'].toString(),
+                                  )?.toLocal();
+                                  final dataStr = dt != null
+                                      ? '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')} ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}'
+                                      : '';
+                                  final bpmStr = bpm != null
+                                      ? ' • $bpm bpm'
+                                      : '';
+
+                                  if (pas >= 140 || pad >= 90) {
+                                    corCard = AppColors.error;
+                                  } else if (pas >= 120 || pad >= 80) {
+                                    corCard = AppColors.warning;
+                                  } else {
+                                    corCard = AppColors.success;
+                                  }
+                                  subtitulo = t.pressao.ultima_medicao(
+                                    pas: pas,
+                                    pad: pad,
+                                    bpm: bpmStr,
+                                    data: dataStr,
+                                  );
+                                }
+
+                                return Card(
+                                  color: AppColors.surface,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(20),
+                                    side: BorderSide(
+                                      color: corCard.withValues(alpha: 0.5),
+                                    ),
+                                  ),
+                                  child: ListTile(
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 18,
+                                      vertical: 8,
+                                    ),
+                                    leading: CircleAvatar(
+                                      backgroundColor: corCard.withValues(
+                                        alpha: 0.14,
+                                      ),
+                                      child: Icon(
+                                        Icons.monitor_heart_rounded,
+                                        color: corCard,
+                                      ),
+                                    ),
+                                    title: Text(
+                                      t.pressao.titulo,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.textPrimary,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      subtitulo,
+                                      style: const TextStyle(
+                                        fontSize: 12.5,
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                    trailing: Icon(
+                                      Icons.chevron_right_rounded,
+                                      color: corCard,
+                                    ),
+                                    onTap: () => Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const PressaoArterialEcra(),
+                                      ),
+                                    ).then((_) => _carregarUltimaPressao()),
+                                  ),
+                                );
+                              },
+                            ),
+                            const SizedBox(height: 12),
                             Card(
                               color: AppColors.surface,
                               shape: RoundedRectangleBorder(
@@ -2284,6 +2410,7 @@ class SetupEcra extends StatefulWidget {
 
 class _SetupEcraState extends State<SetupEcra> {
   final supabase = Supabase.instance.client;
+  int _qtdMedicamentosAtivos = 0;
 
   Widget _formatarTextoDose(String textoOriginal) {
     final spans = <TextSpan>[];
@@ -2366,6 +2493,7 @@ class _SetupEcraState extends State<SetupEcra> {
           )
           .toList();
 
+      _qtdMedicamentosAtivos = listaFiltrada.length;
       await prefs.setString('cache_medicamentos', jsonEncode(listaFiltrada));
 
       return listaFiltrada;
@@ -2440,7 +2568,18 @@ class _SetupEcraState extends State<SetupEcra> {
         centerTitle: true,
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
+        onPressed: () async {
+          if (!SubscriptionService.instance.isPro &&
+              _qtdMedicamentosAtivos >= SubscriptionService.freeMaxActiveMeds) {
+            await showSoftPaywallModal(
+              context,
+              title: t.pro.features.unlimitedMeds,
+              description: t.pro.subtitle,
+              icon: Icons.medication_outlined,
+            );
+            return;
+          }
+          if (!context.mounted) return;
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -2672,7 +2811,17 @@ class _SetupEcraState extends State<SetupEcra> {
                     size: 22,
                     color: Color(0xFF22D3EE),
                   ),
-                  onTap: () {
+                  onTap: () async {
+                    if (!SubscriptionService.instance.isPro) {
+                      await showSoftPaywallModal(
+                        context,
+                        title: t.pro.features.simulator,
+                        description: t.pro.subtitle,
+                        icon: Icons.auto_graph_rounded,
+                      );
+                      return;
+                    }
+                    if (!context.mounted) return;
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -3029,6 +3178,15 @@ class _FormularioMedicamentoEcraState extends State<FormularioMedicamentoEcra> {
   }
 
   Future<void> _abrirSeletorDeMix() async {
+    if (!SubscriptionService.instance.isPro) {
+      await showSoftPaywallModal(
+        context,
+        title: t.pro.features.unlimitedMeds,
+        description: t.pro.subtitle,
+        icon: Icons.science_rounded,
+      );
+      return;
+    }
     setState(() => carregando = true);
     List<dynamic> meusMedicamentos = [];
     try {
@@ -6465,7 +6623,8 @@ class _GuiaFaqEcraState extends State<GuiaFaqEcra> {
                             context: context,
                             titulo: t.guia_conteudo.seringas_btn,
                             icone: Icons.science_outlined,
-                            caminhoImagem: 'assets/regiao/agulhas_seringas.png',
+                            caminhoImagem:
+                                'assets/regiao/agulhas_seringas.webp',
                           ),
                           const SizedBox(height: 12),
                           Text(
@@ -6566,32 +6725,32 @@ class _GuiaFaqEcraState extends State<GuiaFaqEcra> {
                             context: context,
                             titulo: t.guia_conteudo.mapas_btn1,
                             icone: Icons.accessibility_new,
-                            caminhoImagem: 'assets/regiao/barriga.png',
+                            caminhoImagem: 'assets/regiao/barriga.webp',
                           ),
                           _buildImageButton(
                             context: context,
                             titulo: t.guia_conteudo.mapas_btn2,
                             icone: Icons.airline_seat_flat_angled,
-                            caminhoImagem: 'assets/regiao/flancos.png',
+                            caminhoImagem: 'assets/regiao/flancos.webp',
                           ),
                           _buildImageButton(
                             context: context,
                             titulo: t.guia_conteudo.mapas_btn3,
                             icone: Icons.directions_run,
-                            caminhoImagem: 'assets/regiao/gluteos.png',
+                            caminhoImagem: 'assets/regiao/gluteos.webp',
                           ),
                           _buildImageButton(
                             context: context,
                             titulo: t.guia_conteudo.mapas_btn4,
                             icone: Icons.boy,
                             caminhoImagem:
-                                'assets/regiao/coxa_vastolateral.png',
+                                'assets/regiao/coxa_vastolateral.webp',
                           ),
                           _buildImageButton(
                             context: context,
                             titulo: t.guia_conteudo.mapas_btn5,
                             icone: Icons.shutter_speed_sharp,
-                            caminhoImagem: 'assets/regiao/deltoide.png',
+                            caminhoImagem: 'assets/regiao/deltoide.webp',
                           ),
                         ],
                       ),
@@ -7145,7 +7304,90 @@ class _PerfilEcraState extends State<PerfilEcra> {
                             height: 1.4,
                           ),
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 20),
+                        ListenableBuilder(
+                          listenable: SubscriptionService.instance,
+                          builder: (context, _) {
+                            final sub = SubscriptionService.instance;
+                            final isPro = sub.isPro;
+                            final isEarly = sub.isEarlyAdopterActive;
+
+                            return Card(
+                              color: isPro
+                                  ? AppColors.surfaceHighlight
+                                  : AppColors.surface,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                                side: BorderSide(
+                                  color: isPro
+                                      ? AppColors.primary
+                                      : AppColors.border,
+                                ),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(14),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          isPro
+                                              ? Icons.workspace_premium_rounded
+                                              : Icons.lock_open_rounded,
+                                          color: isPro
+                                              ? AppColors.primary
+                                              : AppColors.textSecondary,
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Text(
+                                            isPro
+                                                ? t.pro.title
+                                                : 'Plano Gratuito (Free)',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 15,
+                                              color: AppColors.textPrimary,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    if (isEarly) ...[
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        t.pro.earlyAdopterBanner,
+                                        style: const TextStyle(
+                                          fontSize: 12.5,
+                                          color: AppColors.success,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                    if (!isPro) ...[
+                                      const SizedBox(height: 10),
+                                      ElevatedButton(
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const PaywallEcra(),
+                                            ),
+                                          );
+                                        },
+                                        child: Text(t.pro.softPaywall.cta),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 20),
                         TextFormField(
                           controller: nomeCtrl,
                           decoration: InputDecoration(

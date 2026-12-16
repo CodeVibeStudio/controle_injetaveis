@@ -64,6 +64,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$navegacao$pt navegacao = Translations$navegacao$pt.internal(_root);
 	late final Translations$evolucao$pt evolucao = Translations$evolucao$pt.internal(_root);
 	late final Translations$cronograma_modal$pt cronograma_modal = Translations$cronograma_modal$pt.internal(_root);
+	late final Translations$pro$pt pro = Translations$pro$pt.internal(_root);
+	late final Translations$pressao$pt pressao = Translations$pressao$pt.internal(_root);
 }
 
 // Path: notificacoes
@@ -393,14 +395,14 @@ class Translations$guia_conteudo$pt {
 	/// pt: '⚖️ TERMOS DE RESPONSABILIDADE E PRIVACIDADE'
 	String get termos_titulo => '⚖️ TERMOS DE RESPONSABILIDADE E PRIVACIDADE';
 
-	/// pt: 'Ao utilizar o Controle de Injetáveis, o usuário declara estar plenamente ciente de que: 1. O usuário assume TOTAL e exclusiva responsabilidade pelas doses, misturas (Mix), saldos de frasco e protocolos gerados. 2. A CodeVibe Studio NÃO se responsabiliza por erros de preenchimento ou cálculos equivocados gerados por dados incorretos. 3. O "Painel de Exames", a "Evolução Clínica" (alertas, semáforo e gráficos), o "Simulador de Ciclos", o módulo "PeptideDB BR" (catálogo e Misturas & Alertas) e o "Assistente Clínico IA" são ferramentas exclusivamente informativas, educacionais e matemáticas de apoio à análise. NÃO têm valor de diagnóstico, prescrição ou aconselhamento médico. 4. Privacidade (LGPD) e Uso de IA: Seus dados de saúde são armazenados de forma privada com isolamento individual de acesso e nunca são vendidos ou compartilhados com terceiros. Ao utilizar o Assistente Clínico IA, apenas o texto da consulta é enviado de forma criptografada a servidores externos (Vercel e API Google Gemini) exclusivamente para geração da resposta. Embora o aplicativo mascare automaticamente CPFs, telefones e e-mails, é vedada a inserção de dados identificáveis de pacientes nas consultas. Você pode editar ou excluir seus registros a qualquer momento. 5. O usuário isenta os criadores de qualquer complicação clínica decorrente do uso desta ferramenta organizacional.'
-	String get termos_texto => 'Ao utilizar o Controle de Injetáveis, o usuário declara estar plenamente ciente de que:\n\n1. O usuário assume TOTAL e exclusiva responsabilidade pelas doses, misturas (Mix), saldos de frasco e protocolos gerados.\n2. A CodeVibe Studio NÃO se responsabiliza por erros de preenchimento ou cálculos equivocados gerados por dados incorretos.\n3. O "Painel de Exames", a "Evolução Clínica" (alertas, semáforo e gráficos), o "Simulador de Ciclos", o módulo "PeptideDB BR" (catálogo e Misturas & Alertas) e o "Assistente Clínico IA" são ferramentas exclusivamente informativas, educacionais e matemáticas de apoio à análise. NÃO têm valor de diagnóstico, prescrição ou aconselhamento médico.\n4. Privacidade (LGPD) e Uso de IA: Seus dados de saúde são armazenados de forma privada com isolamento individual de acesso e nunca são vendidos ou compartilhados com terceiros. Ao utilizar o Assistente Clínico IA, apenas o texto da consulta é enviado de forma criptografada a servidores externos (Vercel e API Google Gemini) exclusivamente para geração da resposta. Embora o aplicativo mascare automaticamente CPFs, telefones e e-mails, é vedada a inserção de dados identificáveis de pacientes nas consultas. Você pode editar ou excluir seus registros a qualquer momento.\n5. O usuário isenta os criadores de qualquer complicação clínica decorrente do uso desta ferramenta organizacional.';
+	/// pt: 'Ao utilizar o Controle de Injetáveis, o usuário declara estar plenamente ciente de que: 1. O usuário assume TOTAL e exclusiva responsabilidade pelas doses, misturas (Mix), saldos de frasco e protocolos gerados. 2. A CodeVibe Studio NÃO se responsabiliza por erros de preenchimento ou cálculos equivocados gerados por dados incorretos. 3. O "Painel de Exames", a "Evolução Clínica" (alertas, semáforo e gráficos), o "Diário de Pressão Arterial (MRPA)" (classificações SBC 2025 e médias), o "Simulador de Ciclos", o módulo "PeptideDB BR" (catálogo e Misturas & Alertas) e o "Assistente Clínico IA" são ferramentas exclusivamente informativas, educacionais e matemáticas de apoio à análise. NÃO têm valor de diagnóstico, prescrição ou aconselhamento médico. 4. Privacidade (LGPD) e Uso de IA: Seus dados de saúde são armazenados de forma privada com isolamento individual de acesso e nunca são vendidos ou compartilhados com terceiros. Ao utilizar o Assistente Clínico IA, apenas o texto da consulta é enviado de forma criptografada a servidores externos (Vercel e API Google Gemini) exclusivamente para geração da resposta. Embora o aplicativo mascare automaticamente CPFs, telefones e e-mails, é vedada a inserção de dados identificáveis de pacientes nas consultas. Você pode editar ou excluir seus registros a qualquer momento. 5. Plano PRO e Assinaturas: Recursos avançados podem exigir assinatura PRO ou compra vitalícia. Cobranças, renovações automáticas, cancelamentos e reembolsos são gerenciados exclusivamente pela Google Play Store conforme suas políticas. 6. O usuário isenta os criadores de qualquer complicação clínica decorrente do uso desta ferramenta organizacional.'
+	String get termos_texto => 'Ao utilizar o Controle de Injetáveis, o usuário declara estar plenamente ciente de que:\n\n1. O usuário assume TOTAL e exclusiva responsabilidade pelas doses, misturas (Mix), saldos de frasco e protocolos gerados.\n2. A CodeVibe Studio NÃO se responsabiliza por erros de preenchimento ou cálculos equivocados gerados por dados incorretos.\n3. O "Painel de Exames", a "Evolução Clínica" (alertas, semáforo e gráficos), o "Diário de Pressão Arterial (MRPA)" (classificações SBC 2025 e médias), o "Simulador de Ciclos", o módulo "PeptideDB BR" (catálogo e Misturas & Alertas) e o "Assistente Clínico IA" são ferramentas exclusivamente informativas, educacionais e matemáticas de apoio à análise. NÃO têm valor de diagnóstico, prescrição ou aconselhamento médico.\n4. Privacidade (LGPD) e Uso de IA: Seus dados de saúde são armazenados de forma privada com isolamento individual de acesso e nunca são vendidos ou compartilhados com terceiros. Ao utilizar o Assistente Clínico IA, apenas o texto da consulta é enviado de forma criptografada a servidores externos (Vercel e API Google Gemini) exclusivamente para geração da resposta. Embora o aplicativo mascare automaticamente CPFs, telefones e e-mails, é vedada a inserção de dados identificáveis de pacientes nas consultas. Você pode editar ou excluir seus registros a qualquer momento.\n5. Plano PRO e Assinaturas: Recursos avançados podem exigir assinatura PRO ou compra vitalícia. Cobranças, renovações automáticas, cancelamentos e reembolsos são gerenciados exclusivamente pela Google Play Store conforme suas políticas.\n6. O usuário isenta os criadores de qualquer complicação clínica decorrente do uso desta ferramenta organizacional.';
 
 	/// pt: '🚨 AVISO MÉDICO IMPORTANTE'
 	String get aviso_titulo => '🚨 AVISO MÉDICO IMPORTANTE';
 
-	/// pt: 'Este aplicativo é exclusivamente uma ferramenta de apoio logístico e matemático. ELE NÃO SUBSTITUI A ORIENTAÇÃO MÉDICA. • O aplicativo não receita, não prescreve e não recomenda tratamentos. • Diante de qualquer marcador alterado na Evolução Clínica, leve o relatório ao seu médico para avaliação. • Em caso de dor extrema, febre, vermelhidão intensa, inchaço, falta de ar ou qualquer mal-estar após uma aplicação, PROCURE UMA EMERGÊNCIA HOSPITALAR IMEDIATAMENTE ou contate o seu médico. • Nunca inicie, titule ou altere dosagens sem o conhecimento e autorização do seu profissional de saúde.'
-	String get aviso_texto => 'Este aplicativo é exclusivamente uma ferramenta de apoio logístico e matemático. ELE NÃO SUBSTITUI A ORIENTAÇÃO MÉDICA.\n\n• O aplicativo não receita, não prescreve e não recomenda tratamentos.\n• Diante de qualquer marcador alterado na Evolução Clínica, leve o relatório ao seu médico para avaliação.\n• Em caso de dor extrema, febre, vermelhidão intensa, inchaço, falta de ar ou qualquer mal-estar após uma aplicação, PROCURE UMA EMERGÊNCIA HOSPITALAR IMEDIATAMENTE ou contate o seu médico.\n• Nunca inicie, titule ou altere dosagens sem o conhecimento e autorização do seu profissional de saúde.';
+	/// pt: 'Este aplicativo é exclusivamente uma ferramenta de apoio logístico e matemático. ELE NÃO SUBSTITUI A ORIENTAÇÃO MÉDICA. • O aplicativo não receita, não prescreve e não recomenda tratamentos. • Diante de qualquer marcador alterado na Evolução Clínica ou média elevada no Diário de Pressão Arterial (MRPA), leve o relatório ao seu médico para avaliação. • Em caso de pressão muito elevada (ex.: ≥ 180×110 mmHg), dor no peito, falta de ar, dor extrema, febre, vermelhidão intensa ou qualquer mal-estar, PROCURE UMA EMERGÊNCIA HOSPITALAR IMEDIATAMENTE. • Nunca inicie, titule ou altere dosagens sem o conhecimento e autorização do seu profissional de saúde.'
+	String get aviso_texto => 'Este aplicativo é exclusivamente uma ferramenta de apoio logístico e matemático. ELE NÃO SUBSTITUI A ORIENTAÇÃO MÉDICA.\n\n• O aplicativo não receita, não prescreve e não recomenda tratamentos.\n• Diante de qualquer marcador alterado na Evolução Clínica ou média elevada no Diário de Pressão Arterial (MRPA), leve o relatório ao seu médico para avaliação.\n• Em caso de pressão muito elevada (ex.: ≥ 180×110 mmHg), dor no peito, falta de ar, dor extrema, febre, vermelhidão intensa ou qualquer mal-estar, PROCURE UMA EMERGÊNCIA HOSPITALAR IMEDIATAMENTE.\n• Nunca inicie, titule ou altere dosagens sem o conhecimento e autorização do seu profissional de saúde.';
 
 	/// pt: '🧼 HIGIENE E ASSEPSIA'
 	String get higiene_titulo => '🧼 HIGIENE E ASSEPSIA';
@@ -411,8 +413,8 @@ class Translations$guia_conteudo$pt {
 	/// pt: '📱 COMO USAR O APLICATIVO'
 	String get como_usar_titulo => '📱 COMO USAR O APLICATIVO';
 
-	/// pt: '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação. • Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo. • Evolução Clínica: Registre exames de sangue e bioimpedância/medidas. Acompanhe alertas de marcadores fora da faixa, tabela comparativa com semáforo colorido, gráficos com faixa de referência e envie relatórios limpos por e-mail ou cópia para o seu médico. • Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação. • Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes. • PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).'
-	String get como_usar_texto => '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação.\n\n• Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo.\n\n• Evolução Clínica: Registre exames de sangue e bioimpedância/medidas. Acompanhe alertas de marcadores fora da faixa, tabela comparativa com semáforo colorido, gráficos com faixa de referência e envie relatórios limpos por e-mail ou cópia para o seu médico.\n\n• Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação.\n\n• Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes.\n\n• PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).';
+	/// pt: '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação. • Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo. • Evolução Clínica e Pressão Arterial (MRPA): Registre exames de sangue, bioimpedância/medidas e aferições diárias de pressão arterial (Sistólica, Diastólica, Pulso e medicações orais). Acompanhe alertas (Diretriz SBC 2025), médias semanais, gráficos evolutivos e envie relatórios limpos por e-mail ou cópia para o seu médico. • Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação. • Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes. • PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).'
+	String get como_usar_texto => '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação.\n\n• Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo.\n\n• Evolução Clínica e Pressão Arterial (MRPA): Registre exames de sangue, bioimpedância/medidas e aferições diárias de pressão arterial (Sistólica, Diastólica, Pulso e medicações orais). Acompanhe alertas (Diretriz SBC 2025), médias semanais, gráficos evolutivos e envie relatórios limpos por e-mail ou cópia para o seu médico.\n\n• Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação.\n\n• Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes.\n\n• PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).';
 
 	/// pt: '🧬 CÉREBRO ANALÍTICO E EXAMES'
 	String get cerebro_titulo => '🧬 CÉREBRO ANALÍTICO E EXAMES';
@@ -1191,6 +1193,215 @@ class Translations$cronograma_modal$pt {
 	String get btn_informe_qtd => 'INFORME A QUANTIDADE';
 }
 
+// Path: pro
+class Translations$pro$pt {
+	Translations$pro$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Controle de Injetáveis PRO'
+	String get title => 'Controle de Injetáveis PRO';
+
+	/// pt: 'Protocolos ilimitados, inteligência clínica e segurança total em um só lugar.'
+	String get subtitle => 'Protocolos ilimitados, inteligência clínica e segurança total em um só lugar.';
+
+	/// pt: 'MAIS POPULAR • 50% OFF'
+	String get badgeBestValue => 'MAIS POPULAR • 50% OFF';
+
+	/// pt: '7 dias grátis'
+	String get trialBadge => '7 dias grátis';
+
+	/// pt: 'Você é um Fundador! Acesso PRO liberado gratuitamente por 30 dias.'
+	String get earlyAdopterBanner => 'Você é um Fundador! Acesso PRO liberado gratuitamente por 30 dias.';
+
+	/// pt: 'Anual'
+	String get planAnnual => 'Anual';
+
+	/// pt: 'Mensal'
+	String get planMonthly => 'Mensal';
+
+	/// pt: 'Vitalício'
+	String get planLifetime => 'Vitalício';
+
+	/// pt: '/ano'
+	String get perYear => '/ano';
+
+	/// pt: '/mês'
+	String get perMonth => '/mês';
+
+	/// pt: 'pagamento único'
+	String get oneTime => 'pagamento único';
+
+	/// pt: 'Começar agora'
+	String get ctaSubscribe => 'Começar agora';
+
+	/// pt: 'Testar 7 dias grátis'
+	String get ctaStartTrial => 'Testar 7 dias grátis';
+
+	/// pt: 'Restaurar compras'
+	String get restorePurchases => 'Restaurar compras';
+
+	/// pt: 'Assinatura restaurada com sucesso!'
+	String get restoredSuccess => 'Assinatura restaurada com sucesso!';
+
+	/// pt: 'Nenhuma assinatura ativa encontrada nesta conta Google.'
+	String get restoredEmpty => 'Nenhuma assinatura ativa encontrada nesta conta Google.';
+
+	/// pt: 'Bem-vindo ao PRO! Todos os recursos foram liberados.'
+	String get purchaseSuccess => 'Bem-vindo ao PRO! Todos os recursos foram liberados.';
+
+	/// pt: 'Não foi possível concluir a compra. Tente novamente.'
+	String get purchaseError => 'Não foi possível concluir a compra. Tente novamente.';
+
+	/// pt: 'Carregando planos...'
+	String get loadingPlans => 'Carregando planos...';
+
+	/// pt: 'Planos indisponíveis no momento. Verifique sua conexão.'
+	String get plansUnavailable => 'Planos indisponíveis no momento. Verifique sua conexão.';
+
+	/// pt: 'A assinatura renova automaticamente, exceto se cancelada até 24h antes do fim do período atual nas configurações da Google Play Store.'
+	String get legalNotice => 'A assinatura renova automaticamente, exceto se cancelada até 24h antes do fim do período atual nas configurações da Google Play Store.';
+
+	late final Translations$pro$features$pt features = Translations$pro$features$pt.internal(_root);
+	late final Translations$pro$softPaywall$pt softPaywall = Translations$pro$softPaywall$pt.internal(_root);
+}
+
+// Path: pressao
+class Translations$pressao$pt {
+	Translations$pressao$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Pressão Arterial (MRPA)'
+	String get titulo => 'Pressão Arterial (MRPA)';
+
+	/// pt: 'Acompanhe sua PA diária (MRPA), pulso e medicações orais.'
+	String get card_subtitulo => 'Acompanhe sua PA diária (MRPA), pulso e medicações orais.';
+
+	/// pt: 'Última: ${pas}×${pad} mmHg${bpm} (${data})'
+	String ultima_medicao({required Object pas, required Object pad, required Object bpm, required Object data}) => 'Última: ${pas}×${pad} mmHg${bpm} (${data})';
+
+	/// pt: 'Medir Pressão'
+	String get btn_medir => 'Medir Pressão';
+
+	/// pt: 'Nova Medição de Pressão'
+	String get modal_novo => 'Nova Medição de Pressão';
+
+	/// pt: 'Editar Medição de Pressão'
+	String get modal_editar => 'Editar Medição de Pressão';
+
+	/// pt: 'Data'
+	String get data => 'Data';
+
+	/// pt: 'Hora'
+	String get hora => 'Hora';
+
+	/// pt: 'Sistólica'
+	String get sistolica => 'Sistólica';
+
+	/// pt: 'Diastólica'
+	String get diastolica => 'Diastólica';
+
+	/// pt: 'Pulso'
+	String get pulso => 'Pulso';
+
+	/// pt: 'Momento da Aferição'
+	String get momento_titulo => 'Momento da Aferição';
+
+	Map<String, String> get momentos => {
+		'jejum': 'Ao acordar (Jejum)',
+		'tarde': 'Tarde / Pós-protocolo',
+		'noite': 'Noite',
+		'pos_treino': 'Pós-treino',
+		'sintomatico': 'Sintomático',
+	};
+
+	/// pt: 'Medicações Orais / Suplementos (opcional)'
+	String get orais_label => 'Medicações Orais / Suplementos (opcional)';
+
+	/// pt: 'Ex: Clembuterol 40mcg, T4 100mcg...'
+	String get orais_hint => 'Ex: Clembuterol 40mcg, T4 100mcg...';
+
+	/// pt: 'Observações (opcional)'
+	String get obs_label => 'Observações (opcional)';
+
+	/// pt: 'Ex: 4h após dose, leve dor de cabeça...'
+	String get obs_hint => 'Ex: 4h após dose, leve dor de cabeça...';
+
+	/// pt: 'SALVAR MEDIÇÃO'
+	String get btn_salvar => 'SALVAR MEDIÇÃO';
+
+	/// pt: 'Informe valores válidos de Sistólica e Diastólica.'
+	String get erro_valores => 'Informe valores válidos de Sistólica e Diastólica.';
+
+	/// pt: 'Medição registrada com sucesso!'
+	String get msg_salvo => 'Medição registrada com sucesso!';
+
+	/// pt: 'Medição excluída com sucesso!'
+	String get msg_excluido => 'Medição excluída com sucesso!';
+
+	/// pt: 'Excluir Medição'
+	String get excluir_titulo => 'Excluir Medição';
+
+	/// pt: 'Tem certeza que deseja excluir esta medição de pressão arterial? Esta ação não pode ser desfeita.'
+	String get excluir_desc => 'Tem certeza que deseja excluir esta medição de pressão arterial? Esta ação não pode ser desfeita.';
+
+	/// pt: 'Média dos últimos ${dias} dias (${qtd} aferições)'
+	String media_titulo({required Object dias, required Object qtd}) => 'Média dos últimos ${dias} dias (${qtd} aferições)';
+
+	/// pt: 'Média residencial acima de 130×80 mmHg (meta MRPA — Diretriz SBC 2025). Compartilhe o histórico com seu médico.'
+	String get alerta_mrpa => 'Média residencial acima de 130×80 mmHg (meta MRPA — Diretriz SBC 2025). Compartilhe o histórico com seu médico.';
+
+	/// pt: 'Gráfico Evolutivo (Sistólica × Diastólica)'
+	String get grafico_pro_titulo => 'Gráfico Evolutivo (Sistólica × Diastólica)';
+
+	/// pt: 'Recurso PRO — visualize tendências de 7, 14, 30 e 90 dias.'
+	String get grafico_pro_sub => 'Recurso PRO — visualize tendências de 7, 14, 30 e 90 dias.';
+
+	/// pt: 'Registre pelo menos 2 medições no período para ver o gráfico.'
+	String get grafico_minimo => 'Registre pelo menos 2 medições no período para ver o gráfico.';
+
+	/// pt: 'Nenhuma medição nos últimos dias'
+	String get sem_medicoes => 'Nenhuma medição nos últimos dias';
+
+	/// pt: 'Registre sua pressão ao acordar (em jejum) e 4h a 6h depois para acompanhar a resposta ao protocolo.'
+	String get sem_medicoes_desc => 'Registre sua pressão ao acordar (em jejum) e 4h a 6h depois para acompanhar a resposta ao protocolo.';
+
+	/// pt: 'Histórico de Aferições'
+	String get historico_titulo => 'Histórico de Aferições';
+
+	/// pt: 'Orais: '
+	String get orais_prefix => 'Orais: ';
+
+	/// pt: 'Enviar relatório por e-mail'
+	String get tooltip_email => 'Enviar relatório por e-mail';
+
+	/// pt: 'Copiar relatório médico'
+	String get tooltip_copiar => 'Copiar relatório médico';
+
+	/// pt: 'Relatório de pressão copiado!'
+	String get msg_copiado => 'Relatório de pressão copiado!';
+
+	/// pt: 'PA Normal'
+	String get class_normal => 'PA Normal';
+
+	/// pt: 'Pré-hipertensão'
+	String get class_pre => 'Pré-hipertensão';
+
+	/// pt: 'Hipertensão Estágio 1'
+	String get class_est1 => 'Hipertensão Estágio 1';
+
+	/// pt: 'Hipertensão Estágio 2'
+	String get class_est2 => 'Hipertensão Estágio 2';
+
+	/// pt: 'Hipertensão Estágio 3'
+	String get class_est3 => 'Hipertensão Estágio 3';
+}
+
 // Path: exames.nomes
 class Translations$exames$nomes$pt {
 	Translations$exames$nomes$pt.internal(this._root);
@@ -1246,6 +1457,51 @@ class Translations$exames$nomes$pt {
 
 	/// pt: 'Hemoglobina Glicada (HbA1c)'
 	String get hba1c => 'Hemoglobina Glicada (HbA1c)';
+}
+
+// Path: pro.features
+class Translations$pro$features$pt {
+	Translations$pro$features$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Medicamentos, ciclos ilimitados e Mix Seguro'
+	String get unlimitedMeds => 'Medicamentos, ciclos ilimitados e Mix Seguro';
+
+	/// pt: 'Motor completo de Exames (90/180/365d) e relatório médico'
+	String get labEngine => 'Motor completo de Exames (90/180/365d) e relatório médico';
+
+	/// pt: 'Evolução Clínica ilimitada com gráficos comparativos'
+	String get clinicalEvolution => 'Evolução Clínica ilimitada com gráficos comparativos';
+
+	/// pt: 'Simulador Farmacocinético completo'
+	String get simulator => 'Simulador Farmacocinético completo';
+
+	/// pt: 'Assistente Clínico IA (até 150 consultas/mês)'
+	String get aiAssistant => 'Assistente Clínico IA (até 150 consultas/mês)';
+
+	/// pt: 'Diário de Pressão Arterial (MRPA) com gráfico e relatório'
+	String get bloodPressure => 'Diário de Pressão Arterial (MRPA) com gráfico e relatório';
+}
+
+// Path: pro.softPaywall
+class Translations$pro$softPaywall$pt {
+	Translations$pro$softPaywall$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'RECURSO PRO'
+	String get badge => 'RECURSO PRO';
+
+	/// pt: 'Conhecer o Plano PRO'
+	String get cta => 'Conhecer o Plano PRO';
+
+	/// pt: 'Agora não'
+	String get later => 'Agora não';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -1339,13 +1595,13 @@ extension on Translations {
 			'cronograma.btn_gerar' => 'GERAR CRONOGRAMA',
 			'cronograma.info_seringa' => ({required Object seringa, required Object intervalo}) => 'Seringa: ${seringa} UI | Intervalo: ${intervalo} dias',
 			'guia_conteudo.termos_titulo' => '⚖️ TERMOS DE RESPONSABILIDADE E PRIVACIDADE',
-			'guia_conteudo.termos_texto' => 'Ao utilizar o Controle de Injetáveis, o usuário declara estar plenamente ciente de que:\n\n1. O usuário assume TOTAL e exclusiva responsabilidade pelas doses, misturas (Mix), saldos de frasco e protocolos gerados.\n2. A CodeVibe Studio NÃO se responsabiliza por erros de preenchimento ou cálculos equivocados gerados por dados incorretos.\n3. O "Painel de Exames", a "Evolução Clínica" (alertas, semáforo e gráficos), o "Simulador de Ciclos", o módulo "PeptideDB BR" (catálogo e Misturas & Alertas) e o "Assistente Clínico IA" são ferramentas exclusivamente informativas, educacionais e matemáticas de apoio à análise. NÃO têm valor de diagnóstico, prescrição ou aconselhamento médico.\n4. Privacidade (LGPD) e Uso de IA: Seus dados de saúde são armazenados de forma privada com isolamento individual de acesso e nunca são vendidos ou compartilhados com terceiros. Ao utilizar o Assistente Clínico IA, apenas o texto da consulta é enviado de forma criptografada a servidores externos (Vercel e API Google Gemini) exclusivamente para geração da resposta. Embora o aplicativo mascare automaticamente CPFs, telefones e e-mails, é vedada a inserção de dados identificáveis de pacientes nas consultas. Você pode editar ou excluir seus registros a qualquer momento.\n5. O usuário isenta os criadores de qualquer complicação clínica decorrente do uso desta ferramenta organizacional.',
+			'guia_conteudo.termos_texto' => 'Ao utilizar o Controle de Injetáveis, o usuário declara estar plenamente ciente de que:\n\n1. O usuário assume TOTAL e exclusiva responsabilidade pelas doses, misturas (Mix), saldos de frasco e protocolos gerados.\n2. A CodeVibe Studio NÃO se responsabiliza por erros de preenchimento ou cálculos equivocados gerados por dados incorretos.\n3. O "Painel de Exames", a "Evolução Clínica" (alertas, semáforo e gráficos), o "Diário de Pressão Arterial (MRPA)" (classificações SBC 2025 e médias), o "Simulador de Ciclos", o módulo "PeptideDB BR" (catálogo e Misturas & Alertas) e o "Assistente Clínico IA" são ferramentas exclusivamente informativas, educacionais e matemáticas de apoio à análise. NÃO têm valor de diagnóstico, prescrição ou aconselhamento médico.\n4. Privacidade (LGPD) e Uso de IA: Seus dados de saúde são armazenados de forma privada com isolamento individual de acesso e nunca são vendidos ou compartilhados com terceiros. Ao utilizar o Assistente Clínico IA, apenas o texto da consulta é enviado de forma criptografada a servidores externos (Vercel e API Google Gemini) exclusivamente para geração da resposta. Embora o aplicativo mascare automaticamente CPFs, telefones e e-mails, é vedada a inserção de dados identificáveis de pacientes nas consultas. Você pode editar ou excluir seus registros a qualquer momento.\n5. Plano PRO e Assinaturas: Recursos avançados podem exigir assinatura PRO ou compra vitalícia. Cobranças, renovações automáticas, cancelamentos e reembolsos são gerenciados exclusivamente pela Google Play Store conforme suas políticas.\n6. O usuário isenta os criadores de qualquer complicação clínica decorrente do uso desta ferramenta organizacional.',
 			'guia_conteudo.aviso_titulo' => '🚨 AVISO MÉDICO IMPORTANTE',
-			'guia_conteudo.aviso_texto' => 'Este aplicativo é exclusivamente uma ferramenta de apoio logístico e matemático. ELE NÃO SUBSTITUI A ORIENTAÇÃO MÉDICA.\n\n• O aplicativo não receita, não prescreve e não recomenda tratamentos.\n• Diante de qualquer marcador alterado na Evolução Clínica, leve o relatório ao seu médico para avaliação.\n• Em caso de dor extrema, febre, vermelhidão intensa, inchaço, falta de ar ou qualquer mal-estar após uma aplicação, PROCURE UMA EMERGÊNCIA HOSPITALAR IMEDIATAMENTE ou contate o seu médico.\n• Nunca inicie, titule ou altere dosagens sem o conhecimento e autorização do seu profissional de saúde.',
+			'guia_conteudo.aviso_texto' => 'Este aplicativo é exclusivamente uma ferramenta de apoio logístico e matemático. ELE NÃO SUBSTITUI A ORIENTAÇÃO MÉDICA.\n\n• O aplicativo não receita, não prescreve e não recomenda tratamentos.\n• Diante de qualquer marcador alterado na Evolução Clínica ou média elevada no Diário de Pressão Arterial (MRPA), leve o relatório ao seu médico para avaliação.\n• Em caso de pressão muito elevada (ex.: ≥ 180×110 mmHg), dor no peito, falta de ar, dor extrema, febre, vermelhidão intensa ou qualquer mal-estar, PROCURE UMA EMERGÊNCIA HOSPITALAR IMEDIATAMENTE.\n• Nunca inicie, titule ou altere dosagens sem o conhecimento e autorização do seu profissional de saúde.',
 			'guia_conteudo.higiene_titulo' => '🧼 HIGIENE E ASSEPSIA',
 			'guia_conteudo.higiene_texto' => 'A falta de higiene pode causar infecções graves e abcessos. Siga rigorosamente:\n\n• Lave as mãos com água e sabão antes de tocar nos materiais.\n• Limpe a borracha do bujão com algodão e Álcool 70%.\n• Faça a assepsia da pele com Álcool 70% e deixe secar naturalmente antes de perfurar.\n• Utilize APENAS seringas e agulhas estéreis, de uso único (descartáveis).\n• Descarte o material perfurocortante em recipiente rígido adequado (Descarpack).',
 			'guia_conteudo.como_usar_titulo' => '📱 COMO USAR O APLICATIVO',
-			'guia_conteudo.como_usar_texto' => '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação.\n\n• Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo.\n\n• Evolução Clínica: Registre exames de sangue e bioimpedância/medidas. Acompanhe alertas de marcadores fora da faixa, tabela comparativa com semáforo colorido, gráficos com faixa de referência e envie relatórios limpos por e-mail ou cópia para o seu médico.\n\n• Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação.\n\n• Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes.\n\n• PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).',
+			'guia_conteudo.como_usar_texto' => '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação.\n\n• Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo.\n\n• Evolução Clínica e Pressão Arterial (MRPA): Registre exames de sangue, bioimpedância/medidas e aferições diárias de pressão arterial (Sistólica, Diastólica, Pulso e medicações orais). Acompanhe alertas (Diretriz SBC 2025), médias semanais, gráficos evolutivos e envie relatórios limpos por e-mail ou cópia para o seu médico.\n\n• Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação.\n\n• Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes.\n\n• PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).',
 			'guia_conteudo.cerebro_titulo' => '🧬 CÉREBRO ANALÍTICO E EXAMES',
 			'guia_conteudo.cerebro_texto' => 'O aplicativo possui um Motor Preditivo de segurança:\n\n• Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica, com envio direto por e-mail ou cópia.\n\n• Controle de Repetição: Ao confirmar a coleta, o histórico salva os exames realizados e oculta automaticamente o que ainda está dentro da validade.\n\n• Protocolo Pré-Exame: Antes da coleta agendada, o sistema libera um Checklist Clínico (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico, etc.) para evitar falsos positivos.\n\n• Janela de Biomarcadores: A primeira janela ideal é sugerida 45 dias após o início do protocolo, com revisões sugeridas a cada 90 dias.',
 			'guia_conteudo.notificacoes_titulo' => '🔔 MOTOR DE NOTIFICAÇÕES NATIVAS',
@@ -1581,6 +1837,80 @@ extension on Translations {
 			'cronograma_modal.btn_gerar_uma' => 'GERAR 1 APLICAÇÃO',
 			'cronograma_modal.btn_gerar_varias' => ({required Object qtd}) => 'GERAR ${qtd} APLICAÇÕES',
 			'cronograma_modal.btn_informe_qtd' => 'INFORME A QUANTIDADE',
+			'pro.title' => 'Controle de Injetáveis PRO',
+			'pro.subtitle' => 'Protocolos ilimitados, inteligência clínica e segurança total em um só lugar.',
+			'pro.badgeBestValue' => 'MAIS POPULAR • 50% OFF',
+			'pro.trialBadge' => '7 dias grátis',
+			'pro.earlyAdopterBanner' => 'Você é um Fundador! Acesso PRO liberado gratuitamente por 30 dias.',
+			'pro.planAnnual' => 'Anual',
+			'pro.planMonthly' => 'Mensal',
+			'pro.planLifetime' => 'Vitalício',
+			'pro.perYear' => '/ano',
+			'pro.perMonth' => '/mês',
+			'pro.oneTime' => 'pagamento único',
+			'pro.ctaSubscribe' => 'Começar agora',
+			'pro.ctaStartTrial' => 'Testar 7 dias grátis',
+			'pro.restorePurchases' => 'Restaurar compras',
+			'pro.restoredSuccess' => 'Assinatura restaurada com sucesso!',
+			'pro.restoredEmpty' => 'Nenhuma assinatura ativa encontrada nesta conta Google.',
+			'pro.purchaseSuccess' => 'Bem-vindo ao PRO! Todos os recursos foram liberados.',
+			'pro.purchaseError' => 'Não foi possível concluir a compra. Tente novamente.',
+			'pro.loadingPlans' => 'Carregando planos...',
+			'pro.plansUnavailable' => 'Planos indisponíveis no momento. Verifique sua conexão.',
+			'pro.legalNotice' => 'A assinatura renova automaticamente, exceto se cancelada até 24h antes do fim do período atual nas configurações da Google Play Store.',
+			'pro.features.unlimitedMeds' => 'Medicamentos, ciclos ilimitados e Mix Seguro',
+			'pro.features.labEngine' => 'Motor completo de Exames (90/180/365d) e relatório médico',
+			'pro.features.clinicalEvolution' => 'Evolução Clínica ilimitada com gráficos comparativos',
+			'pro.features.simulator' => 'Simulador Farmacocinético completo',
+			'pro.features.aiAssistant' => 'Assistente Clínico IA (até 150 consultas/mês)',
+			'pro.features.bloodPressure' => 'Diário de Pressão Arterial (MRPA) com gráfico e relatório',
+			'pro.softPaywall.badge' => 'RECURSO PRO',
+			'pro.softPaywall.cta' => 'Conhecer o Plano PRO',
+			'pro.softPaywall.later' => 'Agora não',
+			'pressao.titulo' => 'Pressão Arterial (MRPA)',
+			'pressao.card_subtitulo' => 'Acompanhe sua PA diária (MRPA), pulso e medicações orais.',
+			'pressao.ultima_medicao' => ({required Object pas, required Object pad, required Object bpm, required Object data}) => 'Última: ${pas}×${pad} mmHg${bpm} (${data})',
+			'pressao.btn_medir' => 'Medir Pressão',
+			'pressao.modal_novo' => 'Nova Medição de Pressão',
+			'pressao.modal_editar' => 'Editar Medição de Pressão',
+			'pressao.data' => 'Data',
+			'pressao.hora' => 'Hora',
+			'pressao.sistolica' => 'Sistólica',
+			'pressao.diastolica' => 'Diastólica',
+			'pressao.pulso' => 'Pulso',
+			'pressao.momento_titulo' => 'Momento da Aferição',
+			'pressao.momentos.jejum' => 'Ao acordar (Jejum)',
+			'pressao.momentos.tarde' => 'Tarde / Pós-protocolo',
+			'pressao.momentos.noite' => 'Noite',
+			'pressao.momentos.pos_treino' => 'Pós-treino',
+			'pressao.momentos.sintomatico' => 'Sintomático',
+			'pressao.orais_label' => 'Medicações Orais / Suplementos (opcional)',
+			'pressao.orais_hint' => 'Ex: Clembuterol 40mcg, T4 100mcg...',
+			'pressao.obs_label' => 'Observações (opcional)',
+			'pressao.obs_hint' => 'Ex: 4h após dose, leve dor de cabeça...',
+			'pressao.btn_salvar' => 'SALVAR MEDIÇÃO',
+			'pressao.erro_valores' => 'Informe valores válidos de Sistólica e Diastólica.',
+			'pressao.msg_salvo' => 'Medição registrada com sucesso!',
+			'pressao.msg_excluido' => 'Medição excluída com sucesso!',
+			'pressao.excluir_titulo' => 'Excluir Medição',
+			'pressao.excluir_desc' => 'Tem certeza que deseja excluir esta medição de pressão arterial? Esta ação não pode ser desfeita.',
+			'pressao.media_titulo' => ({required Object dias, required Object qtd}) => 'Média dos últimos ${dias} dias (${qtd} aferições)',
+			'pressao.alerta_mrpa' => 'Média residencial acima de 130×80 mmHg (meta MRPA — Diretriz SBC 2025). Compartilhe o histórico com seu médico.',
+			'pressao.grafico_pro_titulo' => 'Gráfico Evolutivo (Sistólica × Diastólica)',
+			'pressao.grafico_pro_sub' => 'Recurso PRO — visualize tendências de 7, 14, 30 e 90 dias.',
+			'pressao.grafico_minimo' => 'Registre pelo menos 2 medições no período para ver o gráfico.',
+			'pressao.sem_medicoes' => 'Nenhuma medição nos últimos dias',
+			'pressao.sem_medicoes_desc' => 'Registre sua pressão ao acordar (em jejum) e 4h a 6h depois para acompanhar a resposta ao protocolo.',
+			'pressao.historico_titulo' => 'Histórico de Aferições',
+			'pressao.orais_prefix' => 'Orais: ',
+			'pressao.tooltip_email' => 'Enviar relatório por e-mail',
+			'pressao.tooltip_copiar' => 'Copiar relatório médico',
+			'pressao.msg_copiado' => 'Relatório de pressão copiado!',
+			'pressao.class_normal' => 'PA Normal',
+			'pressao.class_pre' => 'Pré-hipertensão',
+			'pressao.class_est1' => 'Hipertensão Estágio 1',
+			'pressao.class_est2' => 'Hipertensão Estágio 2',
+			'pressao.class_est3' => 'Hipertensão Estágio 3',
 			_ => null,
 		};
 	}

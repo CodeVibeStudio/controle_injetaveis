@@ -1,0 +1,22 @@
+name: Keep Alive - PeptideDB Supabase
+
+on:
+  schedule:
+    # Roda a cada 3 dias às 09:00 UTC (06:00 BRT)
+    - cron: "0 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-peptidedb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping tabela compostos no Supabase
+        run: |
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.PEPTIDEDB_SUPABASE_URL }}/rest/v1/compostos?select=id&limit=1" \
+            -H "apikey: ${{ secrets.PEPTIDEDB_SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.PEPTIDEDB_SUPABASE_ANON_KEY }}")
+          echo "HTTP Status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            exit 1
+          fi

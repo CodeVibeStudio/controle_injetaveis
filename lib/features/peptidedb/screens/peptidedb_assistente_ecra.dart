@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../i18n/translations.g.dart';
+import '../../../services/subscription_service.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/soft_paywall_modal.dart';
 import '../models/peptidedb_models.dart';
 import '../services/peptidedb_assistente_service.dart';
 import '../services/peptidedb_service.dart';
@@ -81,6 +86,17 @@ class _PeptideDbAssistenteEcraState extends State<PeptideDbAssistenteEcra> {
     final pergunta = _perguntaCtrl.text.trim();
     if (pergunta.length < 3 || _carregando) return;
 
+    final sub = SubscriptionService.instance;
+    if (!sub.canUseAi) {
+      await showSoftPaywallModal(
+        context,
+        title: t.pro.features.aiAssistant,
+        description: t.pro.subtitle,
+        icon: Icons.auto_awesome_rounded,
+      );
+      return;
+    }
+
     FocusScope.of(context).unfocus();
     setState(() {
       _carregando = true;
@@ -97,6 +113,14 @@ class _PeptideDbAssistenteEcraState extends State<PeptideDbAssistenteEcra> {
       await for (final chunk in stream) {
         if (!mounted) break;
         setState(() => _resposta += chunk);
+      }
+
+      if (_resposta.isNotEmpty) {
+        await Supabase.instance.client.rpc('increment_ai_usage');
+        final uid = Supabase.instance.client.auth.currentUser?.id;
+        if (uid != null) {
+          await sub.refreshFromSupabase(uid);
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -317,7 +341,27 @@ class _PeptideDbAssistenteEcraState extends State<PeptideDbAssistenteEcra> {
                       hintText: 'Ex: Quais os riscos e monitorização sugerida para essa combinação? (Não insira dados de pacientes)',
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
+                  ListenableBuilder(
+                    listenable: SubscriptionService.instance,
+                    builder: (context, _) {
+                      final sub = SubscriptionService.instance;
+                      final usadas = sub.aiMessagesUsed;
+                      final limite = sub.aiMessagesLimit;
+                      return Text(
+                        'Consultas IA utilizadas: $usadas / $limite',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: sub.canUseAi
+                              ? AppColors.textMuted
+                              : AppColors.warning,
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 8),
                   ElevatedButton.icon(
                     onPressed: _carregando ? null : _enviarPergunta,
                     icon: _carregando
