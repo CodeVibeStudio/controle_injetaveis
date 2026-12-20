@@ -66,6 +66,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$cronograma_modal$pt cronograma_modal = Translations$cronograma_modal$pt.internal(_root);
 	late final Translations$pro$pt pro = Translations$pro$pt.internal(_root);
 	late final Translations$pressao$pt pressao = Translations$pressao$pt.internal(_root);
+	late final Translations$clinico$pt clinico = Translations$clinico$pt.internal(_root);
+	late final Translations$lab_engine$pt lab_engine = Translations$lab_engine$pt.internal(_root);
 }
 
 // Path: notificacoes
@@ -914,6 +916,12 @@ class Translations$exames$pt {
 	/// pt: 'Sem ejaculação (evita picos falsos de Prolactina e PSA). Não ande de moto, bicicleta ou cavalo.'
 	String get item3_desc => 'Sem ejaculação (evita picos falsos de Prolactina e PSA). Não ande de moto, bicicleta ou cavalo.';
 
+	/// pt: '3. Janela do Ciclo Menstrual'
+	String get item3_tit_fem => '3. Janela do Ciclo Menstrual';
+
+	/// pt: 'LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular). Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).'
+	String get item3_desc_fem => 'LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular). Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).';
+
 	/// pt: '4. Proteção Hepática (72h)'
 	String get item4_tit => '4. Proteção Hepática (72h)';
 
@@ -1131,6 +1139,78 @@ class Translations$evolucao$pt {
 
 	/// pt: 'Excluir'
 	String get btn_excluir => 'Excluir';
+
+	/// pt: '${qtd} Marcador(es) para Avaliação Médica'
+	String alertas_titulo({required Object qtd}) => '${qtd} Marcador(es) para Avaliação Médica';
+
+	/// pt: 'Data: ${data}'
+	String label_data({required Object data}) => 'Data: ${data}';
+
+	/// pt: 'Protocolo na data: ${protocolo}'
+	String protocolo_data({required Object protocolo}) => 'Protocolo na data: ${protocolo}';
+
+	/// pt: 'Ref: ${faixa} — Leve ao seu médico.'
+	String ref_leve_medico({required Object faixa}) => 'Ref: ${faixa} — Leve ao seu médico.';
+
+	/// pt: 'Exame • ${data}'
+	String hist_exame({required Object data}) => 'Exame • ${data}';
+
+	/// pt: '${qtd} marcador(es) registrado(s)'
+	String hist_marcadores({required Object qtd}) => '${qtd} marcador(es) registrado(s)';
+
+	/// pt: 'Corpo • ${data}'
+	String hist_corpo({required Object data}) => 'Corpo • ${data}';
+
+	/// pt: 'Medidas corporais'
+	String get hist_medidas => 'Medidas corporais';
+
+	/// pt: 'Marcador'
+	String get col_marcador => 'Marcador';
+
+	/// pt: 'Faixa de referência (${sexo}): ${faixa}. A área verde no fundo indica a zona esperada.'
+	String grafico_ref({required Object sexo, required Object faixa}) => 'Faixa de referência (${sexo}): ${faixa}. A área verde no fundo indica a zona esperada.';
+
+	/// pt: ' • Use apenas a coleta em jejum (não a Glicemia Estimada da HbA1c)'
+	String get helper_glicose => ' • Use apenas a coleta em jejum (não a Glicemia Estimada da HbA1c)';
+
+	/// pt: ' • Informe o valor em % (HbA1c)'
+	String get helper_hba1c => ' • Informe o valor em % (HbA1c)';
+
+	/// pt: 'Preencha pelo menos uma medida.'
+	String get erro_sem_medida => 'Preencha pelo menos uma medida.';
+
+	/// pt: 'Preencha pelo menos um resultado.'
+	String get erro_sem_resultado => 'Preencha pelo menos um resultado.';
+
+	/// pt: 'Relatório de Evolução Clínica - Controle de Injetáveis'
+	String get email_assunto => 'Relatório de Evolução Clínica - Controle de Injetáveis';
+
+	/// pt: 'RELATÓRIO DE EVOLUÇÃO CLÍNICA'
+	String get rel_titulo => 'RELATÓRIO DE EVOLUÇÃO CLÍNICA';
+
+	/// pt: 'Perfil: ${sexo} | ${idade} anos'
+	String rel_perfil({required Object sexo, required Object idade}) => 'Perfil: ${sexo} | ${idade} anos';
+
+	/// pt: '⚠️ PONTOS DE ATENÇÃO (${data}):'
+	String rel_atencao({required Object data}) => '⚠️ PONTOS DE ATENÇÃO (${data}):';
+
+	/// pt: 'CRÍTICO'
+	String get rel_critico => 'CRÍTICO';
+
+	/// pt: 'ATENÇÃO'
+	String get rel_alerta => 'ATENÇÃO';
+
+	/// pt: '🧪 ÚLTIMOS EXAMES LABORATORIAIS:'
+	String get rel_ultimos_exames => '🧪 ÚLTIMOS EXAMES LABORATORIAIS:';
+
+	/// pt: 'Protocolo ativo: ${protocolo}'
+	String rel_protocolo_ativo({required Object protocolo}) => 'Protocolo ativo: ${protocolo}';
+
+	/// pt: '📏 ÚLTIMA BIOIMPEDÂNCIA / MEDIDAS (${data}):'
+	String rel_ultima_bio({required Object data}) => '📏 ÚLTIMA BIOIMPEDÂNCIA / MEDIDAS (${data}):';
+
+	/// pt: 'Aviso: Relatório gerado para apoio à consulta médica. Não substitui avaliação profissional.'
+	String get rel_aviso => 'Aviso: Relatório gerado para apoio à consulta médica. Não substitui avaliação profissional.';
 }
 
 // Path: cronograma_modal
@@ -1402,6 +1482,139 @@ class Translations$pressao$pt {
 	String get class_est3 => 'Hipertensão Estágio 3';
 }
 
+// Path: clinico
+class Translations$clinico$pt {
+	Translations$clinico$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Acompanhamento'
+	String get acompanhamento => 'Acompanhamento';
+
+	/// pt: '${nome} elevado (${valor} ${unidade}). Leve este resultado para avaliação médica.'
+	String alerta_critico_alto({required Object nome, required Object valor, required Object unidade}) => '${nome} elevado (${valor} ${unidade}). Leve este resultado para avaliação médica.';
+
+	/// pt: '${nome} muito baixo (${valor} ${unidade}). Leve este resultado para avaliação médica.'
+	String alerta_critico_baixo({required Object nome, required Object valor, required Object unidade}) => '${nome} muito baixo (${valor} ${unidade}). Leve este resultado para avaliação médica.';
+
+	/// pt: '${nome} acima da referência (${valor} ${unidade}). Acompanhe com seu médico.'
+	String alerta_atencao_alto({required Object nome, required Object valor, required Object unidade}) => '${nome} acima da referência (${valor} ${unidade}). Acompanhe com seu médico.';
+
+	/// pt: '${nome} abaixo da referência (${valor} ${unidade}). Acompanhe com seu médico.'
+	String alerta_atencao_baixo({required Object nome, required Object valor, required Object unidade}) => '${nome} abaixo da referência (${valor} ${unidade}). Acompanhe com seu médico.';
+
+	/// pt: 'Dentro da faixa de referência.'
+	String get alerta_normal => 'Dentro da faixa de referência.';
+
+	Map<String, String> get categorias => {
+		'seguranca': 'Segurança & Sangue',
+		'figadoRins': 'Fígado & Rins',
+		'lipidios': 'Lipídios & Inflamação',
+		'hormonal': 'Hormonal',
+		'metabolico': 'Metabólico',
+		'bioimpedancia': 'Corpo & Bioimpedância',
+		'medidas': 'Medidas Corporais',
+	};
+	Map<String, String> get marcadores => {
+		'hematocrito': 'Hematócrito',
+		'hemoglobina': 'Hemoglobina',
+		'tgo': 'TGO (AST)',
+		'tgp': 'TGP (ALT)',
+		'ggt': 'Gama-GT (GGT)',
+		'ureia': 'Ureia',
+		'creatinina': 'Creatinina',
+		'cpk': 'CPK (Creatinofosfoquinase)',
+		'cistatina_c': 'Cistatina C',
+		'acido_urico': 'Ácido Úrico',
+		'colesterol_total': 'Colesterol Total',
+		'hdl': 'Colesterol HDL',
+		'ldl': 'Colesterol LDL',
+		'vldl': 'Colesterol VLDL',
+		'triglicerideos': 'Triglicerídeos',
+		'apob': 'Apolipoproteína B (ApoB)',
+		'pcr_us': 'PCR Ultrassensível',
+		'ferritina': 'Ferritina',
+		'ferro_serico': 'Ferro Sérico',
+		'testosterona_total': 'Testosterona Total',
+		'testosterona_livre': 'Testosterona Livre',
+		'dht': 'DHT (Dihidrotestosterona)',
+		'estradiol': 'Estradiol (E2)',
+		'progesterona': 'Progesterona',
+		'shbg': 'SHBG',
+		'prolactina': 'Prolactina',
+		'tsh': 'TSH',
+		't4_livre': 'T4 Livre',
+		'psa_total': 'PSA Total',
+		'psa_livre': 'PSA Livre',
+		'glicemia': 'Glicose em Jejum',
+		'insulina': 'Insulina Basal',
+		'hba1c': 'HbA1c (Hemogl. Glicada)',
+		'igf1': 'IGF-1 (Somatomedina C)',
+		'vitamina_d': 'Vitamina D (25-OH)',
+		'vitamina_b12': 'Vitamina B12',
+		'peso_kg': 'Peso Corporal',
+		'massa_magra_kg': 'Massa Magra',
+		'bf_percent': 'Gordura Corporal (BF)',
+		'gordura_visceral': 'Gordura Visceral',
+		'cintura_cm': 'Cintura / Abdômen',
+		'torax_cm': 'Tórax',
+		'braco_cm': 'Braço',
+		'coxa_cm': 'Coxa',
+	};
+}
+
+// Path: lab_engine
+class Translations$lab_engine$pt {
+	Translations$lab_engine$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	Map<String, String> get exames => {
+		'hemograma': 'Hemograma completo (atenção a Hematócrito, Hemoglobina e Plaquetas)',
+		'glicemia_insulina': 'Glicose em jejum, Insulina basal e Índice HOMA-IR',
+		'hba1c': 'Hemoglobina Glicada (HbA1c)',
+		'lipidograma': 'Colesterol Total, HDL, LDL, VLDL e Triglicerídeos',
+		'apob_lpa': 'Apolipoproteína B (ApoB) e Lipoproteína(a) [Lp(a) — apenas 1x na vida]',
+		'hepatico': 'TGO (AST), TGP (ALT), Gama-GT, Fosfatase Alcalina e Bilirrubinas',
+		'renal': 'Ureia, Creatinina, TFGe, Urina tipo 1 (EAS) e Relação Albumina/Creatinina',
+		'cistatina_c': 'Cistatina C (opcional — recomendada se alta massa muscular ou Creatinina alterada)',
+		'eletrolitos': 'Eletrólitos (Sódio, Potássio, Magnésio e Cálcio total)',
+		'inflamatorios': 'PCR ultrassensível (PCR-us), Ferritina, Homocisteína, Ácido Úrico e CPK',
+		'hormonios_base_fem': 'Testosterona Total (LC-MS/MS, se possível), Testosterona Livre (calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH, FSH, DHT (quando indicado), TSH, T4 Livre e T3 Livre (quando indicado)',
+		'hormonios_base_masc': 'Testosterona Total/Livre (ou calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH e FSH (quando indicado), DHT (quando indicado), TSH, T4 Livre e T3 Livre (quando indicado)',
+		'vitaminas': 'Vitaminas e Minerais (25-OH Vitamina D, Vitamina B12, Ácido Fólico e Zinco)',
+		'pa_mapa': 'Pressão Arterial Sistólica e Diastólica (Aferição domiciliar / MAPA 24h)',
+		'cardio_base': 'ECG de repouso, Ecocardiograma transtorácico e Teste Ergométrico',
+		'usg_abdome': 'Ultrassonografia de abdome total',
+		'bioimpedancia_dexa': 'Bioimpedância ou DEXA corporal',
+		'amilase_lipase': 'Amilase e Lipase (Pâncreas)',
+		'cobre_zinco': 'Cobre sérico, Ceruloplasmina e Zinco sérico',
+		'igf1': 'IGF-1 (Somatomedina C)',
+		'ferro_serico': 'Ferro Sérico',
+		'espermograma': 'Espermograma (opcional / fertilidade)',
+		'psa': 'PSA Total (PSA Livre apenas se Total alterado)',
+		'urologico_prostata': 'Exame urológico (toque retal) e USG de próstata/vias urinárias',
+		'escore_calcio': 'Escore de Cálcio / Angiotomografia de Coronárias (a critério médico)',
+		'doppler_carotidas': 'Doppler de carótidas e vertebrais',
+		'dexa_ossea': 'Densitometria óssea (DEXA)',
+		'colonoscopia': 'Colonoscopia (ou pesquisa de sangue oculto nas fezes)',
+		'ferro_transferrina': 'Ferro Sérico e Índice de Saturação de Transferrina',
+		'hormonios_fem': 'Progesterona, DHEA-S e Androstenediona',
+		'beta_hcg': 'Beta-hCG (rastreio gestacional)',
+		'usg_pelvica_mamas': 'USG pélvica/transvaginal e USG de mamas',
+		'papanicolau': 'Papanicolau (Preventivo)',
+		'mamografia': 'Mamografia bilateral',
+		'totg_75g': 'Teste Oral de Tolerância à Glicose (TOTG 75g / Curva Glicêmica e Insulínica)',
+		'fibroscan': 'Elastografia Hepática (FibroScan)',
+		'polissonografia': 'Polissonografia (rastreio de apneia do sono)',
+		'proteinas_pre_albumina': 'Proteínas Totais e Frações + Pré-albumina',
+	};
+	late final Translations$lab_engine$relatorio$pt relatorio = Translations$lab_engine$relatorio$pt.internal(_root);
+}
+
 // Path: exames.nomes
 class Translations$exames$nomes$pt {
 	Translations$exames$nomes$pt.internal(this._root);
@@ -1502,6 +1715,84 @@ class Translations$pro$softPaywall$pt {
 
 	/// pt: 'Agora não'
 	String get later => 'Agora não';
+}
+
+// Path: lab_engine.relatorio
+class Translations$lab_engine$relatorio$pt {
+	Translations$lab_engine$relatorio$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'SUGESTÃO DE EXAMES LABORATORIAIS'
+	String get cabecalho => 'SUGESTÃO DE EXAMES LABORATORIAIS';
+
+	/// pt: 'Gerado pelo App Controle de Injetáveis'
+	String get subcabecalho => 'Gerado pelo App Controle de Injetáveis';
+
+	/// pt: '1. EXAMES LABORATORIAIS'
+	String get sec_lab => '1. EXAMES LABORATORIAIS';
+
+	/// pt: '2. ESPECÍFICOS DO PROTOCOLO'
+	String get sec_proto => '2. ESPECÍFICOS DO PROTOCOLO';
+
+	/// pt: '3. PERFIL PONDERAL E METABÓLICO'
+	String get sec_pond => '3. PERFIL PONDERAL E METABÓLICO';
+
+	/// pt: '4. CARDIOLÓGICOS'
+	String get sec_cardio => '4. CARDIOLÓGICOS';
+
+	/// pt: '5. IMAGEM E RASTREAMENTO'
+	String get sec_img => '5. IMAGEM E RASTREAMENTO';
+
+	/// pt: 'ORIENTAÇÕES DE COLETA E ACOMPANHAMENTO:'
+	String get orientacoes_titulo => 'ORIENTAÇÕES DE COLETA E ACOMPANHAMENTO:';
+
+	/// pt: '• Jejum de 8 a 12 horas (conforme orientação do laboratório).'
+	String get orient_1 => '• Jejum de 8 a 12 horas (conforme orientação do laboratório).';
+
+	/// pt: '• Coleta no vale (trough): realizar no dia da aplicação, ANTES de injetar.'
+	String get orient_2 => '• Coleta no vale (trough): realizar no dia da aplicação, ANTES de injetar.';
+
+	/// pt: '• Evitar treino intenso nas 24–48h anteriores (evita alteração artificial de CPK e TGO/TGP).'
+	String get orient_3 => '• Evitar treino intenso nas 24–48h anteriores (evita alteração artificial de CPK e TGO/TGP).';
+
+	/// pt: '• Informar hormônios, medicamentos e suplementos em uso no momento da coleta.'
+	String get orient_4 => '• Informar hormônios, medicamentos e suplementos em uso no momento da coleta.';
+
+	/// pt: '• Em uso contínuo de testosterona, LH e FSH tendem a permanecer suprimidos e podem ser solicitados apenas quando clinicamente indicado.'
+	String get orient_5 => '• Em uso contínuo de testosterona, LH e FSH tendem a permanecer suprimidos e podem ser solicitados apenas quando clinicamente indicado.';
+
+	/// pt: 'JANELA DO CICLO MENSTRUAL (PERFIL FEMININO):'
+	String get ciclo_titulo => 'JANELA DO CICLO MENSTRUAL (PERFIL FEMININO):';
+
+	/// pt: '• LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular).'
+	String get ciclo_1 => '• LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular).';
+
+	/// pt: '• Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).'
+	String get ciclo_2 => '• Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).';
+
+	/// pt: '• Atenção: exames normais não eliminam o risco de efeitos virilizantes irreversíveis (alteração vocal, hipertrofia clitoriana, alopecia).'
+	String get ciclo_3 => '• Atenção: exames normais não eliminam o risco de efeitos virilizantes irreversíveis (alteração vocal, hipertrofia clitoriana, alopecia).';
+
+	/// pt: 'PREPARO ESPECÍFICO — ANGIOTOMOGRAFIA DE CORONÁRIAS:'
+	String get angio_titulo => 'PREPARO ESPECÍFICO — ANGIOTOMOGRAFIA DE CORONÁRIAS:';
+
+	/// pt: '• Exige Creatinina recente antes do exame (segurança renal para contraste iodado).'
+	String get angio_1 => '• Exige Creatinina recente antes do exame (segurança renal para contraste iodado).';
+
+	/// pt: '• Jejum de 4 horas (diferente do jejum de 8–12h do sangue).'
+	String get angio_2 => '• Jejum de 4 horas (diferente do jejum de 8–12h do sangue).';
+
+	/// pt: '• Zero cafeína, pré-treinos, energéticos ou estimulantes nas 24h anteriores (mantém a FC baixa para nitidez da imagem).'
+	String get angio_3 => '• Zero cafeína, pré-treinos, energéticos ou estimulantes nas 24h anteriores (mantém a FC baixa para nitidez da imagem).';
+
+	/// pt: '• Informar ao médico alergias a contraste ou uso de metformina.'
+	String get angio_4 => '• Informar ao médico alergias a contraste ou uso de metformina.';
+
+	/// pt: 'Aviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.'
+	String get aviso_final => 'Aviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -1741,6 +2032,8 @@ extension on Translations {
 			'exames.item2_desc' => 'Suspenda a musculação. Microlesões elevam falsamente a CPK (dano muscular), Creatinina e TGO (AST).',
 			'exames.item3_tit' => '3. Repouso Pélvico (72h)',
 			'exames.item3_desc' => 'Sem ejaculação (evita picos falsos de Prolactina e PSA). Não ande de moto, bicicleta ou cavalo.',
+			'exames.item3_tit_fem' => '3. Janela do Ciclo Menstrual',
+			'exames.item3_desc_fem' => 'LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular). Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).',
 			'exames.item4_tit' => '4. Proteção Hepática (72h)',
 			'exames.item4_desc' => 'Zero álcool para não gerar picos agudos de Gama-GT, Triglicerídeos e inflamação sistêmica (PCR).',
 			'exames.item5_tit' => '5. Horário da Coleta',
@@ -1820,6 +2113,30 @@ extension on Translations {
 			'evolucao.excluir_titulo' => 'Excluir Registro',
 			'evolucao.excluir_desc' => 'Tem certeza que deseja excluir este registro clínico? Esta ação não pode ser desfeita.',
 			'evolucao.btn_excluir' => 'Excluir',
+			'evolucao.alertas_titulo' => ({required Object qtd}) => '${qtd} Marcador(es) para Avaliação Médica',
+			'evolucao.label_data' => ({required Object data}) => 'Data: ${data}',
+			'evolucao.protocolo_data' => ({required Object protocolo}) => 'Protocolo na data: ${protocolo}',
+			'evolucao.ref_leve_medico' => ({required Object faixa}) => 'Ref: ${faixa} — Leve ao seu médico.',
+			'evolucao.hist_exame' => ({required Object data}) => 'Exame • ${data}',
+			'evolucao.hist_marcadores' => ({required Object qtd}) => '${qtd} marcador(es) registrado(s)',
+			'evolucao.hist_corpo' => ({required Object data}) => 'Corpo • ${data}',
+			'evolucao.hist_medidas' => 'Medidas corporais',
+			'evolucao.col_marcador' => 'Marcador',
+			'evolucao.grafico_ref' => ({required Object sexo, required Object faixa}) => 'Faixa de referência (${sexo}): ${faixa}. A área verde no fundo indica a zona esperada.',
+			'evolucao.helper_glicose' => ' • Use apenas a coleta em jejum (não a Glicemia Estimada da HbA1c)',
+			'evolucao.helper_hba1c' => ' • Informe o valor em % (HbA1c)',
+			'evolucao.erro_sem_medida' => 'Preencha pelo menos uma medida.',
+			'evolucao.erro_sem_resultado' => 'Preencha pelo menos um resultado.',
+			'evolucao.email_assunto' => 'Relatório de Evolução Clínica - Controle de Injetáveis',
+			'evolucao.rel_titulo' => 'RELATÓRIO DE EVOLUÇÃO CLÍNICA',
+			'evolucao.rel_perfil' => ({required Object sexo, required Object idade}) => 'Perfil: ${sexo} | ${idade} anos',
+			'evolucao.rel_atencao' => ({required Object data}) => '⚠️ PONTOS DE ATENÇÃO (${data}):',
+			'evolucao.rel_critico' => 'CRÍTICO',
+			'evolucao.rel_alerta' => 'ATENÇÃO',
+			'evolucao.rel_ultimos_exames' => '🧪 ÚLTIMOS EXAMES LABORATORIAIS:',
+			'evolucao.rel_protocolo_ativo' => ({required Object protocolo}) => 'Protocolo ativo: ${protocolo}',
+			'evolucao.rel_ultima_bio' => ({required Object data}) => '📏 ÚLTIMA BIOIMPEDÂNCIA / MEDIDAS (${data}):',
+			'evolucao.rel_aviso' => 'Aviso: Relatório gerado para apoio à consulta médica. Não substitui avaliação profissional.',
 			'cronograma_modal.titulo' => 'Período do Cronograma',
 			'cronograma_modal.frasco_atual' => ({required Object vol}) => 'Frasco atual (${vol} mL)',
 			'cronograma_modal.frasco_novo' => ({required Object vol}) => 'Frasco novo (${vol} mL)',
@@ -1911,6 +2228,126 @@ extension on Translations {
 			'pressao.class_est1' => 'Hipertensão Estágio 1',
 			'pressao.class_est2' => 'Hipertensão Estágio 2',
 			'pressao.class_est3' => 'Hipertensão Estágio 3',
+			'clinico.acompanhamento' => 'Acompanhamento',
+			'clinico.alerta_critico_alto' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} elevado (${valor} ${unidade}). Leve este resultado para avaliação médica.',
+			'clinico.alerta_critico_baixo' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} muito baixo (${valor} ${unidade}). Leve este resultado para avaliação médica.',
+			'clinico.alerta_atencao_alto' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} acima da referência (${valor} ${unidade}). Acompanhe com seu médico.',
+			'clinico.alerta_atencao_baixo' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} abaixo da referência (${valor} ${unidade}). Acompanhe com seu médico.',
+			'clinico.alerta_normal' => 'Dentro da faixa de referência.',
+			'clinico.categorias.seguranca' => 'Segurança & Sangue',
+			'clinico.categorias.figadoRins' => 'Fígado & Rins',
+			'clinico.categorias.lipidios' => 'Lipídios & Inflamação',
+			'clinico.categorias.hormonal' => 'Hormonal',
+			'clinico.categorias.metabolico' => 'Metabólico',
+			'clinico.categorias.bioimpedancia' => 'Corpo & Bioimpedância',
+			'clinico.categorias.medidas' => 'Medidas Corporais',
+			'clinico.marcadores.hematocrito' => 'Hematócrito',
+			'clinico.marcadores.hemoglobina' => 'Hemoglobina',
+			'clinico.marcadores.tgo' => 'TGO (AST)',
+			'clinico.marcadores.tgp' => 'TGP (ALT)',
+			'clinico.marcadores.ggt' => 'Gama-GT (GGT)',
+			'clinico.marcadores.ureia' => 'Ureia',
+			'clinico.marcadores.creatinina' => 'Creatinina',
+			'clinico.marcadores.cpk' => 'CPK (Creatinofosfoquinase)',
+			'clinico.marcadores.cistatina_c' => 'Cistatina C',
+			'clinico.marcadores.acido_urico' => 'Ácido Úrico',
+			'clinico.marcadores.colesterol_total' => 'Colesterol Total',
+			'clinico.marcadores.hdl' => 'Colesterol HDL',
+			'clinico.marcadores.ldl' => 'Colesterol LDL',
+			'clinico.marcadores.vldl' => 'Colesterol VLDL',
+			'clinico.marcadores.triglicerideos' => 'Triglicerídeos',
+			'clinico.marcadores.apob' => 'Apolipoproteína B (ApoB)',
+			'clinico.marcadores.pcr_us' => 'PCR Ultrassensível',
+			'clinico.marcadores.ferritina' => 'Ferritina',
+			'clinico.marcadores.ferro_serico' => 'Ferro Sérico',
+			'clinico.marcadores.testosterona_total' => 'Testosterona Total',
+			'clinico.marcadores.testosterona_livre' => 'Testosterona Livre',
+			'clinico.marcadores.dht' => 'DHT (Dihidrotestosterona)',
+			'clinico.marcadores.estradiol' => 'Estradiol (E2)',
+			'clinico.marcadores.progesterona' => 'Progesterona',
+			'clinico.marcadores.shbg' => 'SHBG',
+			'clinico.marcadores.prolactina' => 'Prolactina',
+			'clinico.marcadores.tsh' => 'TSH',
+			'clinico.marcadores.t4_livre' => 'T4 Livre',
+			'clinico.marcadores.psa_total' => 'PSA Total',
+			'clinico.marcadores.psa_livre' => 'PSA Livre',
+			'clinico.marcadores.glicemia' => 'Glicose em Jejum',
+			'clinico.marcadores.insulina' => 'Insulina Basal',
+			'clinico.marcadores.hba1c' => 'HbA1c (Hemogl. Glicada)',
+			'clinico.marcadores.igf1' => 'IGF-1 (Somatomedina C)',
+			'clinico.marcadores.vitamina_d' => 'Vitamina D (25-OH)',
+			'clinico.marcadores.vitamina_b12' => 'Vitamina B12',
+			'clinico.marcadores.peso_kg' => 'Peso Corporal',
+			'clinico.marcadores.massa_magra_kg' => 'Massa Magra',
+			'clinico.marcadores.bf_percent' => 'Gordura Corporal (BF)',
+			'clinico.marcadores.gordura_visceral' => 'Gordura Visceral',
+			'clinico.marcadores.cintura_cm' => 'Cintura / Abdômen',
+			'clinico.marcadores.torax_cm' => 'Tórax',
+			'clinico.marcadores.braco_cm' => 'Braço',
+			'clinico.marcadores.coxa_cm' => 'Coxa',
+			'lab_engine.exames.hemograma' => 'Hemograma completo (atenção a Hematócrito, Hemoglobina e Plaquetas)',
+			'lab_engine.exames.glicemia_insulina' => 'Glicose em jejum, Insulina basal e Índice HOMA-IR',
+			'lab_engine.exames.hba1c' => 'Hemoglobina Glicada (HbA1c)',
+			'lab_engine.exames.lipidograma' => 'Colesterol Total, HDL, LDL, VLDL e Triglicerídeos',
+			'lab_engine.exames.apob_lpa' => 'Apolipoproteína B (ApoB) e Lipoproteína(a) [Lp(a) — apenas 1x na vida]',
+			'lab_engine.exames.hepatico' => 'TGO (AST), TGP (ALT), Gama-GT, Fosfatase Alcalina e Bilirrubinas',
+			'lab_engine.exames.renal' => 'Ureia, Creatinina, TFGe, Urina tipo 1 (EAS) e Relação Albumina/Creatinina',
+			'lab_engine.exames.cistatina_c' => 'Cistatina C (opcional — recomendada se alta massa muscular ou Creatinina alterada)',
+			'lab_engine.exames.eletrolitos' => 'Eletrólitos (Sódio, Potássio, Magnésio e Cálcio total)',
+			'lab_engine.exames.inflamatorios' => 'PCR ultrassensível (PCR-us), Ferritina, Homocisteína, Ácido Úrico e CPK',
+			'lab_engine.exames.hormonios_base_fem' => 'Testosterona Total (LC-MS/MS, se possível), Testosterona Livre (calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH, FSH, DHT (quando indicado), TSH, T4 Livre e T3 Livre (quando indicado)',
+			'lab_engine.exames.hormonios_base_masc' => 'Testosterona Total/Livre (ou calculada), SHBG, Albumina, Estradiol (E2), Prolactina, LH e FSH (quando indicado), DHT (quando indicado), TSH, T4 Livre e T3 Livre (quando indicado)',
+			'lab_engine.exames.vitaminas' => 'Vitaminas e Minerais (25-OH Vitamina D, Vitamina B12, Ácido Fólico e Zinco)',
+			'lab_engine.exames.pa_mapa' => 'Pressão Arterial Sistólica e Diastólica (Aferição domiciliar / MAPA 24h)',
+			'lab_engine.exames.cardio_base' => 'ECG de repouso, Ecocardiograma transtorácico e Teste Ergométrico',
+			'lab_engine.exames.usg_abdome' => 'Ultrassonografia de abdome total',
+			'lab_engine.exames.bioimpedancia_dexa' => 'Bioimpedância ou DEXA corporal',
+			'lab_engine.exames.amilase_lipase' => 'Amilase e Lipase (Pâncreas)',
+			'lab_engine.exames.cobre_zinco' => 'Cobre sérico, Ceruloplasmina e Zinco sérico',
+			'lab_engine.exames.igf1' => 'IGF-1 (Somatomedina C)',
+			'lab_engine.exames.ferro_serico' => 'Ferro Sérico',
+			'lab_engine.exames.espermograma' => 'Espermograma (opcional / fertilidade)',
+			'lab_engine.exames.psa' => 'PSA Total (PSA Livre apenas se Total alterado)',
+			'lab_engine.exames.urologico_prostata' => 'Exame urológico (toque retal) e USG de próstata/vias urinárias',
+			'lab_engine.exames.escore_calcio' => 'Escore de Cálcio / Angiotomografia de Coronárias (a critério médico)',
+			'lab_engine.exames.doppler_carotidas' => 'Doppler de carótidas e vertebrais',
+			'lab_engine.exames.dexa_ossea' => 'Densitometria óssea (DEXA)',
+			'lab_engine.exames.colonoscopia' => 'Colonoscopia (ou pesquisa de sangue oculto nas fezes)',
+			'lab_engine.exames.ferro_transferrina' => 'Ferro Sérico e Índice de Saturação de Transferrina',
+			'lab_engine.exames.hormonios_fem' => 'Progesterona, DHEA-S e Androstenediona',
+			_ => null,
+		} ?? switch (path) {
+			'lab_engine.exames.beta_hcg' => 'Beta-hCG (rastreio gestacional)',
+			'lab_engine.exames.usg_pelvica_mamas' => 'USG pélvica/transvaginal e USG de mamas',
+			'lab_engine.exames.papanicolau' => 'Papanicolau (Preventivo)',
+			'lab_engine.exames.mamografia' => 'Mamografia bilateral',
+			'lab_engine.exames.totg_75g' => 'Teste Oral de Tolerância à Glicose (TOTG 75g / Curva Glicêmica e Insulínica)',
+			'lab_engine.exames.fibroscan' => 'Elastografia Hepática (FibroScan)',
+			'lab_engine.exames.polissonografia' => 'Polissonografia (rastreio de apneia do sono)',
+			'lab_engine.exames.proteinas_pre_albumina' => 'Proteínas Totais e Frações + Pré-albumina',
+			'lab_engine.relatorio.cabecalho' => 'SUGESTÃO DE EXAMES LABORATORIAIS',
+			'lab_engine.relatorio.subcabecalho' => 'Gerado pelo App Controle de Injetáveis',
+			'lab_engine.relatorio.sec_lab' => '1. EXAMES LABORATORIAIS',
+			'lab_engine.relatorio.sec_proto' => '2. ESPECÍFICOS DO PROTOCOLO',
+			'lab_engine.relatorio.sec_pond' => '3. PERFIL PONDERAL E METABÓLICO',
+			'lab_engine.relatorio.sec_cardio' => '4. CARDIOLÓGICOS',
+			'lab_engine.relatorio.sec_img' => '5. IMAGEM E RASTREAMENTO',
+			'lab_engine.relatorio.orientacoes_titulo' => 'ORIENTAÇÕES DE COLETA E ACOMPANHAMENTO:',
+			'lab_engine.relatorio.orient_1' => '• Jejum de 8 a 12 horas (conforme orientação do laboratório).',
+			'lab_engine.relatorio.orient_2' => '• Coleta no vale (trough): realizar no dia da aplicação, ANTES de injetar.',
+			'lab_engine.relatorio.orient_3' => '• Evitar treino intenso nas 24–48h anteriores (evita alteração artificial de CPK e TGO/TGP).',
+			'lab_engine.relatorio.orient_4' => '• Informar hormônios, medicamentos e suplementos em uso no momento da coleta.',
+			'lab_engine.relatorio.orient_5' => '• Em uso contínuo de testosterona, LH e FSH tendem a permanecer suprimidos e podem ser solicitados apenas quando clinicamente indicado.',
+			'lab_engine.relatorio.ciclo_titulo' => 'JANELA DO CICLO MENSTRUAL (PERFIL FEMININO):',
+			'lab_engine.relatorio.ciclo_1' => '• LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular).',
+			'lab_engine.relatorio.ciclo_2' => '• Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).',
+			'lab_engine.relatorio.ciclo_3' => '• Atenção: exames normais não eliminam o risco de efeitos virilizantes irreversíveis (alteração vocal, hipertrofia clitoriana, alopecia).',
+			'lab_engine.relatorio.angio_titulo' => 'PREPARO ESPECÍFICO — ANGIOTOMOGRAFIA DE CORONÁRIAS:',
+			'lab_engine.relatorio.angio_1' => '• Exige Creatinina recente antes do exame (segurança renal para contraste iodado).',
+			'lab_engine.relatorio.angio_2' => '• Jejum de 4 horas (diferente do jejum de 8–12h do sangue).',
+			'lab_engine.relatorio.angio_3' => '• Zero cafeína, pré-treinos, energéticos ou estimulantes nas 24h anteriores (mantém a FC baixa para nitidez da imagem).',
+			'lab_engine.relatorio.angio_4' => '• Informar ao médico alergias a contraste ou uso de metformina.',
+			'lab_engine.relatorio.aviso_final' => 'Aviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.',
 			_ => null,
 		};
 	}

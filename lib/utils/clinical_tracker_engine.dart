@@ -1,4 +1,5 @@
 // Ficheiro: lib/utils/clinical_tracker_engine.dart
+import '../i18n/translations.g.dart';
 
 enum CategoriaMarcador {
   seguranca,
@@ -54,6 +55,8 @@ class MarcadorDefinicao {
     this.idadeMinima = 0,
   });
 
+  String get nomeTraduzido => t.clinico.marcadores[id] ?? nome;
+
   double? minRef(bool isFeminino) => isFeminino ? (minFem ?? minMasc) : minMasc;
   double? maxRef(bool isFeminino) => isFeminino ? (maxFem ?? maxMasc) : maxMasc;
 
@@ -63,7 +66,7 @@ class MarcadorDefinicao {
     if (min != null && max != null) return '$min – $max $unidade';
     if (min != null) return '≥ $min $unidade';
     if (max != null) return '≤ $max $unidade';
-    return 'Acompanhamento';
+    return t.clinico.acompanhamento;
   }
 }
 
@@ -597,14 +600,19 @@ class ClinicalTrackerEngine {
         ? (m.criticoBaixoFem ?? m.criticoBaixoMasc)
         : m.criticoBaixoMasc;
 
+    final nomeExib = m.nomeTraduzido;
+
     if (critAlto != null && valor >= critAlto) {
       return AvaliacaoMarcador(
         marcador: m,
         valor: valor,
         status: StatusMarcador.critico,
         direcao: 'alto',
-        mensagem:
-            '${m.nome} elevado ($valor ${m.unidade}). Leve este resultado para avaliação médica.',
+        mensagem: t.clinico.alerta_critico_alto(
+          nome: nomeExib,
+          valor: valor,
+          unidade: m.unidade,
+        ),
       );
     }
 
@@ -614,8 +622,11 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.critico,
         direcao: 'baixo',
-        mensagem:
-            '${m.nome} muito baixo ($valor ${m.unidade}). Leve este resultado para avaliação médica.',
+        mensagem: t.clinico.alerta_critico_baixo(
+          nome: nomeExib,
+          valor: valor,
+          unidade: m.unidade,
+        ),
       );
     }
 
@@ -625,8 +636,11 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.atencao,
         direcao: 'alto',
-        mensagem:
-            '${m.nome} acima da referência ($valor ${m.unidade}). Acompanhe com seu médico.',
+        mensagem: t.clinico.alerta_atencao_alto(
+          nome: nomeExib,
+          valor: valor,
+          unidade: m.unidade,
+        ),
       );
     }
 
@@ -636,8 +650,11 @@ class ClinicalTrackerEngine {
         valor: valor,
         status: StatusMarcador.atencao,
         direcao: 'baixo',
-        mensagem:
-            '${m.nome} abaixo da referência ($valor ${m.unidade}). Acompanhe com seu médico.',
+        mensagem: t.clinico.alerta_atencao_baixo(
+          nome: nomeExib,
+          valor: valor,
+          unidade: m.unidade,
+        ),
       );
     }
 
@@ -646,7 +663,7 @@ class ClinicalTrackerEngine {
       valor: valor,
       status: StatusMarcador.normal,
       direcao: 'normal',
-      mensagem: 'Dentro da faixa de referência.',
+      mensagem: t.clinico.alerta_normal,
     );
   }
 
@@ -677,21 +694,6 @@ class ClinicalTrackerEngine {
   }
 
   static String nomeCategoria(CategoriaMarcador cat) {
-    switch (cat) {
-      case CategoriaMarcador.seguranca:
-        return 'Segurança & Sangue';
-      case CategoriaMarcador.figadoRins:
-        return 'Fígado & Rins';
-      case CategoriaMarcador.lipidios:
-        return 'Lipídios & Inflamação';
-      case CategoriaMarcador.hormonal:
-        return 'Hormonal';
-      case CategoriaMarcador.metabolico:
-        return 'Metabólico';
-      case CategoriaMarcador.bioimpedancia:
-        return 'Corpo & Bioimpedância';
-      case CategoriaMarcador.medidas:
-        return 'Medidas Corporais';
-    }
+    return t.clinico.categorias[cat.name] ?? cat.name;
   }
 }

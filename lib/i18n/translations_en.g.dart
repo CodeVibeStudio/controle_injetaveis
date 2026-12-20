@@ -64,6 +64,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$cronograma_modal$en cronograma_modal = _Translations$cronograma_modal$en._(_root);
 	@override late final _Translations$pro$en pro = _Translations$pro$en._(_root);
 	@override late final _Translations$pressao$en pressao = _Translations$pressao$en._(_root);
+	@override late final _Translations$clinico$en clinico = _Translations$clinico$en._(_root);
+	@override late final _Translations$lab_engine$en lab_engine = _Translations$lab_engine$en._(_root);
 }
 
 // Path: notificacoes
@@ -466,6 +468,8 @@ class _Translations$exames$en extends Translations$exames$pt {
 	@override String get item2_desc => 'Suspend weightlifting. Micro-lesions falsely elevate CPK, Creatinine, and AST.';
 	@override String get item3_tit => '3. Pelvic Rest (72h)';
 	@override String get item3_desc => 'No ejaculation (avoids false Prolactin and PSA peaks). Do not ride motorcycles or bicycles.';
+	@override String get item3_tit_fem => '3. Menstrual Cycle Window';
+	@override String get item3_desc_fem => 'LH, FSH, and Estradiol: between days 2 and 5 of the cycle (follicular phase). Progesterone: about 7 days before expected menstruation (luteal phase).';
 	@override String get item4_tit => '4. Liver Protection (72h)';
 	@override String get item4_desc => 'Zero alcohol to avoid acute peaks in GGT, Triglycerides, and systemic inflammation.';
 	@override String get item5_tit => '5. Collection Time';
@@ -557,6 +561,30 @@ class _Translations$evolucao$en extends Translations$evolucao$pt {
 	@override String get excluir_titulo => 'Delete Record';
 	@override String get excluir_desc => 'Are you sure you want to delete this clinical record? This action cannot be undone.';
 	@override String get btn_excluir => 'Delete';
+	@override String alertas_titulo({required Object qtd}) => '${qtd} Marker(s) for Medical Evaluation';
+	@override String label_data({required Object data}) => 'Date: ${data}';
+	@override String protocolo_data({required Object protocolo}) => 'Protocol on date: ${protocolo}';
+	@override String ref_leve_medico({required Object faixa}) => 'Ref: ${faixa} — Share with your doctor.';
+	@override String hist_exame({required Object data}) => 'Lab Exam • ${data}';
+	@override String hist_marcadores({required Object qtd}) => '${qtd} marker(s) logged';
+	@override String hist_corpo({required Object data}) => 'Body • ${data}';
+	@override String get hist_medidas => 'Body measurements';
+	@override String get col_marcador => 'Marker';
+	@override String grafico_ref({required Object sexo, required Object faixa}) => 'Reference range (${sexo}): ${faixa}. The green area indicates the expected range.';
+	@override String get helper_glicose => ' • Use fasting glucose only (not eAG from HbA1c)';
+	@override String get helper_hba1c => ' • Enter value in % (HbA1c)';
+	@override String get erro_sem_medida => 'Enter at least one measurement.';
+	@override String get erro_sem_resultado => 'Enter at least one lab result.';
+	@override String get email_assunto => 'Clinical Progress Report - Injectables Control';
+	@override String get rel_titulo => 'CLINICAL PROGRESS REPORT';
+	@override String rel_perfil({required Object sexo, required Object idade}) => 'Profile: ${sexo} | ${idade} years old';
+	@override String rel_atencao({required Object data}) => '⚠️ POINTS OF ATTENTION (${data}):';
+	@override String get rel_critico => 'CRITICAL';
+	@override String get rel_alerta => 'ATTENTION';
+	@override String get rel_ultimos_exames => '🧪 LATEST LAB EXAMS:';
+	@override String rel_protocolo_ativo({required Object protocolo}) => 'Active protocol: ${protocolo}';
+	@override String rel_ultima_bio({required Object data}) => '📏 LATEST BIOIMPEDANCE / MEASUREMENTS (${data}):';
+	@override String get rel_aviso => 'Notice: Report generated to support medical consultation. Does not replace professional evaluation.';
 }
 
 // Path: cronograma_modal
@@ -672,6 +700,126 @@ class _Translations$pressao$en extends Translations$pressao$pt {
 	@override String get class_est3 => 'Hypertension Stage 3';
 }
 
+// Path: clinico
+class _Translations$clinico$en extends Translations$clinico$pt {
+	_Translations$clinico$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get acompanhamento => 'Tracking';
+	@override String alerta_critico_alto({required Object nome, required Object valor, required Object unidade}) => '${nome} critically high (${valor} ${unidade}). Bring this result for medical evaluation.';
+	@override String alerta_critico_baixo({required Object nome, required Object valor, required Object unidade}) => '${nome} critically low (${valor} ${unidade}). Bring this result for medical evaluation.';
+	@override String alerta_atencao_alto({required Object nome, required Object valor, required Object unidade}) => '${nome} above reference range (${valor} ${unidade}). Follow up with your doctor.';
+	@override String alerta_atencao_baixo({required Object nome, required Object valor, required Object unidade}) => '${nome} below reference range (${valor} ${unidade}). Follow up with your doctor.';
+	@override String get alerta_normal => 'Within reference range.';
+	@override Map<String, String> get categorias => {
+		'seguranca': 'Safety & Blood',
+		'figadoRins': 'Liver & Kidneys',
+		'lipidios': 'Lipids & Inflammation',
+		'hormonal': 'Hormonal',
+		'metabolico': 'Metabolic',
+		'bioimpedancia': 'Body & Bioimpedance',
+		'medidas': 'Body Measurements',
+	};
+	@override Map<String, String> get marcadores => {
+		'hematocrito': 'Hematocrit',
+		'hemoglobina': 'Hemoglobin',
+		'tgo': 'AST (SGOT)',
+		'tgp': 'ALT (SGPT)',
+		'ggt': 'GGT (Gamma-GT)',
+		'ureia': 'Urea (BUN)',
+		'creatinina': 'Creatinine',
+		'cpk': 'CPK (Creatine Kinase)',
+		'cistatina_c': 'Cystatin C',
+		'acido_urico': 'Uric Acid',
+		'colesterol_total': 'Total Cholesterol',
+		'hdl': 'HDL Cholesterol',
+		'ldl': 'LDL Cholesterol',
+		'vldl': 'VLDL Cholesterol',
+		'triglicerideos': 'Triglycerides',
+		'apob': 'Apolipoprotein B (ApoB)',
+		'pcr_us': 'hs-CRP (High-Sensitivity)',
+		'ferritina': 'Ferritin',
+		'ferro_serico': 'Serum Iron',
+		'testosterona_total': 'Total Testosterone',
+		'testosterona_livre': 'Free Testosterone',
+		'dht': 'DHT (Dihydrotestosterone)',
+		'estradiol': 'Estradiol (E2)',
+		'progesterona': 'Progesterone',
+		'shbg': 'SHBG',
+		'prolactina': 'Prolactin',
+		'tsh': 'TSH',
+		't4_livre': 'Free T4',
+		'psa_total': 'Total PSA',
+		'psa_livre': 'Free PSA',
+		'glicemia': 'Fasting Glucose',
+		'insulina': 'Fasting Insulin',
+		'hba1c': 'HbA1c (Glycated Hemogl.)',
+		'igf1': 'IGF-1 (Somatomedin C)',
+		'vitamina_d': 'Vitamin D (25-OH)',
+		'vitamina_b12': 'Vitamin B12',
+		'peso_kg': 'Body Weight',
+		'massa_magra_kg': 'Lean Mass',
+		'bf_percent': 'Body Fat (BF%)',
+		'gordura_visceral': 'Visceral Fat',
+		'cintura_cm': 'Waist / Abdomen',
+		'torax_cm': 'Chest',
+		'braco_cm': 'Arm',
+		'coxa_cm': 'Thigh',
+	};
+}
+
+// Path: lab_engine
+class _Translations$lab_engine$en extends Translations$lab_engine$pt {
+	_Translations$lab_engine$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override Map<String, String> get exames => {
+		'hemograma': 'Complete Blood Count (CBC — focus on Hematocrit, Hemoglobin, and Platelets)',
+		'glicemia_insulina': 'Fasting Glucose, Fasting Insulin, and HOMA-IR Index',
+		'hba1c': 'Glycated Hemoglobin (HbA1c)',
+		'lipidograma': 'Total Cholesterol, HDL, LDL, VLDL, and Triglycerides',
+		'apob_lpa': 'Apolipoprotein B (ApoB) and Lipoprotein(a) [Lp(a) — once in a lifetime]',
+		'hepatico': 'AST (SGOT), ALT (SGPT), GGT, Alkaline Phosphatase, and Bilirubin',
+		'renal': 'Urea (BUN), Creatinine, eGFR, Urinalysis, and Urine Albumin/Creatinine Ratio',
+		'cistatina_c': 'Cystatin C (optional — recommended for high muscle mass or elevated Creatinine)',
+		'eletrolitos': 'Electrolytes (Sodium, Potassium, Magnesium, and Total Calcium)',
+		'inflamatorios': 'High-Sensitivity CRP (hs-CRP), Ferritin, Homocysteine, Uric Acid, and CPK',
+		'hormonios_base_fem': 'Total Testosterone (LC-MS/MS if available), Free Testosterone (calculated), SHBG, Albumin, Estradiol (E2), Prolactin, LH, FSH, DHT (when indicated), TSH, Free T4, and Free T3 (when indicated)',
+		'hormonios_base_masc': 'Total/Free Testosterone (or calculated), SHBG, Albumin, Estradiol (E2), Prolactin, LH and FSH (when indicated), DHT (when indicated), TSH, Free T4, and Free T3 (when indicated)',
+		'vitaminas': 'Vitamins & Minerals (25-OH Vitamin D, Vitamin B12, Folate, and Zinc)',
+		'pa_mapa': 'Systolic & Diastolic Blood Pressure (Home monitoring / 24h ABPM)',
+		'cardio_base': 'Resting ECG, Transthoracic Echocardiogram, and Stress Test',
+		'usg_abdome': 'Full Abdominal Ultrasound',
+		'bioimpedancia_dexa': 'Bioimpedance or Body Composition DEXA',
+		'amilase_lipase': 'Amylase and Lipase (Pancreas)',
+		'cobre_zinco': 'Serum Copper, Ceruloplasmin, and Serum Zinc',
+		'igf1': 'IGF-1 (Somatomedin C)',
+		'ferro_serico': 'Serum Iron',
+		'espermograma': 'Semen Analysis (optional / fertility)',
+		'psa': 'Total PSA (Free PSA only if Total is elevated)',
+		'urologico_prostata': 'Urological exam and Prostate/Urinary Tract Ultrasound',
+		'escore_calcio': 'Coronary Calcium Score / Coronary CT Angiography (at medical discretion)',
+		'doppler_carotidas': 'Carotid and Vertebral Artery Doppler',
+		'dexa_ossea': 'Bone Densitometry (DEXA)',
+		'colonoscopia': 'Colonoscopy (or Fecal Occult Blood Test)',
+		'ferro_transferrina': 'Serum Iron and Transferrin Saturation Index',
+		'hormonios_fem': 'Progesterone, DHEA-S, and Androstenedione',
+		'beta_hcg': 'Beta-hCG (pregnancy screening)',
+		'usg_pelvica_mamas': 'Pelvic/Transvaginal Ultrasound and Breast Ultrasound',
+		'papanicolau': 'Pap Smear (Cervical Screening)',
+		'mamografia': 'Bilateral Mammography',
+		'totg_75g': 'Oral Glucose Tolerance Test (75g OGTT / Glucose & Insulin Curve)',
+		'fibroscan': 'Liver Elastography (FibroScan)',
+		'polissonografia': 'Polysomnography (sleep apnea screening)',
+		'proteinas_pre_albumina': 'Total Protein & Fractions + Prealbumin',
+	};
+	@override late final _Translations$lab_engine$relatorio$en relatorio = _Translations$lab_engine$relatorio$en._(_root);
+}
+
 // Path: exames.nomes
 class _Translations$exames$nomes$en extends Translations$exames$nomes$pt {
 	_Translations$exames$nomes$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -722,6 +870,38 @@ class _Translations$pro$softPaywall$en extends Translations$pro$softPaywall$pt {
 	@override String get badge => 'PRO FEATURE';
 	@override String get cta => 'Unlock PRO';
 	@override String get later => 'Not now';
+}
+
+// Path: lab_engine.relatorio
+class _Translations$lab_engine$relatorio$en extends Translations$lab_engine$relatorio$pt {
+	_Translations$lab_engine$relatorio$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get cabecalho => 'LAB EXAM SUGGESTION';
+	@override String get subcabecalho => 'Generated by Injectables Control App';
+	@override String get sec_lab => '1. LAB TESTS';
+	@override String get sec_proto => '2. PROTOCOL SPECIFICS';
+	@override String get sec_pond => '3. WEIGHT & METABOLIC PROFILE';
+	@override String get sec_cardio => '4. CARDIOLOGY';
+	@override String get sec_img => '5. IMAGING & SCREENING';
+	@override String get orientacoes_titulo => 'COLLECTION & FOLLOW-UP GUIDELINES:';
+	@override String get orient_1 => '• 8 to 12 hours fasting (as instructed by the lab).';
+	@override String get orient_2 => '• Trough collection: draw blood on injection day, BEFORE injecting.';
+	@override String get orient_3 => '• Avoid intense training 24–48h prior (prevents false CPK and AST/ALT spikes).';
+	@override String get orient_4 => '• Inform the lab of all hormones, medications, and supplements in use.';
+	@override String get orient_5 => '• During continuous testosterone use, LH and FSH remain suppressed and only need to be ordered when clinically indicated.';
+	@override String get ciclo_titulo => 'MENSTRUAL CYCLE WINDOW (FEMALE PROFILE):';
+	@override String get ciclo_1 => '• LH, FSH, and Estradiol: between days 2 and 5 of the cycle (follicular phase).';
+	@override String get ciclo_2 => '• Progesterone: about 7 days before expected menstruation (luteal phase).';
+	@override String get ciclo_3 => '• Note: normal lab results do not eliminate the risk of irreversible virilizing effects (voice deepening, clitoral enlargement, alopecia).';
+	@override String get angio_titulo => 'SPECIFIC PREPARATION — CORONARY CT ANGIOGRAPHY:';
+	@override String get angio_1 => '• Requires recent Creatinine prior to the exam (renal safety for iodinated contrast).';
+	@override String get angio_2 => '• 4-hour fasting (different from the 8–12h blood test fast).';
+	@override String get angio_3 => '• Zero caffeine, pre-workouts, energy drinks, or stimulants for 24h prior (keeps heart rate low for image clarity).';
+	@override String get angio_4 => '• Inform your doctor about contrast allergies or metformin use.';
+	@override String get aviso_final => 'Notice: Informational list for medical discussion. Acute symptoms require immediate evaluation without waiting for the 45 or 90-day window.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -961,6 +1141,8 @@ extension on TranslationsEn {
 			'exames.item2_desc' => 'Suspend weightlifting. Micro-lesions falsely elevate CPK, Creatinine, and AST.',
 			'exames.item3_tit' => '3. Pelvic Rest (72h)',
 			'exames.item3_desc' => 'No ejaculation (avoids false Prolactin and PSA peaks). Do not ride motorcycles or bicycles.',
+			'exames.item3_tit_fem' => '3. Menstrual Cycle Window',
+			'exames.item3_desc_fem' => 'LH, FSH, and Estradiol: between days 2 and 5 of the cycle (follicular phase). Progesterone: about 7 days before expected menstruation (luteal phase).',
 			'exames.item4_tit' => '4. Liver Protection (72h)',
 			'exames.item4_desc' => 'Zero alcohol to avoid acute peaks in GGT, Triglycerides, and systemic inflammation.',
 			'exames.item5_tit' => '5. Collection Time',
@@ -1040,6 +1222,30 @@ extension on TranslationsEn {
 			'evolucao.excluir_titulo' => 'Delete Record',
 			'evolucao.excluir_desc' => 'Are you sure you want to delete this clinical record? This action cannot be undone.',
 			'evolucao.btn_excluir' => 'Delete',
+			'evolucao.alertas_titulo' => ({required Object qtd}) => '${qtd} Marker(s) for Medical Evaluation',
+			'evolucao.label_data' => ({required Object data}) => 'Date: ${data}',
+			'evolucao.protocolo_data' => ({required Object protocolo}) => 'Protocol on date: ${protocolo}',
+			'evolucao.ref_leve_medico' => ({required Object faixa}) => 'Ref: ${faixa} — Share with your doctor.',
+			'evolucao.hist_exame' => ({required Object data}) => 'Lab Exam • ${data}',
+			'evolucao.hist_marcadores' => ({required Object qtd}) => '${qtd} marker(s) logged',
+			'evolucao.hist_corpo' => ({required Object data}) => 'Body • ${data}',
+			'evolucao.hist_medidas' => 'Body measurements',
+			'evolucao.col_marcador' => 'Marker',
+			'evolucao.grafico_ref' => ({required Object sexo, required Object faixa}) => 'Reference range (${sexo}): ${faixa}. The green area indicates the expected range.',
+			'evolucao.helper_glicose' => ' • Use fasting glucose only (not eAG from HbA1c)',
+			'evolucao.helper_hba1c' => ' • Enter value in % (HbA1c)',
+			'evolucao.erro_sem_medida' => 'Enter at least one measurement.',
+			'evolucao.erro_sem_resultado' => 'Enter at least one lab result.',
+			'evolucao.email_assunto' => 'Clinical Progress Report - Injectables Control',
+			'evolucao.rel_titulo' => 'CLINICAL PROGRESS REPORT',
+			'evolucao.rel_perfil' => ({required Object sexo, required Object idade}) => 'Profile: ${sexo} | ${idade} years old',
+			'evolucao.rel_atencao' => ({required Object data}) => '⚠️ POINTS OF ATTENTION (${data}):',
+			'evolucao.rel_critico' => 'CRITICAL',
+			'evolucao.rel_alerta' => 'ATTENTION',
+			'evolucao.rel_ultimos_exames' => '🧪 LATEST LAB EXAMS:',
+			'evolucao.rel_protocolo_ativo' => ({required Object protocolo}) => 'Active protocol: ${protocolo}',
+			'evolucao.rel_ultima_bio' => ({required Object data}) => '📏 LATEST BIOIMPEDANCE / MEASUREMENTS (${data}):',
+			'evolucao.rel_aviso' => 'Notice: Report generated to support medical consultation. Does not replace professional evaluation.',
 			'cronograma_modal.titulo' => 'Schedule Period',
 			'cronograma_modal.frasco_atual' => ({required Object vol}) => 'Current vial (${vol} mL)',
 			'cronograma_modal.frasco_novo' => ({required Object vol}) => 'New vial (${vol} mL)',
@@ -1131,6 +1337,126 @@ extension on TranslationsEn {
 			'pressao.class_est1' => 'Hypertension Stage 1',
 			'pressao.class_est2' => 'Hypertension Stage 2',
 			'pressao.class_est3' => 'Hypertension Stage 3',
+			'clinico.acompanhamento' => 'Tracking',
+			'clinico.alerta_critico_alto' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} critically high (${valor} ${unidade}). Bring this result for medical evaluation.',
+			'clinico.alerta_critico_baixo' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} critically low (${valor} ${unidade}). Bring this result for medical evaluation.',
+			'clinico.alerta_atencao_alto' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} above reference range (${valor} ${unidade}). Follow up with your doctor.',
+			'clinico.alerta_atencao_baixo' => ({required Object nome, required Object valor, required Object unidade}) => '${nome} below reference range (${valor} ${unidade}). Follow up with your doctor.',
+			'clinico.alerta_normal' => 'Within reference range.',
+			'clinico.categorias.seguranca' => 'Safety & Blood',
+			'clinico.categorias.figadoRins' => 'Liver & Kidneys',
+			'clinico.categorias.lipidios' => 'Lipids & Inflammation',
+			'clinico.categorias.hormonal' => 'Hormonal',
+			'clinico.categorias.metabolico' => 'Metabolic',
+			'clinico.categorias.bioimpedancia' => 'Body & Bioimpedance',
+			'clinico.categorias.medidas' => 'Body Measurements',
+			'clinico.marcadores.hematocrito' => 'Hematocrit',
+			'clinico.marcadores.hemoglobina' => 'Hemoglobin',
+			'clinico.marcadores.tgo' => 'AST (SGOT)',
+			'clinico.marcadores.tgp' => 'ALT (SGPT)',
+			'clinico.marcadores.ggt' => 'GGT (Gamma-GT)',
+			'clinico.marcadores.ureia' => 'Urea (BUN)',
+			'clinico.marcadores.creatinina' => 'Creatinine',
+			'clinico.marcadores.cpk' => 'CPK (Creatine Kinase)',
+			'clinico.marcadores.cistatina_c' => 'Cystatin C',
+			'clinico.marcadores.acido_urico' => 'Uric Acid',
+			'clinico.marcadores.colesterol_total' => 'Total Cholesterol',
+			'clinico.marcadores.hdl' => 'HDL Cholesterol',
+			'clinico.marcadores.ldl' => 'LDL Cholesterol',
+			'clinico.marcadores.vldl' => 'VLDL Cholesterol',
+			'clinico.marcadores.triglicerideos' => 'Triglycerides',
+			'clinico.marcadores.apob' => 'Apolipoprotein B (ApoB)',
+			'clinico.marcadores.pcr_us' => 'hs-CRP (High-Sensitivity)',
+			'clinico.marcadores.ferritina' => 'Ferritin',
+			'clinico.marcadores.ferro_serico' => 'Serum Iron',
+			'clinico.marcadores.testosterona_total' => 'Total Testosterone',
+			'clinico.marcadores.testosterona_livre' => 'Free Testosterone',
+			'clinico.marcadores.dht' => 'DHT (Dihydrotestosterone)',
+			'clinico.marcadores.estradiol' => 'Estradiol (E2)',
+			'clinico.marcadores.progesterona' => 'Progesterone',
+			'clinico.marcadores.shbg' => 'SHBG',
+			'clinico.marcadores.prolactina' => 'Prolactin',
+			'clinico.marcadores.tsh' => 'TSH',
+			'clinico.marcadores.t4_livre' => 'Free T4',
+			'clinico.marcadores.psa_total' => 'Total PSA',
+			'clinico.marcadores.psa_livre' => 'Free PSA',
+			'clinico.marcadores.glicemia' => 'Fasting Glucose',
+			'clinico.marcadores.insulina' => 'Fasting Insulin',
+			'clinico.marcadores.hba1c' => 'HbA1c (Glycated Hemogl.)',
+			'clinico.marcadores.igf1' => 'IGF-1 (Somatomedin C)',
+			'clinico.marcadores.vitamina_d' => 'Vitamin D (25-OH)',
+			'clinico.marcadores.vitamina_b12' => 'Vitamin B12',
+			'clinico.marcadores.peso_kg' => 'Body Weight',
+			'clinico.marcadores.massa_magra_kg' => 'Lean Mass',
+			'clinico.marcadores.bf_percent' => 'Body Fat (BF%)',
+			'clinico.marcadores.gordura_visceral' => 'Visceral Fat',
+			'clinico.marcadores.cintura_cm' => 'Waist / Abdomen',
+			'clinico.marcadores.torax_cm' => 'Chest',
+			'clinico.marcadores.braco_cm' => 'Arm',
+			'clinico.marcadores.coxa_cm' => 'Thigh',
+			'lab_engine.exames.hemograma' => 'Complete Blood Count (CBC — focus on Hematocrit, Hemoglobin, and Platelets)',
+			'lab_engine.exames.glicemia_insulina' => 'Fasting Glucose, Fasting Insulin, and HOMA-IR Index',
+			'lab_engine.exames.hba1c' => 'Glycated Hemoglobin (HbA1c)',
+			'lab_engine.exames.lipidograma' => 'Total Cholesterol, HDL, LDL, VLDL, and Triglycerides',
+			'lab_engine.exames.apob_lpa' => 'Apolipoprotein B (ApoB) and Lipoprotein(a) [Lp(a) — once in a lifetime]',
+			'lab_engine.exames.hepatico' => 'AST (SGOT), ALT (SGPT), GGT, Alkaline Phosphatase, and Bilirubin',
+			'lab_engine.exames.renal' => 'Urea (BUN), Creatinine, eGFR, Urinalysis, and Urine Albumin/Creatinine Ratio',
+			'lab_engine.exames.cistatina_c' => 'Cystatin C (optional — recommended for high muscle mass or elevated Creatinine)',
+			'lab_engine.exames.eletrolitos' => 'Electrolytes (Sodium, Potassium, Magnesium, and Total Calcium)',
+			'lab_engine.exames.inflamatorios' => 'High-Sensitivity CRP (hs-CRP), Ferritin, Homocysteine, Uric Acid, and CPK',
+			'lab_engine.exames.hormonios_base_fem' => 'Total Testosterone (LC-MS/MS if available), Free Testosterone (calculated), SHBG, Albumin, Estradiol (E2), Prolactin, LH, FSH, DHT (when indicated), TSH, Free T4, and Free T3 (when indicated)',
+			'lab_engine.exames.hormonios_base_masc' => 'Total/Free Testosterone (or calculated), SHBG, Albumin, Estradiol (E2), Prolactin, LH and FSH (when indicated), DHT (when indicated), TSH, Free T4, and Free T3 (when indicated)',
+			'lab_engine.exames.vitaminas' => 'Vitamins & Minerals (25-OH Vitamin D, Vitamin B12, Folate, and Zinc)',
+			'lab_engine.exames.pa_mapa' => 'Systolic & Diastolic Blood Pressure (Home monitoring / 24h ABPM)',
+			'lab_engine.exames.cardio_base' => 'Resting ECG, Transthoracic Echocardiogram, and Stress Test',
+			'lab_engine.exames.usg_abdome' => 'Full Abdominal Ultrasound',
+			'lab_engine.exames.bioimpedancia_dexa' => 'Bioimpedance or Body Composition DEXA',
+			'lab_engine.exames.amilase_lipase' => 'Amylase and Lipase (Pancreas)',
+			'lab_engine.exames.cobre_zinco' => 'Serum Copper, Ceruloplasmin, and Serum Zinc',
+			'lab_engine.exames.igf1' => 'IGF-1 (Somatomedin C)',
+			'lab_engine.exames.ferro_serico' => 'Serum Iron',
+			'lab_engine.exames.espermograma' => 'Semen Analysis (optional / fertility)',
+			'lab_engine.exames.psa' => 'Total PSA (Free PSA only if Total is elevated)',
+			'lab_engine.exames.urologico_prostata' => 'Urological exam and Prostate/Urinary Tract Ultrasound',
+			'lab_engine.exames.escore_calcio' => 'Coronary Calcium Score / Coronary CT Angiography (at medical discretion)',
+			'lab_engine.exames.doppler_carotidas' => 'Carotid and Vertebral Artery Doppler',
+			'lab_engine.exames.dexa_ossea' => 'Bone Densitometry (DEXA)',
+			'lab_engine.exames.colonoscopia' => 'Colonoscopy (or Fecal Occult Blood Test)',
+			'lab_engine.exames.ferro_transferrina' => 'Serum Iron and Transferrin Saturation Index',
+			'lab_engine.exames.hormonios_fem' => 'Progesterone, DHEA-S, and Androstenedione',
+			_ => null,
+		} ?? switch (path) {
+			'lab_engine.exames.beta_hcg' => 'Beta-hCG (pregnancy screening)',
+			'lab_engine.exames.usg_pelvica_mamas' => 'Pelvic/Transvaginal Ultrasound and Breast Ultrasound',
+			'lab_engine.exames.papanicolau' => 'Pap Smear (Cervical Screening)',
+			'lab_engine.exames.mamografia' => 'Bilateral Mammography',
+			'lab_engine.exames.totg_75g' => 'Oral Glucose Tolerance Test (75g OGTT / Glucose & Insulin Curve)',
+			'lab_engine.exames.fibroscan' => 'Liver Elastography (FibroScan)',
+			'lab_engine.exames.polissonografia' => 'Polysomnography (sleep apnea screening)',
+			'lab_engine.exames.proteinas_pre_albumina' => 'Total Protein & Fractions + Prealbumin',
+			'lab_engine.relatorio.cabecalho' => 'LAB EXAM SUGGESTION',
+			'lab_engine.relatorio.subcabecalho' => 'Generated by Injectables Control App',
+			'lab_engine.relatorio.sec_lab' => '1. LAB TESTS',
+			'lab_engine.relatorio.sec_proto' => '2. PROTOCOL SPECIFICS',
+			'lab_engine.relatorio.sec_pond' => '3. WEIGHT & METABOLIC PROFILE',
+			'lab_engine.relatorio.sec_cardio' => '4. CARDIOLOGY',
+			'lab_engine.relatorio.sec_img' => '5. IMAGING & SCREENING',
+			'lab_engine.relatorio.orientacoes_titulo' => 'COLLECTION & FOLLOW-UP GUIDELINES:',
+			'lab_engine.relatorio.orient_1' => '• 8 to 12 hours fasting (as instructed by the lab).',
+			'lab_engine.relatorio.orient_2' => '• Trough collection: draw blood on injection day, BEFORE injecting.',
+			'lab_engine.relatorio.orient_3' => '• Avoid intense training 24–48h prior (prevents false CPK and AST/ALT spikes).',
+			'lab_engine.relatorio.orient_4' => '• Inform the lab of all hormones, medications, and supplements in use.',
+			'lab_engine.relatorio.orient_5' => '• During continuous testosterone use, LH and FSH remain suppressed and only need to be ordered when clinically indicated.',
+			'lab_engine.relatorio.ciclo_titulo' => 'MENSTRUAL CYCLE WINDOW (FEMALE PROFILE):',
+			'lab_engine.relatorio.ciclo_1' => '• LH, FSH, and Estradiol: between days 2 and 5 of the cycle (follicular phase).',
+			'lab_engine.relatorio.ciclo_2' => '• Progesterone: about 7 days before expected menstruation (luteal phase).',
+			'lab_engine.relatorio.ciclo_3' => '• Note: normal lab results do not eliminate the risk of irreversible virilizing effects (voice deepening, clitoral enlargement, alopecia).',
+			'lab_engine.relatorio.angio_titulo' => 'SPECIFIC PREPARATION — CORONARY CT ANGIOGRAPHY:',
+			'lab_engine.relatorio.angio_1' => '• Requires recent Creatinine prior to the exam (renal safety for iodinated contrast).',
+			'lab_engine.relatorio.angio_2' => '• 4-hour fasting (different from the 8–12h blood test fast).',
+			'lab_engine.relatorio.angio_3' => '• Zero caffeine, pre-workouts, energy drinks, or stimulants for 24h prior (keeps heart rate low for image clarity).',
+			'lab_engine.relatorio.angio_4' => '• Inform your doctor about contrast allergies or metformin use.',
+			'lab_engine.relatorio.aviso_final' => 'Notice: Informational list for medical discussion. Acute symptoms require immediate evaluation without waiting for the 45 or 90-day window.',
 			_ => null,
 		};
 	}

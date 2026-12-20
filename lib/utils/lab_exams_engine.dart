@@ -1,4 +1,5 @@
 // Ficheiro: lib/utils/lab_exams_engine.dart
+import '../i18n/translations.g.dart';
 
 enum SexoBiologico { masculino, feminino }
 
@@ -182,9 +183,14 @@ class LabExamsEngine {
           );
         }
       } else {
+        final String nomeExib = id == 'hormonios_base'
+            ? (input.sexo == SexoBiologico.feminino
+                  ? (t.lab_engine.exames['hormonios_base_fem'] ?? nome)
+                  : (t.lab_engine.exames['hormonios_base_masc'] ?? nome))
+            : (t.lab_engine.exames[id] ?? nome);
         mapaUnico[id] = ExameSugerido(
           id: id,
-          nome: nome,
+          nome: nomeExib,
           secao: secao,
           primeiroExame: primeiroExame,
           periodicidade: periodicidade,
@@ -315,6 +321,14 @@ class LabExamsEngine {
         primeiroExame: '',
         periodicidade: '',
         tag: 'Monitorar massa magra',
+      );
+      addOrTag(
+        id: 'vitaminas',
+        nome: '',
+        secao: SecaoExame.laboratoriais,
+        primeiroExame: '',
+        periodicidade: '',
+        tag: 'Prioridade: Incretinas',
       );
     }
 
@@ -707,16 +721,17 @@ class LabExamsEngine {
   static String gerarTextoParaMedico(
     Map<SecaoExame, List<ExameSugerido>> recomendacoes,
   ) {
+    final r = t.lab_engine.relatorio;
     final buffer = StringBuffer();
-    buffer.writeln('SUGESTÃO DE EXAMES LABORATORIAIS');
-    buffer.writeln('Gerado pelo App Controle de Injetáveis\n');
+    buffer.writeln(r.cabecalho);
+    buffer.writeln('${r.subcabecalho}\n');
 
     final titulos = {
-      SecaoExame.laboratoriais: '1. EXAMES LABORATORIAIS',
-      SecaoExame.especificosProtocolo: '2. ESPECÍFICOS DO PROTOCOLO',
-      SecaoExame.perfilPonderal: '3. PERFIL PONDERAL E METABÓLICO',
-      SecaoExame.cardiologicos: '4. CARDIOLÓGICOS',
-      SecaoExame.imagemRastreamento: '5. IMAGEM E RASTREAMENTO',
+      SecaoExame.laboratoriais: r.sec_lab,
+      SecaoExame.especificosProtocolo: r.sec_proto,
+      SecaoExame.perfilPonderal: r.sec_pond,
+      SecaoExame.cardiologicos: r.sec_cardio,
+      SecaoExame.imagemRastreamento: r.sec_img,
     };
 
     for (final entry in recomendacoes.entries) {
@@ -734,55 +749,29 @@ class LabExamsEngine {
     );
     final bool temAngio = todosExames.any((e) => e.id == 'escore_calcio');
 
-    buffer.writeln('ORIENTAÇÕES DE COLETA E ACOMPANHAMENTO:');
-    buffer.writeln(
-      '• Jejum de 8 a 12 horas (conforme orientação do laboratório).',
-    );
-    buffer.writeln(
-      '• Coleta no vale (trough): realizar no dia da aplicação, ANTES de injetar.',
-    );
-    buffer.writeln(
-      '• Evitar treino intenso nas 24–48h anteriores (evita alteração artificial de CPK e TGO/TGP).',
-    );
-    buffer.writeln(
-      '• Informar hormônios, medicamentos e suplementos em uso no momento da coleta.',
-    );
-    buffer.writeln(
-      '• Em uso contínuo de testosterona, LH e FSH tendem a permanecer suprimidos e podem ser solicitados apenas quando clinicamente indicado.',
-    );
+    buffer.writeln(r.orientacoes_titulo);
+    buffer.writeln(r.orient_1);
+    buffer.writeln(r.orient_2);
+    buffer.writeln(r.orient_3);
+    buffer.writeln(r.orient_4);
+    buffer.writeln(r.orient_5);
 
     if (painelFeminino) {
-      buffer.writeln('\nJANELA DO CICLO MENSTRUAL (PERFIL FEMININO):');
-      buffer.writeln(
-        '• LH, FSH e Estradiol: entre o 2º e o 5º dia do ciclo (fase folicular).',
-      );
-      buffer.writeln(
-        '• Progesterona: cerca de 7 dias antes da menstruação esperada (fase lútea).',
-      );
-      buffer.writeln(
-        '• Atenção: exames normais não eliminam o risco de efeitos virilizantes irreversíveis (alteração vocal, hipertrofia clitoriana, alopecia).',
-      );
+      buffer.writeln('\n${r.ciclo_titulo}');
+      buffer.writeln(r.ciclo_1);
+      buffer.writeln(r.ciclo_2);
+      buffer.writeln(r.ciclo_3);
     }
 
     if (temAngio) {
-      buffer.writeln('\nPREPARO ESPECÍFICO — ANGIOTOMOGRAFIA DE CORONÁRIAS:');
-      buffer.writeln(
-        '• Exige Creatinina recente antes do exame (segurança renal para contraste iodado).',
-      );
-      buffer.writeln(
-        '• Jejum de 4 horas (diferente do jejum de 8–12h do sangue).',
-      );
-      buffer.writeln(
-        '• Zero cafeína, pré-treinos, energéticos ou estimulantes nas 24h anteriores (mantém a FC baixa para nitidez da imagem).',
-      );
-      buffer.writeln(
-        '• Informar ao médico alergias a contraste ou uso de metformina.',
-      );
+      buffer.writeln('\n${r.angio_titulo}');
+      buffer.writeln(r.angio_1);
+      buffer.writeln(r.angio_2);
+      buffer.writeln(r.angio_3);
+      buffer.writeln(r.angio_4);
     }
 
-    buffer.writeln(
-      '\nAviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.',
-    );
+    buffer.writeln('\n${r.aviso_final}');
     return buffer.toString();
   }
 }

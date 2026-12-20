@@ -668,6 +668,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
   Map<SecaoExame, List<ExameSugerido>> examesAgrupados = {};
   int diasParaExame = 999;
   bool exigeExames = false;
+  bool ehFeminino = false;
 
   Map<String, dynamic>? agendamentoAtivo;
   Map<String, dynamic>? ultimaPressao;
@@ -943,7 +944,9 @@ class _DashboardEcraState extends State<DashboardEcra> {
                             checkColor: AppColors.primaryDarkText,
                             contentPadding: EdgeInsets.zero,
                             title: Text(
-                              t.exames.item3_tit,
+                              ehFeminino
+                                  ? t.exames.item3_tit_fem
+                                  : t.exames.item3_tit,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 14,
@@ -951,7 +954,9 @@ class _DashboardEcraState extends State<DashboardEcra> {
                               ),
                             ),
                             subtitle: Text(
-                              t.exames.item3_desc,
+                              ehFeminino
+                                  ? t.exames.item3_desc_fem
+                                  : t.exames.item3_desc,
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 13,
@@ -1253,6 +1258,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
       String genero = perfil != null && perfil['genero'] != null
           ? perfil['genero']
           : 'Masculino';
+      ehFeminino = genero == 'Feminino';
 
       int idade = 30;
       if (perfil != null && perfil['data_nascimento'] != null) {
@@ -2125,67 +2131,98 @@ class _DashboardEcraState extends State<DashboardEcra> {
                                       ],
                                     ),
                                     const Divider(height: 24),
-                                    if (ultimasDoses.isNotEmpty) ...[
-                                      ...ultimasDoses.map(
-                                        (dose) => Padding(
-                                          padding: const EdgeInsets.only(
-                                            bottom: 10.0,
-                                          ),
-                                          child: Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              const Padding(
-                                                padding: EdgeInsets.only(
-                                                  top: 2,
-                                                ),
-                                                child: Icon(
-                                                  Icons.check_rounded,
-                                                  color: AppColors.success,
-                                                  size: 16,
-                                                ),
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      dose['medicamentos'] !=
-                                                              null
-                                                          ? dose['medicamentos']['nome']
-                                                                .toString()
-                                                          : 'Medicamento indisponível',
-                                                      style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        color: AppColors
-                                                            .textPrimary,
+                                    Builder(
+                                      builder: (context) {
+                                        final ultimasAtivas = ultimasDoses
+                                            .where((dose) {
+                                              final nome =
+                                                  dose['medicamentos'] != null
+                                                  ? dose['medicamentos']['nome']
+                                                        .toString()
+                                                  : '';
+                                              return !nome.startsWith(
+                                                    '[Arquivado]',
+                                                  ) &&
+                                                  !nome.startsWith('[Oculto]');
+                                            })
+                                            .toList();
+
+                                        if (ultimasAtivas.isEmpty) {
+                                          return Text(
+                                            t.dashboard.nenhum_historico,
+                                            style: const TextStyle(
+                                              color: AppColors.textMuted,
+                                            ),
+                                          );
+                                        }
+
+                                        return Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: ultimasAtivas
+                                              .map(
+                                                (dose) => Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                        bottom: 10.0,
                                                       ),
-                                                    ),
-                                                    Text(
-                                                      '${t.dashboard_alertas.label_data}${_formatarData(dose['data_aplicacao'])}',
-                                                      style: const TextStyle(
-                                                        fontSize: 13,
-                                                        color: AppColors
-                                                            .textSecondary,
+                                                  child: Row(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      const Padding(
+                                                        padding:
+                                                            EdgeInsets.only(
+                                                              top: 2,
+                                                            ),
+                                                        child: Icon(
+                                                          Icons.check_rounded,
+                                                          color:
+                                                              AppColors.success,
+                                                          size: 16,
+                                                        ),
                                                       ),
-                                                    ),
-                                                  ],
+                                                      const SizedBox(width: 8),
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              dose['medicamentos'] !=
+                                                                      null
+                                                                  ? dose['medicamentos']['nome']
+                                                                        .toString()
+                                                                  : 'Medicamento indisponível',
+                                                              style: const TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                color: AppColors
+                                                                    .textPrimary,
+                                                              ),
+                                                            ),
+                                                            Text(
+                                                              '${t.dashboard_alertas.label_data}${_formatarData(dose['data_aplicacao'])}',
+                                                              style: const TextStyle(
+                                                                fontSize: 13,
+                                                                color: AppColors
+                                                                    .textSecondary,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ] else
-                                      const Text(
-                                        'Nenhum histórico de aplicações.',
-                                        style: TextStyle(
-                                          color: AppColors.textMuted,
-                                        ),
-                                      ),
+                                              )
+                                              .toList(),
+                                        );
+                                      },
+                                    ),
                                   ],
                                 ),
                               ),

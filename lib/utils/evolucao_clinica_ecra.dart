@@ -489,25 +489,19 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                   ),
                                 ),
                                 ...itensCat.map((m) {
-                                  final nomeLower = m.nome.toLowerCase();
-                                  final bool ehGlicoseJejum = nomeLower
-                                      .contains('jejum');
-                                  final bool ehHbA1c =
-                                      m.id.toLowerCase().contains('hba1c') ||
-                                      nomeLower.contains('glicada') ||
-                                      nomeLower.contains('glicosilada');
+                                  final bool ehGlicoseJejum =
+                                      m.id == 'glicemia';
+                                  final bool ehHbA1c = m.id == 'hba1c';
 
-                                  final String labelExibida = ehGlicoseJejum
-                                      ? 'Glicose em Jejum (${m.unidade})'
-                                      : '${m.nome} (${m.unidade})';
+                                  final String labelExibida =
+                                      '${m.nomeTraduzido} (${m.unidade})';
 
                                   String helperExibido =
                                       'Ref: ${m.faixaTexto(isFeminino)}';
                                   if (ehGlicoseJejum) {
-                                    helperExibido += ' • Use apenas a coleta em jejum (não a Glicemia Estimada da HbA1c)';
+                                    helperExibido += t.evolucao.helper_glicose;
                                   } else if (ehHbA1c) {
-                                    helperExibido +=
-                                        ' • Informe o valor em % (HbA1c)';
+                                    helperExibido += t.evolucao.helper_hba1c;
                                   }
 
                                   return Padding(
@@ -738,9 +732,21 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
         : null;
     final ultimaMedicao = medicoes.isNotEmpty ? medicoes.first : null;
 
-    final List<AvaliacaoMarcador> alertas = ultimoExame != null
+    final Map<String, dynamic> ultimosResultados = {};
+    for (final ex in examesComResultado) {
+      final res = ex['resultados'];
+      if (res is Map) {
+        res.forEach((k, v) {
+          if (v != null && !ultimosResultados.containsKey(k.toString())) {
+            ultimosResultados[k.toString()] = v;
+          }
+        });
+      }
+    }
+
+    final List<AvaliacaoMarcador> alertas = ultimosResultados.isNotEmpty
         ? ClinicalTrackerEngine.gerarAlertas(
-            Map<String, dynamic>.from(ultimoExame['resultados']),
+            ultimosResultados,
             isFeminino: isFeminino,
             idade: idade,
           )
@@ -830,7 +836,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                         child: Text(
                           alertas.isEmpty
                               ? t.evolucao.tudo_na_faixa
-                              : '${alertas.length} Marcador(es) para Avaliação Médica',
+                              : t.evolucao.alertas_titulo(qtd: alertas.length),
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
@@ -842,7 +848,11 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Data: ${_formatarDataCurta(ultimoExame['data_exame'].toString())}',
+                    t.evolucao.label_data(
+                      data: _formatarDataCurta(
+                        ultimoExame['data_exame'].toString(),
+                      ),
+                    ),
                     style: const TextStyle(
                       fontSize: 12.5,
                       color: AppColors.textSecondary,
@@ -852,7 +862,10 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                       (ultimoExame['protocolo_ativo'] as List).isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(
-                      'Protocolo na data: ${(ultimoExame['protocolo_ativo'] as List).join(', ')}',
+                      t.evolucao.protocolo_data(
+                        protocolo: (ultimoExame['protocolo_ativo'] as List)
+                            .join(', '),
+                      ),
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.primary,
@@ -882,7 +895,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '${a.marcador.nome}: ${a.valor} ${a.marcador.unidade}',
+                                    '${a.marcador.nomeTraduzido}: ${a.valor} ${a.marcador.unidade}',
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       color: cor,
@@ -890,7 +903,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                     ),
                                   ),
                                   Text(
-                                    'Ref: ${a.marcador.faixaTexto(isFeminino)} — Leve ao seu médico.',
+                                    t.evolucao.ref_leve_medico(
+                                      faixa: a.marcador.faixaTexto(isFeminino),
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 12,
                                       color: AppColors.textSecondary,
@@ -963,17 +978,21 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                     runSpacing: 10,
                     children: [
                       if (ultimaMedicao['peso_kg'] != null)
-                        _chipMetrica('Peso', '${ultimaMedicao['peso_kg']} kg'),
+                        _chipMetrica(
+                          t.clinico.marcadores['peso_kg'] ?? 'Peso',
+                          '${ultimaMedicao['peso_kg']} kg',
+                        ),
                       if (ultimaMedicao['massa_magra_kg'] != null)
                         _chipMetrica(
-                          'Massa Magra',
+                          t.clinico.marcadores['massa_magra_kg'] ??
+                              'Massa Magra',
                           '${ultimaMedicao['massa_magra_kg']} kg',
                         ),
                       if (ultimaMedicao['bf_percent'] != null)
                         _chipMetrica('BF', '${ultimaMedicao['bf_percent']}%'),
                       if (ultimaMedicao['cintura_cm'] != null)
                         _chipMetrica(
-                          'Cintura',
+                          t.clinico.marcadores['cintura_cm'] ?? 'Cintura',
                           '${ultimaMedicao['cintura_cm']} cm',
                         ),
                     ],
@@ -1009,7 +1028,9 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                   color: AppColors.primary,
                 ),
                 title: Text(
-                  'Exame • ${_formatarDataCurta(ex['data_exame'].toString())}',
+                  t.evolucao.hist_exame(
+                    data: _formatarDataCurta(ex['data_exame'].toString()),
+                  ),
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
@@ -1017,7 +1038,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                   ),
                 ),
                 subtitle: Text(
-                  '$qtd marcador(es) registrado(s)',
+                  t.evolucao.hist_marcadores(qtd: qtd),
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
@@ -1068,7 +1089,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                   color: AppColors.success,
                 ),
                 title: Text(
-                  'Corpo • ${_formatarDataCurta(med['data_medicao'].toString())}$pesoStr',
+                  '${t.evolucao.hist_corpo(data: _formatarDataCurta(med['data_medicao'].toString()))}$pesoStr',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
@@ -1078,7 +1099,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                 subtitle: Text(
                   med['bf_percent'] != null
                       ? 'BF: ${med['bf_percent']}%'
-                      : 'Medidas corporais',
+                      : t.evolucao.hist_medidas,
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
@@ -1153,21 +1174,26 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
         categoriaTabela == CategoriaMarcador.bioimpedancia ||
         categoriaTabela == CategoriaMarcador.medidas;
 
-    final registros = ehCorpo
-        ? medicoes
-        : exames
-              .where(
-                (e) =>
-                    e['resultados'] is Map &&
-                    (e['resultados'] as Map).isNotEmpty,
-              )
-              .toList();
-
     final marcadores = ClinicalTrackerEngine.obterMarcadores(
       isFeminino: isFeminino,
       idade: idade,
       categoria: categoriaTabela,
     );
+    final idsCategoria = marcadores.map((m) => m.id).toSet();
+
+    final registros = ehCorpo
+        ? medicoes
+              .where((m) => idsCategoria.any((id) => m[id] != null))
+              .toList()
+        : exames
+              .where(
+                (e) =>
+                    e['resultados'] is Map &&
+                    idsCategoria.any(
+                      (id) => (e['resultados'] as Map)[id] != null,
+                    ),
+              )
+              .toList();
 
     return Column(
       children: [
@@ -1224,10 +1250,10 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       columns: [
-                        const DataColumn(
+                        DataColumn(
                           label: Text(
-                            'Marcador',
-                            style: TextStyle(
+                            t.evolucao.col_marcador,
+                            style: const TextStyle(
                               fontWeight: FontWeight.w800,
                               color: AppColors.primary,
                             ),
@@ -1257,7 +1283,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    m.nomeCurto,
+                                    m.nomeTraduzido,
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.textPrimary,
@@ -1400,7 +1426,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
           items: todos.map((m) {
             return DropdownMenuItem(
               value: m.id,
-              child: Text('${m.nome} (${m.unidade})'),
+              child: Text('${m.nomeTraduzido} (${m.unidade})'),
             );
           }).toList(),
           onChanged: (val) {
@@ -1519,7 +1545,12 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
           ),
         const SizedBox(height: 12),
         Text(
-          'Faixa de referência (${isFeminino ? "Feminino" : "Masculino"}): ${marcador.faixaTexto(isFeminino)}. A área verde no fundo indica a zona esperada.',
+          t.evolucao.grafico_ref(
+            sexo: isFeminino
+                ? t.complementos.feminino
+                : t.complementos.masculino,
+            faixa: marcador.faixaTexto(isFeminino),
+          ),
           style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
           textAlign: TextAlign.center,
         ),
@@ -1529,10 +1560,10 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
 
   String _gerarRelatorioMedico() {
     final buf = StringBuffer();
-    buf.writeln('RELATÓRIO DE EVOLUÇÃO CLÍNICA');
-    buf.writeln('App Controle de Injetáveis');
+    buf.writeln(t.evolucao.rel_titulo);
+    buf.writeln(t.login.titulo);
     buf.writeln(
-      'Perfil: ${isFeminino ? "Feminino" : "Masculino"} | $idade anos\n',
+      '${t.evolucao.rel_perfil(sexo: isFeminino ? t.complementos.feminino : t.complementos.masculino, idade: idade)}\n',
     );
 
     final mapaMarcadores = {
@@ -1545,10 +1576,20 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
         )
         .toList();
 
-    // 1. Alertas do último exame
+    // 1. Alertas consolidados (último valor conhecido de cada marcador)
     if (examesComResultado.isNotEmpty) {
       final ultimo = examesComResultado.first;
-      final resMap = Map<String, dynamic>.from(ultimo['resultados']);
+      final Map<String, dynamic> resMap = {};
+      for (final ex in examesComResultado) {
+        final res = ex['resultados'];
+        if (res is Map) {
+          res.forEach((k, v) {
+            if (v != null && !resMap.containsKey(k.toString())) {
+              resMap[k.toString()] = v;
+            }
+          });
+        }
+      }
       final alertas = ClinicalTrackerEngine.gerarAlertas(
         resMap,
         isFeminino: isFeminino,
@@ -1557,14 +1598,16 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
 
       if (alertas.isNotEmpty) {
         buf.writeln(
-          '⚠️ PONTOS DE ATENÇÃO (${_formatarDataCurta(ultimo['data_exame'].toString())}):',
+          t.evolucao.rel_atencao(
+            data: _formatarDataCurta(ultimo['data_exame'].toString()),
+          ),
         );
         for (final a in alertas) {
           final nivel = a.status == StatusMarcador.critico
-              ? 'CRÍTICO'
-              : 'ATENÇÃO';
+              ? t.evolucao.rel_critico
+              : t.evolucao.rel_alerta;
           buf.writeln(
-            '• [$nivel] ${a.marcador.nome}: ${a.valor} ${a.marcador.unidade} (Ref: ${a.marcador.faixaTexto(isFeminino)})',
+            '• [$nivel] ${a.marcador.nomeTraduzido}: ${a.valor} ${a.marcador.unidade} (Ref: ${a.marcador.faixaTexto(isFeminino)})',
           );
         }
         buf.writeln('');
@@ -1573,19 +1616,25 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
 
     // 2. Histórico dos últimos 3 exames
     if (examesComResultado.isNotEmpty) {
-      buf.writeln('🧪 ÚLTIMOS EXAMES LABORATORIAIS:');
+      buf.writeln(t.evolucao.rel_ultimos_exames);
       for (final e in examesComResultado.take(3)) {
-        buf.writeln('Data: ${_formatarDataCurta(e['data_exame'].toString())}');
+        buf.writeln(
+          t.evolucao.label_data(
+            data: _formatarDataCurta(e['data_exame'].toString()),
+          ),
+        );
         if (e['protocolo_ativo'] is List &&
             (e['protocolo_ativo'] as List).isNotEmpty) {
           buf.writeln(
-            'Protocolo ativo: ${(e['protocolo_ativo'] as List).join(', ')}',
+            t.evolucao.rel_protocolo_ativo(
+              protocolo: (e['protocolo_ativo'] as List).join(', '),
+            ),
           );
         }
         (e['resultados'] as Map).forEach((k, v) {
           final def = mapaMarcadores[k.toString()];
           if (def != null) {
-            buf.writeln('• ${def.nome}: $v ${def.unidade}');
+            buf.writeln('• ${def.nomeTraduzido}: $v ${def.unidade}');
           } else {
             buf.writeln('• $k: $v');
           }
@@ -1601,29 +1650,44 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
     // 3. Última bioimpedância e medidas
     if (medicoes.isNotEmpty) {
       final m = medicoes.first;
+      final mc = t.clinico.marcadores;
       buf.writeln(
-        '📏 ÚLTIMA BIOIMPEDÂNCIA / MEDIDAS (${_formatarDataCurta(m['data_medicao'].toString())}):',
+        t.evolucao.rel_ultima_bio(
+          data: _formatarDataCurta(m['data_medicao'].toString()),
+        ),
       );
-      if (m['peso_kg'] != null) buf.writeln('• Peso: ${m['peso_kg']} kg');
+      if (m['peso_kg'] != null) {
+        buf.writeln('• ${mc['peso_kg'] ?? 'Peso'}: ${m['peso_kg']} kg');
+      }
       if (m['massa_magra_kg'] != null) {
-        buf.writeln('• Massa Magra: ${m['massa_magra_kg']} kg');
+        buf.writeln(
+          '• ${mc['massa_magra_kg'] ?? 'Massa Magra'}: ${m['massa_magra_kg']} kg',
+        );
       }
       if (m['bf_percent'] != null) buf.writeln('• BF: ${m['bf_percent']}%');
       if (m['gordura_visceral'] != null) {
-        buf.writeln('• Gordura Visceral: ${m['gordura_visceral']}');
+        buf.writeln(
+          '• ${mc['gordura_visceral'] ?? 'Gordura Visceral'}: ${m['gordura_visceral']}',
+        );
       }
       if (m['cintura_cm'] != null) {
-        buf.writeln('• Cintura: ${m['cintura_cm']} cm');
+        buf.writeln(
+          '• ${mc['cintura_cm'] ?? 'Cintura'}: ${m['cintura_cm']} cm',
+        );
       }
-      if (m['torax_cm'] != null) buf.writeln('• Tórax: ${m['torax_cm']} cm');
-      if (m['braco_cm'] != null) buf.writeln('• Braço: ${m['braco_cm']} cm');
-      if (m['coxa_cm'] != null) buf.writeln('• Coxa: ${m['coxa_cm']} cm');
+      if (m['torax_cm'] != null) {
+        buf.writeln('• ${mc['torax_cm'] ?? 'Tórax'}: ${m['torax_cm']} cm');
+      }
+      if (m['braco_cm'] != null) {
+        buf.writeln('• ${mc['braco_cm'] ?? 'Braço'}: ${m['braco_cm']} cm');
+      }
+      if (m['coxa_cm'] != null) {
+        buf.writeln('• ${mc['coxa_cm'] ?? 'Coxa'}: ${m['coxa_cm']} cm');
+      }
       buf.writeln('');
     }
 
-    buf.writeln(
-      'Aviso: Relatório gerado para apoio à consulta médica. Não substitui avaliação profissional.',
-    );
+    buf.writeln(t.evolucao.rel_aviso);
     return buf.toString();
   }
 
@@ -1643,7 +1707,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
       scheme: 'mailto',
       path: emailUsuario,
       query:
-          'subject=${Uri.encodeComponent("Relatório de Evolução Clínica - Controle de Injetáveis")}&body=${Uri.encodeComponent(corpo)}',
+          'subject=${Uri.encodeComponent(t.evolucao.email_assunto)}&body=${Uri.encodeComponent(corpo)}',
     );
     if (!await launchUrl(emailUri, mode: LaunchMode.externalApplication)) {
       if (mounted) {
