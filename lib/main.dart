@@ -11,6 +11,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'dart:async';
 
 import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -46,6 +47,7 @@ Future<void> agendarNotificacao(
   String corpo,
   DateTime dataAgendada,
 ) async {
+  if (kIsWeb) return;
   tz.TZDateTime dataHoraDisparo = tz.TZDateTime.from(dataAgendada, tz.local);
   final agora = tz.TZDateTime.now(tz.local);
 
@@ -97,6 +99,7 @@ Future<void> agendarNotificacao(
 // MOTOR DE SINCRONIZAÇÃO DE ALARMES (ANTI-FANTASMAS)
 // ==========================================================
 Future<void> atualizarAlarmesNativos() async {
+  if (kIsWeb) return;
   try {
     final userId = Supabase.instance.client.auth.currentUser?.id;
     if (userId == null) return;
@@ -186,37 +189,39 @@ void main() async {
   }
 
   try {
-    tz.initializeTimeZones();
+    if (!kIsWeb) {
+      tz.initializeTimeZones();
 
-    final dynamic tzResult = await FlutterTimezone.getLocalTimezone();
-    String timeZoneName = 'America/Sao_Paulo';
+      final dynamic tzResult = await FlutterTimezone.getLocalTimezone();
+      String timeZoneName = 'America/Sao_Paulo';
 
-    if (tzResult is String) {
-      timeZoneName = tzResult;
-    } else {
-      try {
-        timeZoneName = tzResult.timezone;
-      } catch (_) {
+      if (tzResult is String) {
+        timeZoneName = tzResult;
+      } else {
         try {
-          timeZoneName = tzResult.id;
+          timeZoneName = tzResult.timezone;
         } catch (_) {
           try {
-            timeZoneName = tzResult.iana;
-          } catch (_) {}
+            timeZoneName = tzResult.id;
+          } catch (_) {
+            try {
+              timeZoneName = tzResult.iana;
+            } catch (_) {}
+          }
         }
       }
+
+      tz.setLocalLocation(tz.getLocation(timeZoneName));
+
+      const AndroidInitializationSettings initSettingsAndroid =
+          AndroidInitializationSettings('@mipmap/launcher_icon');
+
+      const InitializationSettings initSettings = InitializationSettings(
+        android: initSettingsAndroid,
+      );
+
+      await flutterLocalNotificationsPlugin.initialize(settings: initSettings);
     }
-
-    tz.setLocalLocation(tz.getLocation(timeZoneName));
-
-    const AndroidInitializationSettings initSettingsAndroid =
-        AndroidInitializationSettings('@mipmap/launcher_icon');
-
-    const InitializationSettings initSettings = InitializationSettings(
-      android: initSettingsAndroid,
-    );
-
-    await flutterLocalNotificationsPlugin.initialize(settings: initSettings);
 
     await Supabase.initialize(
       url: 'https://fdwrcrkjudadnwcqheoq.supabase.co',
@@ -288,6 +293,17 @@ class InjetaveisApp extends StatelessWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.darkTheme,
+      builder: (context, child) {
+        if (!kIsWeb || child == null) return child ?? const SizedBox.shrink();
+        return Container(
+          color: AppColors.background,
+          alignment: Alignment.center,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: child,
+          ),
+        );
+      },
       home: const AuthGate(),
     );
   }
@@ -308,7 +324,7 @@ class AuthGate extends StatelessWidget {
         }
         final session = snapshot.data?.session;
         if (session != null) {
-          if (sessaoRecemLogada) {
+          if (sessaoRecemLogada || kIsWeb) {
             return const MainShell(
               inicioPage: DashboardEcra(),
               tratamentoPage: SetupEcra(),
@@ -1234,6 +1250,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
   }
 
   void _pedirPermissaoNotificacoes() async {
+    if (kIsWeb) return;
     final androidPlugin = flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -2404,9 +2421,9 @@ class _DashboardEcraState extends State<DashboardEcra> {
                                     color: AppColors.textPrimary,
                                   ),
                                 ),
-                                subtitle: const Text(
-                                  'Base clínica de 117 compostos, misturas e assistente IA.',
-                                  style: TextStyle(
+                                subtitle: Text(
+                                  t.dashboard.peptidedb_subtitulo,
+                                  style: const TextStyle(
                                     fontSize: 12.5,
                                     color: AppColors.textSecondary,
                                   ),
@@ -5160,16 +5177,18 @@ class _CronogramaEcraState extends State<CronogramaEcra> {
   @override
   void initState() {
     super.initState();
-    WakelockPlus.enable();
-    _timerTelaLigada = Timer(const Duration(minutes: 5), () {
-      WakelockPlus.disable();
-    });
+    if (!kIsWeb) {
+      WakelockPlus.enable();
+      _timerTelaLigada = Timer(const Duration(minutes: 5), () {
+        WakelockPlus.disable();
+      });
+    }
   }
 
   @override
   void dispose() {
     _timerTelaLigada?.cancel();
-    WakelockPlus.disable();
+    if (!kIsWeb) WakelockPlus.disable();
     super.dispose();
   }
 

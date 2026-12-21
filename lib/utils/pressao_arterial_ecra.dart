@@ -250,8 +250,8 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                           Expanded(
                             child: Text(
                               modoEdicao
-                                  ? 'Editar Medição de Pressão'
-                                  : 'Nova Medição de Pressão',
+                                  ? t.pressao.modal_editar
+                                  : t.pressao.modal_novo,
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
@@ -418,9 +418,9 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                       const SizedBox(height: 14),
 
                       // Momento (chips)
-                      const Text(
-                        'Momento da Aferição',
-                        style: TextStyle(
+                      Text(
+                        t.pressao.momento_titulo,
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textSecondary,
@@ -456,10 +456,9 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                       // Medicações Orais / Comprimidos
                       TextField(
                         controller: oraisCtrl,
-                        decoration: const InputDecoration(
-                          labelText:
-                              'Medicações Orais / Suplementos (opcional)',
-                          hintText: 'Ex: Clembuterol 40mcg, T4 10mg...',
+                        decoration: InputDecoration(
+                          labelText: t.pressao.orais_label,
+                          hintText: t.pressao.orais_hint,
                           isDense: true,
                         ),
                       ),
@@ -469,9 +468,9 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                       TextField(
                         controller: obsCtrl,
                         maxLines: 2,
-                        decoration: const InputDecoration(
-                          labelText: 'Observações (opcional)',
-                          hintText: 'Ex: 4h após dose, leve dor de cabeça...',
+                        decoration: InputDecoration(
+                          labelText: t.pressao.obs_label,
+                          hintText: t.pressao.obs_hint,
                           isDense: true,
                         ),
                       ),
@@ -571,7 +570,7 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                                 }
                               },
                               icon: const Icon(Icons.save_rounded),
-                              label: const Text('SALVAR MEDIÇÃO'),
+                              label: Text(t.pressao.btn_salvar),
                             ),
                     ],
                   ),
@@ -852,10 +851,10 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.border),
         ),
-        child: const Text(
-          'Registre pelo menos 2 medições no período para ver o gráfico.',
+        child: Text(
+          t.pressao.grafico_minimo,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+          style: const TextStyle(fontSize: 12.5, color: AppColors.textMuted),
         ),
       );
     }
@@ -1112,9 +1111,9 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                   const SizedBox(height: 12),
                   _buildGraficoDuplo(filtradas),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Histórico de Aferições',
-                    style: TextStyle(
+                  Text(
+                    t.pressao.historico_titulo,
+                    style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
@@ -1177,7 +1176,7 @@ class _PressaoArterialEcraState extends State<PressaoArterialEcra> {
                             ),
                             if (orais.isNotEmpty)
                               Text(
-                                'Orais: $orais',
+                                '${t.pressao.orais_prefix}$orais',
                                 style: const TextStyle(
                                   fontSize: 11.5,
                                   color: AppColors.primary,

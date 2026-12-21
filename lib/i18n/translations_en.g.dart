@@ -157,6 +157,7 @@ class _Translations$dashboard$en extends Translations$dashboard$pt {
 	@override String get gerir_medicamentos => 'MANAGE MEDICATIONS';
 	@override String get nenhuma_aplicacao => 'No future injections scheduled.';
 	@override String get nenhum_historico => 'No injection history.';
+	@override String get peptidedb_subtitulo => 'Clinical database of 117 compounds, mixtures, and AI assistant.';
 }
 
 // Path: setup
@@ -357,6 +358,10 @@ class _Translations$calculadora$en extends Translations$calculadora$pt {
 	@override String get msg_invalido => 'Invalid values.';
 	@override String get simulador_titulo => 'Release Simulator (Pharmacokinetics)';
 	@override String get simulador_desc => 'Test: 2 injections of 250mg of Enanthate (Day 0 and Day 7)';
+	@override String get substancia_pesquisar => 'Substance (Search...)';
+	@override String simulador_resumo({required Object dose, required Object substancia, required Object dias}) => 'Simulation: ${dose} of ${substancia} every ${dias} day(s) (35 days)';
+	@override String get simulador_vazio_desc => 'Fill in the fields above to view the release curve.';
+	@override String get simulador_vazio_box => 'Fill in the fields above to generate the release curve.';
 }
 
 // Path: simulador
@@ -949,6 +954,7 @@ extension on TranslationsEn {
 			'dashboard.gerir_medicamentos' => 'MANAGE MEDICATIONS',
 			'dashboard.nenhuma_aplicacao' => 'No future injections scheduled.',
 			'dashboard.nenhum_historico' => 'No injection history.',
+			'dashboard.peptidedb_subtitulo' => 'Clinical database of 117 compounds, mixtures, and AI assistant.',
 			'setup.titulo' => 'Medication Database',
 			'setup.btn_novo' => 'NEW',
 			'setup.nenhum_medicamento' => 'No medications configured.',
@@ -1075,6 +1081,10 @@ extension on TranslationsEn {
 			'calculadora.msg_invalido' => 'Invalid values.',
 			'calculadora.simulador_titulo' => 'Release Simulator (Pharmacokinetics)',
 			'calculadora.simulador_desc' => 'Test: 2 injections of 250mg of Enanthate (Day 0 and Day 7)',
+			'calculadora.substancia_pesquisar' => 'Substance (Search...)',
+			'calculadora.simulador_resumo' => ({required Object dose, required Object substancia, required Object dias}) => 'Simulation: ${dose} of ${substancia} every ${dias} day(s) (35 days)',
+			'calculadora.simulador_vazio_desc' => 'Fill in the fields above to view the release curve.',
+			'calculadora.simulador_vazio_box' => 'Fill in the fields above to generate the release curve.',
 			'simulador.titulo' => 'Cycle Simulator',
 			'simulador.subtitulo' => 'Build your protocol',
 			'simulador.nome_ciclo' => 'Cycle Name (optional)',
@@ -1419,13 +1429,13 @@ extension on TranslationsEn {
 			'lab_engine.exames.psa' => 'Total PSA (Free PSA only if Total is elevated)',
 			'lab_engine.exames.urologico_prostata' => 'Urological exam and Prostate/Urinary Tract Ultrasound',
 			'lab_engine.exames.escore_calcio' => 'Coronary Calcium Score / Coronary CT Angiography (at medical discretion)',
+			_ => null,
+		} ?? switch (path) {
 			'lab_engine.exames.doppler_carotidas' => 'Carotid and Vertebral Artery Doppler',
 			'lab_engine.exames.dexa_ossea' => 'Bone Densitometry (DEXA)',
 			'lab_engine.exames.colonoscopia' => 'Colonoscopy (or Fecal Occult Blood Test)',
 			'lab_engine.exames.ferro_transferrina' => 'Serum Iron and Transferrin Saturation Index',
 			'lab_engine.exames.hormonios_fem' => 'Progesterone, DHEA-S, and Androstenedione',
-			_ => null,
-		} ?? switch (path) {
 			'lab_engine.exames.beta_hcg' => 'Beta-hCG (pregnancy screening)',
 			'lab_engine.exames.usg_pelvica_mamas' => 'Pelvic/Transvaginal Ultrasound and Breast Ultrasound',
 			'lab_engine.exames.papanicolau' => 'Pap Smear (Cervical Screening)',

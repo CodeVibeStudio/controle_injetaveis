@@ -46,7 +46,8 @@
     "ultima_aplicacao": "Last Injection",
     "gerir_medicamentos": "MANAGE MEDICATIONS",
     "nenhuma_aplicacao": "No future injections scheduled.",
-    "nenhum_historico": "No injection history."
+    "nenhum_historico": "No injection history.",
+    "peptidedb_subtitulo": "Clinical database of 117 compounds, mixtures, and AI assistant."
   },
   "setup": {
     "titulo": "Medication Database",
@@ -190,7 +191,11 @@
     "msg_sucesso": "Dilution calculated successfully!",
     "msg_invalido": "Invalid values.",
     "simulador_titulo": "Release Simulator (Pharmacokinetics)",
-    "simulador_desc": "Test: 2 injections of 250mg of Enanthate (Day 0 and Day 7)"
+    "simulador_desc": "Test: 2 injections of 250mg of Enanthate (Day 0 and Day 7)",
+    "substancia_pesquisar": "Substance (Search...)",
+    "simulador_resumo": "Simulation: ${dose} of ${substancia} every ${dias} day(s) (35 days)",
+    "simulador_vazio_desc": "Fill in the fields above to view the release curve.",
+    "simulador_vazio_box": "Fill in the fields above to generate the release curve."
   },
   "simulador": {
     "titulo": "Cycle Simulator",

@@ -46,7 +46,8 @@
     "ultima_aplicacao": "Última Aplicação",
     "gerir_medicamentos": "GERIR MEDICAMENTOS",
     "nenhuma_aplicacao": "Nenhuma aplicação futura agendada.",
-    "nenhum_historico": "Nenhum histórico de aplicações."
+    "nenhum_historico": "Nenhum histórico de aplicações.",
+    "peptidedb_subtitulo": "Base clínica de 117 compostos, misturas e assistente IA."
   },
   "setup": {
     "titulo": "Banco de Medicamentos",
@@ -190,7 +191,11 @@
     "msg_sucesso": "Diluição calculada com sucesso!",
     "msg_invalido": "Valores inválidos.",
     "simulador_titulo": "Simulador de Liberação (Farmacocinética)",
-    "simulador_desc": "Teste: 2 injeções de 250mg de Enantato (Dia 0 e Dia 7)"
+    "simulador_desc": "Teste: 2 injeções de 250mg de Enantato (Dia 0 e Dia 7)",
+    "substancia_pesquisar": "Substância (Pesquisar...)",
+    "simulador_resumo": "Simulação: ${dose} de ${substancia} a cada ${dias} dia(s) (35 dias)",
+    "simulador_vazio_desc": "Preencha os campos acima para visualizar a curva de liberação.",
+    "simulador_vazio_box": "Preencha os campos acima para gerar a curva de liberação."
   },
   "simulador": {
     "titulo": "Simulador de Ciclos",

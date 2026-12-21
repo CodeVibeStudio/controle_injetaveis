@@ -434,9 +434,9 @@ class _CalculadoraReconstituicaoEcraState
                 return TextFormField(
                   controller: ctrl,
                   focusNode: focusNode,
-                  decoration: const InputDecoration(
-                    labelText: 'Substância (Pesquisar...)',
-                    prefixIcon: Icon(Icons.search_rounded),
+                  decoration: InputDecoration(
+                    labelText: t.calculadora.substancia_pesquisar,
+                    prefixIcon: const Icon(Icons.search_rounded),
                   ),
                   onChanged: (val) =>
                       setState(() => substanciaSelecionada = val),
@@ -756,8 +756,14 @@ class _CalculadoraReconstituicaoEcraState
             const SizedBox(height: 4),
             Text(
               (doseMgFinal > 0 && intervaloCtrl.text.isNotEmpty)
-                  ? 'Simulação: $strDoseFinal de ${substanciaSelecionada.isEmpty ? "Substância" : substanciaSelecionada} a cada ${intervaloCtrl.text} dia(s) (35 dias)'
-                  : 'Preencha os campos acima para visualizar a curva de liberação.',
+                  ? t.calculadora.simulador_resumo(
+                      dose: strDoseFinal,
+                      substancia: substanciaSelecionada.isEmpty
+                          ? '—'
+                          : substanciaSelecionada,
+                      dias: intervaloCtrl.text,
+                    )
+                  : t.calculadora.simulador_vazio_desc,
               style: const TextStyle(
                 fontSize: 13,
                 color: AppColors.textSecondary,
@@ -778,9 +784,9 @@ class _CalculadoraReconstituicaoEcraState
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: AppColors.border),
                     ),
-                    child: const Text(
-                      'Preencha os campos acima para gerar a curva de liberação.',
-                      style: TextStyle(color: AppColors.textMuted),
+                    child: Text(
+                      t.calculadora.simulador_vazio_box,
+                      style: const TextStyle(color: AppColors.textMuted),
                       textAlign: TextAlign.center,
                     ),
                   );

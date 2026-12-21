@@ -233,6 +233,9 @@ class Translations$dashboard$pt {
 
 	/// pt: 'Nenhum histórico de aplicações.'
 	String get nenhum_historico => 'Nenhum histórico de aplicações.';
+
+	/// pt: 'Base clínica de 117 compostos, misturas e assistente IA.'
+	String get peptidedb_subtitulo => 'Base clínica de 117 compostos, misturas e assistente IA.';
 }
 
 // Path: setup
@@ -672,6 +675,18 @@ class Translations$calculadora$pt {
 
 	/// pt: 'Teste: 2 injeções de 250mg de Enantato (Dia 0 e Dia 7)'
 	String get simulador_desc => 'Teste: 2 injeções de 250mg de Enantato (Dia 0 e Dia 7)';
+
+	/// pt: 'Substância (Pesquisar...)'
+	String get substancia_pesquisar => 'Substância (Pesquisar...)';
+
+	/// pt: 'Simulação: ${dose} de ${substancia} a cada ${dias} dia(s) (35 dias)'
+	String simulador_resumo({required Object dose, required Object substancia, required Object dias}) => 'Simulação: ${dose} de ${substancia} a cada ${dias} dia(s) (35 dias)';
+
+	/// pt: 'Preencha os campos acima para visualizar a curva de liberação.'
+	String get simulador_vazio_desc => 'Preencha os campos acima para visualizar a curva de liberação.';
+
+	/// pt: 'Preencha os campos acima para gerar a curva de liberação.'
+	String get simulador_vazio_box => 'Preencha os campos acima para gerar a curva de liberação.';
 }
 
 // Path: simulador
@@ -1840,6 +1855,7 @@ extension on Translations {
 			'dashboard.gerir_medicamentos' => 'GERIR MEDICAMENTOS',
 			'dashboard.nenhuma_aplicacao' => 'Nenhuma aplicação futura agendada.',
 			'dashboard.nenhum_historico' => 'Nenhum histórico de aplicações.',
+			'dashboard.peptidedb_subtitulo' => 'Base clínica de 117 compostos, misturas e assistente IA.',
 			'setup.titulo' => 'Banco de Medicamentos',
 			'setup.btn_novo' => 'NOVO',
 			'setup.nenhum_medicamento' => 'Nenhum medicamento configurado.',
@@ -1966,6 +1982,10 @@ extension on Translations {
 			'calculadora.msg_invalido' => 'Valores inválidos.',
 			'calculadora.simulador_titulo' => 'Simulador de Liberação (Farmacocinética)',
 			'calculadora.simulador_desc' => 'Teste: 2 injeções de 250mg de Enantato (Dia 0 e Dia 7)',
+			'calculadora.substancia_pesquisar' => 'Substância (Pesquisar...)',
+			'calculadora.simulador_resumo' => ({required Object dose, required Object substancia, required Object dias}) => 'Simulação: ${dose} de ${substancia} a cada ${dias} dia(s) (35 dias)',
+			'calculadora.simulador_vazio_desc' => 'Preencha os campos acima para visualizar a curva de liberação.',
+			'calculadora.simulador_vazio_box' => 'Preencha os campos acima para gerar a curva de liberação.',
 			'simulador.titulo' => 'Simulador de Ciclos',
 			'simulador.subtitulo' => 'Elabore o seu protocolo',
 			'simulador.nome_ciclo' => 'Nome do Ciclo (opcional)',
@@ -2310,13 +2330,13 @@ extension on Translations {
 			'lab_engine.exames.psa' => 'PSA Total (PSA Livre apenas se Total alterado)',
 			'lab_engine.exames.urologico_prostata' => 'Exame urológico (toque retal) e USG de próstata/vias urinárias',
 			'lab_engine.exames.escore_calcio' => 'Escore de Cálcio / Angiotomografia de Coronárias (a critério médico)',
+			_ => null,
+		} ?? switch (path) {
 			'lab_engine.exames.doppler_carotidas' => 'Doppler de carótidas e vertebrais',
 			'lab_engine.exames.dexa_ossea' => 'Densitometria óssea (DEXA)',
 			'lab_engine.exames.colonoscopia' => 'Colonoscopia (ou pesquisa de sangue oculto nas fezes)',
 			'lab_engine.exames.ferro_transferrina' => 'Ferro Sérico e Índice de Saturação de Transferrina',
 			'lab_engine.exames.hormonios_fem' => 'Progesterona, DHEA-S e Androstenediona',
-			_ => null,
-		} ?? switch (path) {
 			'lab_engine.exames.beta_hcg' => 'Beta-hCG (rastreio gestacional)',
 			'lab_engine.exames.usg_pelvica_mamas' => 'USG pélvica/transvaginal e USG de mamas',
 			'lab_engine.exames.papanicolau' => 'Papanicolau (Preventivo)',
