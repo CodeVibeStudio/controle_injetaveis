@@ -1,5 +1,6 @@
 // Ficheiro: lib/utils/lab_exams_engine.dart
 import '../i18n/translations.g.dart';
+import 'lab_interferences_engine.dart';
 
 enum SexoBiologico { masculino, feminino }
 
@@ -34,6 +35,7 @@ class ExameSugerido {
   final String periodicidade;
   final int validadeDias;
   final List<String> tagsDestaque;
+  final List<InterferenciaExame> interferencias;
 
   const ExameSugerido({
     required this.id,
@@ -43,12 +45,14 @@ class ExameSugerido {
     required this.periodicidade,
     this.validadeDias = 90,
     this.tagsDestaque = const [],
+    this.interferencias = const [],
   });
 
   ExameSugerido copyWith({
     String? primeiroExame,
     String? periodicidade,
     List<String>? tagsDestaque,
+    List<InterferenciaExame>? interferencias,
   }) {
     return ExameSugerido(
       id: id,
@@ -57,6 +61,7 @@ class ExameSugerido {
       primeiroExame: primeiroExame ?? this.primeiroExame,
       periodicidade: periodicidade ?? this.periodicidade,
       tagsDestaque: tagsDestaque ?? this.tagsDestaque,
+      interferencias: interferencias ?? this.interferencias,
     );
   }
 }
@@ -68,6 +73,7 @@ class PerfilClinicoInput {
   final double? alturaCm;
   final bool altaMassaMuscular;
   final List<String> nomesMedicamentosAtivos;
+  final List<String> medicacoesOraisAtivas;
 
   const PerfilClinicoInput({
     required this.sexo,
@@ -76,7 +82,13 @@ class PerfilClinicoInput {
     this.alturaCm,
     this.altaMassaMuscular = false,
     this.nomesMedicamentosAtivos = const [],
+    this.medicacoesOraisAtivas = const [],
   });
+
+  List<String> get todasSubstanciasAtivas => [
+    ...nomesMedicamentosAtivos,
+    ...medicacoesOraisAtivas,
+  ];
 
   double? get imc {
     if (pesoKg == null || alturaCm == null || alturaCm! <= 0) return null;
@@ -163,7 +175,11 @@ class LabExamsEngine {
   static Map<SecaoExame, List<ExameSugerido>> gerarRecomendacoes(
     PerfilClinicoInput input,
   ) {
-    final categorias = detectarCategorias(input.nomesMedicamentosAtivos);
+    final categorias = detectarCategorias(input.todasSubstanciasAtivas);
+    final interferenciasDetectadas =
+        LabInterferencesEngine.detectarInterferencias(
+          input.todasSubstanciasAtivas,
+        );
     final perfil = input.perfilPonderal;
     final Map<String, ExameSugerido> mapaUnico = {};
 
@@ -195,6 +211,10 @@ class LabExamsEngine {
           primeiroExame: primeiroExame,
           periodicidade: periodicidade,
           tagsDestaque: tag != null ? [tag] : [],
+          interferencias: LabInterferencesEngine.paraExame(
+            id,
+            interferenciasDetectadas,
+          ),
         );
       }
     }
@@ -748,6 +768,21 @@ class LabExamsEngine {
       (e) => e.id == 'hormonios_fem' || e.id == 'beta_hcg',
     );
     final bool temAngio = todosExames.any((e) => e.id == 'escore_calcio');
+
+    final Map<String, InterferenciaExame> interferenciasUnicas = {};
+    for (final ex in todosExames) {
+      for (final inf in ex.interferencias) {
+        interferenciasUnicas[inf.id] = inf;
+      }
+    }
+
+    if (interferenciasUnicas.isNotEmpty) {
+      buffer.writeln(t.interferencias.secao_relatorio);
+      for (final inf in interferenciasUnicas.values) {
+        buffer.writeln('• ${inf.titulo}: ${inf.mensagem}');
+      }
+      buffer.writeln('');
+    }
 
     buffer.writeln(r.orientacoes_titulo);
     buffer.writeln(r.orient_1);

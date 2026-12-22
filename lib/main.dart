@@ -1312,6 +1312,16 @@ class _DashboardEcraState extends State<DashboardEcra> {
         nomesAtivos.add(med['nome'].toString());
       }
 
+      final List<String> oraisAtivas =
+          (perfil != null && perfil['medicacoes_orais'] != null)
+          ? perfil['medicacoes_orais']
+                .toString()
+                .split(RegExp(r'[,;\n]+'))
+                .map((e) => e.trim())
+                .where((e) => e.isNotEmpty)
+                .toList()
+          : [];
+
       final inputClinico = PerfilClinicoInput(
         sexo: genero == 'Feminino'
             ? SexoBiologico.feminino
@@ -1319,6 +1329,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
         idade: idade,
         pesoKg: pesoKg,
         nomesMedicamentosAtivos: nomesAtivos,
+        medicacoesOraisAtivas: oraisAtivas,
       );
 
       final recomendacoesBase = LabExamsEngine.gerarRecomendacoes(inputClinico);
@@ -1469,7 +1480,9 @@ class _DashboardEcraState extends State<DashboardEcra> {
     if (mounted) setState(() => carregando = false);
   }
 
-  void _abrirPainelExames() {
+  Future<void> _abrirPainelExames() async {
+    await _calcularExames();
+    if (!mounted) return;
     final titulosSecao = {
       SecaoExame.laboratoriais: (
         t.exames.sec_laboratoriais,
@@ -1695,13 +1708,61 @@ class _DashboardEcraState extends State<DashboardEcra> {
                                             ),
                                             const SizedBox(width: 10),
                                             Expanded(
-                                              child: Text(
-                                                ex.nome,
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 13.5,
-                                                  color: AppColors.textPrimary,
-                                                ),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    ex.nome,
+                                                    style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      fontSize: 13.5,
+                                                      color:
+                                                          AppColors.textPrimary,
+                                                    ),
+                                                  ),
+                                                  if (ex
+                                                      .interferencias
+                                                      .isNotEmpty)
+                                                    ...ex.interferencias.map(
+                                                      (inf) => Container(
+                                                        margin:
+                                                            const EdgeInsets.only(
+                                                              top: 6,
+                                                            ),
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              8,
+                                                            ),
+                                                        decoration: BoxDecoration(
+                                                          color: AppColors
+                                                              .warningBg,
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                8,
+                                                              ),
+                                                          border: Border.all(
+                                                            color: AppColors
+                                                                .warning
+                                                                .withValues(
+                                                                  alpha: 0.45,
+                                                                ),
+                                                          ),
+                                                        ),
+                                                        child: Text(
+                                                          '⚠️ ${inf.titulo}: ${inf.mensagem}',
+                                                          style:
+                                                              const TextStyle(
+                                                                fontSize: 11.5,
+                                                                color: AppColors
+                                                                    .warning,
+                                                                height: 1.35,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                ],
                                               ),
                                             ),
                                           ],
@@ -2465,6 +2526,145 @@ class SetupEcra extends StatefulWidget {
 class _SetupEcraState extends State<SetupEcra> {
   final supabase = Supabase.instance.client;
   int _qtdMedicamentosAtivos = 0;
+  String _medicacoesOrais = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _carregarMedicacoesOrais();
+  }
+
+  Future<void> _carregarMedicacoesOrais() async {
+    final userId = supabase.auth.currentUser?.id;
+    if (userId == null) return;
+    try {
+      final res = await supabase
+          .from('perfis')
+          .select('medicacoes_orais')
+          .eq('id', userId)
+          .maybeSingle();
+      if (mounted) {
+        setState(() {
+          _medicacoesOrais = (res?['medicacoes_orais'] ?? '').toString().trim();
+        });
+      }
+    } catch (e) {
+      debugPrint('Erro ao carregar medicações orais: $e');
+    }
+  }
+
+  Future<void> _abrirEditorOrais() async {
+    final ctrl = TextEditingController(text: _medicacoesOrais);
+    bool salvando = false;
+
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        side: BorderSide(color: AppColors.border),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (context, setStateModal) {
+            return SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: 20,
+                  right: 20,
+                  top: 20,
+                  bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.medication_rounded,
+                          color: AppColors.primary,
+                          size: 24,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            t.interferencias.orais_perfil_label,
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            color: AppColors.textSecondary,
+                          ),
+                          onPressed: () {
+                            FocusScope.of(ctx).unfocus();
+                            Navigator.pop(ctx);
+                          },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: ctrl,
+                      maxLines: 3,
+                      decoration: InputDecoration(
+                        hintText: t.interferencias.orais_perfil_hint,
+                        helperText: t.interferencias.orais_perfil_helper,
+                        helperMaxLines: 2,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    salvando
+                        ? const Center(child: CircularProgressIndicator())
+                        : ElevatedButton.icon(
+                            onPressed: () async {
+                              final userId = supabase.auth.currentUser?.id;
+                              if (userId == null) return;
+                              setStateModal(() => salvando = true);
+                              try {
+                                final texto = ctrl.text.trim();
+                                await supabase
+                                    .from('perfis')
+                                    .update({'medicacoes_orais': texto})
+                                    .eq('id', userId);
+                                if (mounted) {
+                                  setState(() => _medicacoesOrais = texto);
+                                }
+                                if (ctx.mounted) Navigator.pop(ctx);
+                              } catch (e) {
+                                setStateModal(() => salvando = false);
+                                if (mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text('Erro ao salvar: $e'),
+                                      backgroundColor: AppColors.error,
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                            icon: const Icon(Icons.save_rounded),
+                            label: Text(t.evolucao.btn_salvar),
+                          ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+
+    Future.delayed(const Duration(milliseconds: 400), ctrl.dispose);
+  }
 
   Widget _formatarTextoDose(String textoOriginal) {
     final spans = <TextSpan>[];
@@ -2819,6 +3019,62 @@ class _SetupEcraState extends State<SetupEcra> {
                     ),
                   );
                 }),
+
+              const SizedBox(height: 8),
+              Card(
+                color: AppColors.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  side: BorderSide(
+                    color: AppColors.primary.withValues(alpha: 0.4),
+                    width: 1,
+                  ),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  leading: CircleAvatar(
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.14),
+                    child: const Icon(
+                      Icons.medication_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  title: Text(
+                    t.interferencias.orais_perfil_label,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      _medicacoesOrais.isNotEmpty
+                          ? _medicacoesOrais
+                          : t.interferencias.orais_perfil_helper,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: _medicacoesOrais.isNotEmpty
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
+                        fontWeight: _medicacoesOrais.isNotEmpty
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
+                    ),
+                  ),
+                  trailing: const Icon(
+                    Icons.edit_outlined,
+                    size: 20,
+                    color: AppColors.warning,
+                  ),
+                  onTap: _abrirEditorOrais,
+                ),
+              ),
 
               const SizedBox(height: 24),
               const Divider(thickness: 2),

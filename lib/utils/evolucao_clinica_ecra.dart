@@ -10,6 +10,7 @@ import '../i18n/translations.g.dart';
 import '../services/subscription_service.dart';
 import '../widgets/soft_paywall_modal.dart';
 import 'clinical_tracker_engine.dart';
+import 'lab_interferences_engine.dart';
 import 'pressao_arterial_ecra.dart';
 
 class EvolucaoClinicaEcra extends StatefulWidget {
@@ -31,6 +32,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
   // Registros vindos do Supabase
   List exames = [];
   List medicoes = [];
+  List<String> substanciasAtivas = [];
 
   // Filtros de visualização
   CategoriaMarcador categoriaTabela = CategoriaMarcador.seguranca;
@@ -60,17 +62,35 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
     try {
       final perfil = await supabase
           .from('perfis')
-          .select('genero, data_nascimento')
+          .select('genero, data_nascimento, medicacoes_orais')
           .eq('id', userId)
           .maybeSingle();
 
+      final List<String> oraisPerfil = [];
       if (perfil != null) {
         isFeminino = perfil['genero'] == 'Feminino';
         if (perfil['data_nascimento'] != null) {
           final nasc = DateTime.tryParse(perfil['data_nascimento'].toString());
           if (nasc != null) idade = DateTime.now().year - nasc.year;
         }
+        if (perfil['medicacoes_orais'] != null) {
+          oraisPerfil.addAll(
+            perfil['medicacoes_orais']
+                .toString()
+                .split(RegExp(r'[,;\n]+'))
+                .map((e) => e.trim())
+                .where((e) => e.isNotEmpty),
+          );
+        }
       }
+
+      final respMeds = await supabase.from('medicamentos').select('nome');
+      final injetaveisAtivos = respMeds
+          .map((e) => e['nome'].toString())
+          .where(
+            (n) => !n.startsWith('[Arquivado]') && !n.startsWith('[Oculto]'),
+          )
+          .toList();
 
       final respExames = await supabase
           .from('historico_exames')
@@ -88,6 +108,7 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
         setState(() {
           exames = List.from(respExames);
           medicoes = List.from(respMedicoes);
+          substanciasAtivas = [...injetaveisAtivos, ...oraisPerfil];
         });
       }
     } catch (e) {
@@ -752,6 +773,12 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
           )
         : [];
 
+    final List<InterferenciaExame> interferencias =
+        ClinicalTrackerEngine.gerarAlertasInterferencia(
+          ultimosResultados,
+          substanciasAtivas,
+        );
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
       children: [
@@ -919,6 +946,77 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
                       );
                     }),
                   ],
+                ],
+              ),
+            ),
+          ),
+        ],
+
+        if (interferencias.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Card(
+            color: AppColors.warningBg,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: BorderSide(
+                color: AppColors.warning.withValues(alpha: 0.55),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.science_rounded,
+                        color: AppColors.warning,
+                        size: 22,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          t.interferencias.secao_relatorio
+                              .replaceAll('⚠️ ', '')
+                              .replaceAll(':', ''),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.warning,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Divider(height: 18),
+                  ...interferencias.map(
+                    (inf) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            inf.titulo,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13.5,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            inf.mensagem,
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              color: AppColors.textSecondary,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1609,6 +1707,18 @@ class _EvolucaoClinicaEcraState extends State<EvolucaoClinicaEcra>
           buf.writeln(
             '• [$nivel] ${a.marcador.nomeTraduzido}: ${a.valor} ${a.marcador.unidade} (Ref: ${a.marcador.faixaTexto(isFeminino)})',
           );
+        }
+        buf.writeln('');
+      }
+
+      final interferenciasRel = ClinicalTrackerEngine.gerarAlertasInterferencia(
+        resMap,
+        substanciasAtivas,
+      );
+      if (interferenciasRel.isNotEmpty) {
+        buf.writeln(t.interferencias.secao_relatorio);
+        for (final inf in interferenciasRel) {
+          buf.writeln('• ${inf.titulo}: ${inf.mensagem}');
         }
         buf.writeln('');
       }

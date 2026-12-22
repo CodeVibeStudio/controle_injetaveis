@@ -68,6 +68,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$pressao$pt pressao = Translations$pressao$pt.internal(_root);
 	late final Translations$clinico$pt clinico = Translations$clinico$pt.internal(_root);
 	late final Translations$lab_engine$pt lab_engine = Translations$lab_engine$pt.internal(_root);
+	late final Translations$interferencias$pt interferencias = Translations$interferencias$pt.internal(_root);
 }
 
 // Path: notificacoes
@@ -424,8 +425,8 @@ class Translations$guia_conteudo$pt {
 	/// pt: '🧬 CÉREBRO ANALÍTICO E EXAMES'
 	String get cerebro_titulo => '🧬 CÉREBRO ANALÍTICO E EXAMES';
 
-	/// pt: 'O aplicativo possui um Motor Preditivo de segurança (Motor 2.0): • Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica (evitando pedidos redundantes), com envio direto por e-mail ou cópia. • Periodicidade Inteligente (Baseline, 90, 180 e 365 dias): Divide os exames por validade real — incluindo Lp(a) 1x na vida, Cistatina C opcional para atletas com alta massa muscular e rastreio cardiológico/imagem (como Angiotomografia a cada 3–5 anos sob critério médico). Ao confirmar a coleta, o histórico oculta automaticamente o que ainda está vigente. • Protocolos de Preparo: Libera o Checklist Pré-Exame de sangue (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico), janelas do Ciclo Menstrual para o perfil feminino e preparo específico para Angiotomografia (Creatinina recente, jejum de 4h e 24h sem cafeína).'
-	String get cerebro_texto => 'O aplicativo possui um Motor Preditivo de segurança (Motor 2.0):\n\n• Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica (evitando pedidos redundantes), com envio direto por e-mail ou cópia.\n\n• Periodicidade Inteligente (Baseline, 90, 180 e 365 dias): Divide os exames por validade real — incluindo Lp(a) 1x na vida, Cistatina C opcional para atletas com alta massa muscular e rastreio cardiológico/imagem (como Angiotomografia a cada 3–5 anos sob critério médico). Ao confirmar a coleta, o histórico oculta automaticamente o que ainda está vigente.\n\n• Protocolos de Preparo: Libera o Checklist Pré-Exame de sangue (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico), janelas do Ciclo Menstrual para o perfil feminino e preparo específico para Angiotomografia (Creatinina recente, jejum de 4h e 24h sem cafeína).';
+	/// pt: 'O aplicativo possui um Motor Preditivo de segurança (Motor 2.0): • Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica (evitando pedidos redundantes), com envio direto por e-mail ou cópia. • Periodicidade Inteligente (Baseline, 90, 180 e 365 dias): Divide os exames por validade real — incluindo Lp(a) 1x na vida, Cistatina C opcional para atletas com alta massa muscular e rastreio cardiológico/imagem (como Angiotomografia a cada 3–5 anos sob critério médico). Ao confirmar a coleta, o histórico oculta automaticamente o que ainda está vigente. • Protocolos de Preparo: Libera o Checklist Pré-Exame de sangue (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico), janelas do Ciclo Menstrual para o perfil feminino e preparo específico para Angiotomografia (Creatinina recente, jejum de 4h e 24h sem cafeína). • Interferências Medicamentosas em Exames: Ao cadastrar suas Medicações Orais / Adjuvantes Contínuos na aba Tratamento (como Finasterida, Dutasterida, Biotina, Creatina ou Metformina), o app cruza esses dados com seus injetáveis para alertar sobre possíveis falsos positivos ou falsos negativos em exames laboratoriais (ex.: redução do PSA por inibidores da 5-alfa-redutase ou interferência de imunoensaios). Esses avisos são educativos e não substituem a avaliação médica — informe sempre todas as substâncias em uso ao seu médico e ao laboratório.'
+	String get cerebro_texto => 'O aplicativo possui um Motor Preditivo de segurança (Motor 2.0):\n\n• Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica (evitando pedidos redundantes), com envio direto por e-mail ou cópia.\n\n• Periodicidade Inteligente (Baseline, 90, 180 e 365 dias): Divide os exames por validade real — incluindo Lp(a) 1x na vida, Cistatina C opcional para atletas com alta massa muscular e rastreio cardiológico/imagem (como Angiotomografia a cada 3–5 anos sob critério médico). Ao confirmar a coleta, o histórico oculta automaticamente o que ainda está vigente.\n\n• Protocolos de Preparo: Libera o Checklist Pré-Exame de sangue (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico), janelas do Ciclo Menstrual para o perfil feminino e preparo específico para Angiotomografia (Creatinina recente, jejum de 4h e 24h sem cafeína). \n\n• Interferências Medicamentosas em Exames: Ao cadastrar suas Medicações Orais / Adjuvantes Contínuos na aba Tratamento (como Finasterida, Dutasterida, Biotina, Creatina ou Metformina), o app cruza esses dados com seus injetáveis para alertar sobre possíveis falsos positivos ou falsos negativos em exames laboratoriais (ex.: redução do PSA por inibidores da 5-alfa-redutase ou interferência de imunoensaios). Esses avisos são educativos e não substituem a avaliação médica — informe sempre todas as substâncias em uso ao seu médico e ao laboratório.';
 
 	/// pt: '🔔 MOTOR DE NOTIFICAÇÕES NATIVAS'
 	String get notificacoes_titulo => '🔔 MOTOR DE NOTIFICAÇÕES NATIVAS';
@@ -1630,6 +1631,63 @@ class Translations$lab_engine$pt {
 	late final Translations$lab_engine$relatorio$pt relatorio = Translations$lab_engine$relatorio$pt.internal(_root);
 }
 
+// Path: interferencias
+class Translations$interferencias$pt {
+	Translations$interferencias$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: '⚠️ INTERFERÊNCIAS MEDICAMENTOSAS DETECTADAS:'
+	String get secao_relatorio => '⚠️ INTERFERÊNCIAS MEDICAMENTOSAS DETECTADAS:';
+
+	/// pt: 'Medicações Orais / Adjuvantes Contínuos'
+	String get orais_perfil_label => 'Medicações Orais / Adjuvantes Contínuos';
+
+	/// pt: 'Ex: Finasterida 1mg, Dutasterida, Biotina, Metformina, Creatina...'
+	String get orais_perfil_hint => 'Ex: Finasterida 1mg, Dutasterida, Biotina, Metformina, Creatina...';
+
+	/// pt: 'Usado para detectar interferências em exames (ex: Finasterida × PSA).'
+	String get orais_perfil_helper => 'Usado para detectar interferências em exames (ex: Finasterida × PSA).';
+
+	/// pt: 'Interferência no PSA (Inibidor 5-alfa-redutase)'
+	String get psa_5ar_titulo => 'Interferência no PSA (Inibidor 5-alfa-redutase)';
+
+	/// pt: '${substancia} reduz o PSA em cerca de 50% após ~6 meses (risco de falso negativo). O valor deve ser corrigido (regra geral: multiplicar por 2) e acompanhado pelo nadir. Informe obrigatoriamente ao seu médico.'
+	String psa_5ar_msg({required Object substancia}) => '${substancia} reduz o PSA em cerca de 50% após ~6 meses (risco de falso negativo). O valor deve ser corrigido (regra geral: multiplicar por 2) e acompanhado pelo nadir. Informe obrigatoriamente ao seu médico.';
+
+	/// pt: 'Interferência no Estradiol (Imunoensaio)'
+	String get tremb_e2_titulo => 'Interferência no Estradiol (Imunoensaio)';
+
+	/// pt: '${substancia} pode gerar falso positivo elevado de Estradiol (E2) em exames por imunoensaio (ECLIA/CMIA). Prefira dosagem por LC-MS/MS e informe ao médico.'
+	String tremb_e2_msg({required Object substancia}) => '${substancia} pode gerar falso positivo elevado de Estradiol (E2) em exames por imunoensaio (ECLIA/CMIA). Prefira dosagem por LC-MS/MS e informe ao médico.';
+
+	/// pt: 'Interferência na Testosterona Total'
+	String get nandro_testo_titulo => 'Interferência na Testosterona Total';
+
+	/// pt: '${substancia} pode sofrer reatividade cruzada em imunoensaios de Testosterona Total. Considere LC-MS/MS se houver discrepância clínica.'
+	String nandro_testo_msg({required Object substancia}) => '${substancia} pode sofrer reatividade cruzada em imunoensaios de Testosterona Total. Considere LC-MS/MS se houver discrepância clínica.';
+
+	/// pt: 'Interferência em Tireoide e Hormônios (Biotina)'
+	String get biotina_titulo => 'Interferência em Tireoide e Hormônios (Biotina)';
+
+	/// pt: '${substancia} em altas doses pode falsear TSH (falso baixo) e T4 Livre (falso alto). Suspenda 48–72h antes da coleta e avise o laboratório.'
+	String biotina_msg({required Object substancia}) => '${substancia} em altas doses pode falsear TSH (falso baixo) e T4 Livre (falso alto). Suspenda 48–72h antes da coleta e avise o laboratório.';
+
+	/// pt: 'Elevação Fisiológica de Creatinina'
+	String get creatina_titulo => 'Elevação Fisiológica de Creatinina';
+
+	/// pt: '${substancia} e alta massa muscular podem elevar a Creatinina sem lesão renal real. Avalie em conjunto com Cistatina C.'
+	String creatina_msg({required Object substancia}) => '${substancia} e alta massa muscular podem elevar a Creatinina sem lesão renal real. Avalie em conjunto com Cistatina C.';
+
+	/// pt: 'Atenção à Vitamina B12 e Contraste'
+	String get metformina_titulo => 'Atenção à Vitamina B12 e Contraste';
+
+	/// pt: '${substancia} de uso contínuo pode reduzir a Vitamina B12 e exige orientação médica para pausa antes de exames com contraste iodado (ex: Angiotomografia).'
+	String metformina_msg({required Object substancia}) => '${substancia} de uso contínuo pode reduzir a Vitamina B12 e exige orientação médica para pausa antes de exames com contraste iodado (ex: Angiotomografia).';
+}
+
 // Path: exames.nomes
 class Translations$exames$nomes$pt {
 	Translations$exames$nomes$pt.internal(this._root);
@@ -1910,7 +1968,7 @@ extension on Translations {
 			'guia_conteudo.como_usar_titulo' => '📱 COMO USAR O APLICATIVO',
 			'guia_conteudo.como_usar_texto' => '• Início (Resumo Clínico): Prioridade dinâmica que destaca sua Próxima e Última Aplicação no topo, subindo alertas de exame apenas quando exigirem ação.\n\n• Banco de Medicamentos e Cronograma Inteligente: Cadastre seus frascos, locais de rodízio e gere ciclos por Frasco inteiro, Semanas, Meses ou Injeções. Ao gerar um novo ciclo, o app desconta automaticamente o volume já aplicado, permitindo continuar no frasco atual (ideal para titulação de dose) ou iniciar um frasco novo.\n\n• Evolução Clínica e Pressão Arterial (MRPA): Registre exames de sangue, bioimpedância/medidas e aferições diárias de pressão arterial (Sistólica, Diastólica, Pulso e medicações orais). Acompanhe alertas (Diretriz SBC 2025), médias semanais, gráficos evolutivos e envie relatórios limpos por e-mail ou cópia para o seu médico.\n\n• Calculadoras e Simulador de Ciclos: Use o Assistente de Reconstituição, a Seringa Virtual e o Simulador Farmacocinético para visualizar curvas teóricas de liberação.\n\n• Mix Seguro: Agrupe compostos compatíveis na mesma seringa com soma automática de volumes.\n\n• PeptideDB BR, Misturas & Assistente IA: Consulte fichas técnicas de peptídeos e hormônios (evidência, farmacocinética, protocolos e reconstituição com atalho direto para a calculadora), verifique alertas de interação entre compostos e tire dúvidas técnicas com o Assistente Clínico IA (sem inserir dados de pacientes).',
 			'guia_conteudo.cerebro_titulo' => '🧬 CÉREBRO ANALÍTICO E EXAMES',
-			'guia_conteudo.cerebro_texto' => 'O aplicativo possui um Motor Preditivo de segurança (Motor 2.0):\n\n• Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica (evitando pedidos redundantes), com envio direto por e-mail ou cópia.\n\n• Periodicidade Inteligente (Baseline, 90, 180 e 365 dias): Divide os exames por validade real — incluindo Lp(a) 1x na vida, Cistatina C opcional para atletas com alta massa muscular e rastreio cardiológico/imagem (como Angiotomografia a cada 3–5 anos sob critério médico). Ao confirmar a coleta, o histórico oculta automaticamente o que ainda está vigente.\n\n• Protocolos de Preparo: Libera o Checklist Pré-Exame de sangue (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico), janelas do Ciclo Menstrual para o perfil feminino e preparo específico para Angiotomografia (Creatinina recente, jejum de 4h e 24h sem cafeína).',
+			'guia_conteudo.cerebro_texto' => 'O aplicativo possui um Motor Preditivo de segurança (Motor 2.0):\n\n• Perfil Biométrico: Cruza sexo biológico, idade, peso e protocolo ativo para sugerir exames relevantes para discussão médica (evitando pedidos redundantes), com envio direto por e-mail ou cópia.\n\n• Periodicidade Inteligente (Baseline, 90, 180 e 365 dias): Divide os exames por validade real — incluindo Lp(a) 1x na vida, Cistatina C opcional para atletas com alta massa muscular e rastreio cardiológico/imagem (como Angiotomografia a cada 3–5 anos sob critério médico). Ao confirmar a coleta, o histórico oculta automaticamente o que ainda está vigente.\n\n• Protocolos de Preparo: Libera o Checklist Pré-Exame de sangue (Jejum, Pausa nos Treinos/CPK, Repouso Pélvico), janelas do Ciclo Menstrual para o perfil feminino e preparo específico para Angiotomografia (Creatinina recente, jejum de 4h e 24h sem cafeína). \n\n• Interferências Medicamentosas em Exames: Ao cadastrar suas Medicações Orais / Adjuvantes Contínuos na aba Tratamento (como Finasterida, Dutasterida, Biotina, Creatina ou Metformina), o app cruza esses dados com seus injetáveis para alertar sobre possíveis falsos positivos ou falsos negativos em exames laboratoriais (ex.: redução do PSA por inibidores da 5-alfa-redutase ou interferência de imunoensaios). Esses avisos são educativos e não substituem a avaliação médica — informe sempre todas as substâncias em uso ao seu médico e ao laboratório.',
 			'guia_conteudo.notificacoes_titulo' => '🔔 MOTOR DE NOTIFICAÇÕES NATIVAS',
 			'guia_conteudo.notificacoes_texto' => 'Para garantir o máximo desempenho e poupar a bateria, o nosso motor adota arquitetura silenciosa:\n\n• Fila Anti-Spam: Aparelhos recentes limitam alarmes por aplicativo. Por isso, o app agenda automaticamente as próximas 60 aplicações e renova a fila conforme você marca as doses concluídas.\n\n• Dica para Android: Para evitar atrasos ou bloqueios do sistema, mantenha em Configurações → Aplicativos → Controle de Injetáveis a Bateria como "Irrestrito" e "Alarmes e lembretes" permitidos.',
 			'guia_conteudo.seringas_titulo' => '💉 GUIA DE SERINGAS E AGULHAS',
@@ -2368,6 +2426,22 @@ extension on Translations {
 			'lab_engine.relatorio.angio_3' => '• Zero cafeína, pré-treinos, energéticos ou estimulantes nas 24h anteriores (mantém a FC baixa para nitidez da imagem).',
 			'lab_engine.relatorio.angio_4' => '• Informar ao médico alergias a contraste ou uso de metformina.',
 			'lab_engine.relatorio.aviso_final' => 'Aviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.',
+			'interferencias.secao_relatorio' => '⚠️ INTERFERÊNCIAS MEDICAMENTOSAS DETECTADAS:',
+			'interferencias.orais_perfil_label' => 'Medicações Orais / Adjuvantes Contínuos',
+			'interferencias.orais_perfil_hint' => 'Ex: Finasterida 1mg, Dutasterida, Biotina, Metformina, Creatina...',
+			'interferencias.orais_perfil_helper' => 'Usado para detectar interferências em exames (ex: Finasterida × PSA).',
+			'interferencias.psa_5ar_titulo' => 'Interferência no PSA (Inibidor 5-alfa-redutase)',
+			'interferencias.psa_5ar_msg' => ({required Object substancia}) => '${substancia} reduz o PSA em cerca de 50% após ~6 meses (risco de falso negativo). O valor deve ser corrigido (regra geral: multiplicar por 2) e acompanhado pelo nadir. Informe obrigatoriamente ao seu médico.',
+			'interferencias.tremb_e2_titulo' => 'Interferência no Estradiol (Imunoensaio)',
+			'interferencias.tremb_e2_msg' => ({required Object substancia}) => '${substancia} pode gerar falso positivo elevado de Estradiol (E2) em exames por imunoensaio (ECLIA/CMIA). Prefira dosagem por LC-MS/MS e informe ao médico.',
+			'interferencias.nandro_testo_titulo' => 'Interferência na Testosterona Total',
+			'interferencias.nandro_testo_msg' => ({required Object substancia}) => '${substancia} pode sofrer reatividade cruzada em imunoensaios de Testosterona Total. Considere LC-MS/MS se houver discrepância clínica.',
+			'interferencias.biotina_titulo' => 'Interferência em Tireoide e Hormônios (Biotina)',
+			'interferencias.biotina_msg' => ({required Object substancia}) => '${substancia} em altas doses pode falsear TSH (falso baixo) e T4 Livre (falso alto). Suspenda 48–72h antes da coleta e avise o laboratório.',
+			'interferencias.creatina_titulo' => 'Elevação Fisiológica de Creatinina',
+			'interferencias.creatina_msg' => ({required Object substancia}) => '${substancia} e alta massa muscular podem elevar a Creatinina sem lesão renal real. Avalie em conjunto com Cistatina C.',
+			'interferencias.metformina_titulo' => 'Atenção à Vitamina B12 e Contraste',
+			'interferencias.metformina_msg' => ({required Object substancia}) => '${substancia} de uso contínuo pode reduzir a Vitamina B12 e exige orientação médica para pausa antes de exames com contraste iodado (ex: Angiotomografia).',
 			_ => null,
 		};
 	}

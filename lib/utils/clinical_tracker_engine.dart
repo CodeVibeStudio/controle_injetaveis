@@ -1,5 +1,6 @@
 // Ficheiro: lib/utils/clinical_tracker_engine.dart
 import '../i18n/translations.g.dart';
+import 'lab_interferences_engine.dart';
 
 enum CategoriaMarcador {
   seguranca,
@@ -691,6 +692,23 @@ class ClinicalTrackerEngine {
     // Ordena colocando os críticos primeiro
     alertas.sort((a, b) => b.status.index.compareTo(a.status.index));
     return alertas;
+  }
+
+  /// Retorna alertas de interferência medicamentosa apenas para os marcadores
+  /// que realmente possuem valor registrado no histórico (mesmo se estiverem "normais").
+  static List<InterferenciaExame> gerarAlertasInterferencia(
+    Map<String, dynamic> resultados,
+    List<String> substanciasAtivas,
+  ) {
+    if (resultados.isEmpty || substanciasAtivas.isEmpty) return [];
+    final todas = LabInterferencesEngine.detectarInterferencias(
+      substanciasAtivas,
+    );
+    return todas
+        .where(
+          (i) => i.marcadoresClinicosIds.any((id) => resultados[id] != null),
+        )
+        .toList();
   }
 
   static String nomeCategoria(CategoriaMarcador cat) {

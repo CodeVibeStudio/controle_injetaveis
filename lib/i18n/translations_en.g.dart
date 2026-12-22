@@ -66,6 +66,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$pressao$en pressao = _Translations$pressao$en._(_root);
 	@override late final _Translations$clinico$en clinico = _Translations$clinico$en._(_root);
 	@override late final _Translations$lab_engine$en lab_engine = _Translations$lab_engine$en._(_root);
+	@override late final _Translations$interferencias$en interferencias = _Translations$interferencias$en._(_root);
 }
 
 // Path: notificacoes
@@ -250,7 +251,7 @@ class _Translations$guia_conteudo$en extends Translations$guia_conteudo$pt {
 	@override String get como_usar_titulo => '📱 HOW TO USE THE APP';
 	@override String get como_usar_texto => '• Home (Clinical Summary): Dynamic priority highlights your Next and Last Injection at the top, moving exam alerts up only when action is needed.\n\n• Medication Database & Smart Schedule: Register your vials, rotation sites, and generate cycles by Full Vial, Weeks, Months, or Injections. When generating a new cycle, the app automatically deducts already applied volume, letting you continue the current vial (ideal for dose titration) or start a new vial.\n\n• Clinical Progress & Blood Pressure (HBPM): Log blood tests, bioimpedance/body measurements, and daily blood pressure readings (Systolic, Diastolic, Pulse, and oral medications). Track clinical alerts, weekly averages, trend charts, and share clean reports via email or copy for your doctor.\n\n• Calculators & Cycle Simulator: Use the Reconstitution Assistant, Virtual Syringe, and Pharmacokinetic Simulator to visualize theoretical release curves.\n\n• Safe Mix: Group compatible compounds in the same syringe with automatic volume summation.\n\n• PeptideDB BR, Mixtures & AI Assistant: Browse technical sheets for peptides and hormones (evidence, pharmacokinetics, protocols, and reconstitution with a direct shortcut to the calculator), check deterministic interaction alerts between compounds, and ask technical questions using the AI Clinical Assistant (never enter patient data).';
 	@override String get cerebro_titulo => '🧬 ANALYTICAL BRAIN & EXAMS';
-	@override String get cerebro_texto => 'The app features a predictive safety engine (Engine 2.0):\n\n• Biometric Profile: Cross-references biological sex, age, weight, and active protocol to suggest relevant exams for medical discussion (avoiding redundant tests), with direct email or copy options.\n\n• Smart Frequency (Baseline, 90, 180, and 365 days): Organizes exams by real validity — including once-in-a-lifetime Lp(a), optional Cystatin C for high muscle mass athletes, and cardiology/imaging screening (such as Coronary CT Angiography every 3–5 years at medical discretion). Completed exams are automatically hidden while still valid.\n\n• Preparation Protocols: Provides the blood Pre-Exam Checklist (Fasting, Training Pause/CPK, Pelvic Rest), Menstrual Cycle windows for female profiles, and specific preparation for CT Angiography (recent Creatinine, 4h fasting, and 24h caffeine-free).';
+	@override String get cerebro_texto => 'The app features a predictive safety engine (Engine 2.0):\n\n• Biometric Profile: Cross-references biological sex, age, weight, and active protocol to suggest relevant exams for medical discussion (avoiding redundant tests), with direct email or copy options.\n\n• Smart Frequency (Baseline, 90, 180, and 365 days): Organizes exams by real validity — including once-in-a-lifetime Lp(a), optional Cystatin C for high muscle mass athletes, and cardiology/imaging screening (such as Coronary CT Angiography every 3–5 years at medical discretion). Completed exams are automatically hidden while still valid.\n\n• Preparation Protocols: Provides the blood Pre-Exam Checklist (Fasting, Training Pause/CPK, Pelvic Rest), Menstrual Cycle windows for female profiles, and specific preparation for CT Angiography (recent Creatinine, 4h fasting, and 24h caffeine-free). \n\n• Drug-Lab Interferences: By listing your Continuous Oral Medications / Adjuvants in the Treatment tab (such as Finasteride, Dutasteride, Biotin, Creatine, or Metformin), the app cross-references them with your injectables to flag potential false positives or false negatives in lab results (e.g., PSA reduction by 5-alpha-reductase inhibitors or immunoassay cross-reactivity). These alerts are educational and do not replace medical advice—always inform your physician and lab of all substances in use.';
 	@override String get notificacoes_titulo => '🔔 NATIVE NOTIFICATION ENGINE';
 	@override String get notificacoes_texto => 'To ensure maximum performance and save battery, our engine adopts a silent architecture:\n\n• Anti-Spam Queue: Recent devices limit alarms per app. Therefore, the app automatically schedules the next 60 injections and refreshes the queue as you mark doses completed.\n\n• Android Tip: To prevent OS delays or blocks, keep Battery set to "Unrestricted" and "Alarms & reminders" allowed in Settings → Apps → Injectables Control.';
 	@override String get seringas_titulo => '💉 SYRINGES AND NEEDLES GUIDE';
@@ -825,6 +826,31 @@ class _Translations$lab_engine$en extends Translations$lab_engine$pt {
 	@override late final _Translations$lab_engine$relatorio$en relatorio = _Translations$lab_engine$relatorio$en._(_root);
 }
 
+// Path: interferencias
+class _Translations$interferencias$en extends Translations$interferencias$pt {
+	_Translations$interferencias$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get secao_relatorio => '⚠️ DETECTED MEDICATION INTERFERENCES:';
+	@override String get orais_perfil_label => 'Continuous Oral Medications / Adjuvants';
+	@override String get orais_perfil_hint => 'E.g.: Finasteride 1mg, Dutasteride, Biotin, Metformin, Creatine...';
+	@override String get orais_perfil_helper => 'Used to detect lab exam interferences (e.g., Finasteride × PSA).';
+	@override String get psa_5ar_titulo => 'PSA Interference (5-Alpha-Reductase Inhibitor)';
+	@override String psa_5ar_msg({required Object substancia}) => '${substancia} lowers serum PSA by ~50% after ~6 months (false-negative risk). Values must be adjusted (typically doubled) and tracked against nadir. Always inform your doctor.';
+	@override String get tremb_e2_titulo => 'Estradiol Interference (Immunoassay)';
+	@override String tremb_e2_msg({required Object substancia}) => '${substancia} may cause false-positive high Estradiol (E2) on standard immunoassays (ECLIA/CMIA). Prefer LC-MS/MS testing and inform your doctor.';
+	@override String get nandro_testo_titulo => 'Total Testosterone Interference';
+	@override String nandro_testo_msg({required Object substancia}) => '${substancia} may cross-react in standard Total Testosterone immunoassays. Consider LC-MS/MS if clinical discrepancy occurs.';
+	@override String get biotina_titulo => 'Thyroid & Hormone Interference (Biotin)';
+	@override String biotina_msg({required Object substancia}) => 'High-dose ${substancia} can cause falsely low TSH and falsely high Free T4. Pause 48–72h before blood draw and inform the lab.';
+	@override String get creatina_titulo => 'Physiological Creatinine Elevation';
+	@override String creatina_msg({required Object substancia}) => '${substancia} and high muscle mass can raise Creatinine without true kidney injury. Cross-check with Cystatin C.';
+	@override String get metformina_titulo => 'Vitamin B12 & Contrast Caution';
+	@override String metformina_msg({required Object substancia}) => 'Long-term ${substancia} may deplete Vitamin B12 and requires medical guidance regarding temporary pause before iodinated contrast imaging (e.g., Coronary CT Angiography).';
+}
+
 // Path: exames.nomes
 class _Translations$exames$nomes$en extends Translations$exames$nomes$pt {
 	_Translations$exames$nomes$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -1009,7 +1035,7 @@ extension on TranslationsEn {
 			'guia_conteudo.como_usar_titulo' => '📱 HOW TO USE THE APP',
 			'guia_conteudo.como_usar_texto' => '• Home (Clinical Summary): Dynamic priority highlights your Next and Last Injection at the top, moving exam alerts up only when action is needed.\n\n• Medication Database & Smart Schedule: Register your vials, rotation sites, and generate cycles by Full Vial, Weeks, Months, or Injections. When generating a new cycle, the app automatically deducts already applied volume, letting you continue the current vial (ideal for dose titration) or start a new vial.\n\n• Clinical Progress & Blood Pressure (HBPM): Log blood tests, bioimpedance/body measurements, and daily blood pressure readings (Systolic, Diastolic, Pulse, and oral medications). Track clinical alerts, weekly averages, trend charts, and share clean reports via email or copy for your doctor.\n\n• Calculators & Cycle Simulator: Use the Reconstitution Assistant, Virtual Syringe, and Pharmacokinetic Simulator to visualize theoretical release curves.\n\n• Safe Mix: Group compatible compounds in the same syringe with automatic volume summation.\n\n• PeptideDB BR, Mixtures & AI Assistant: Browse technical sheets for peptides and hormones (evidence, pharmacokinetics, protocols, and reconstitution with a direct shortcut to the calculator), check deterministic interaction alerts between compounds, and ask technical questions using the AI Clinical Assistant (never enter patient data).',
 			'guia_conteudo.cerebro_titulo' => '🧬 ANALYTICAL BRAIN & EXAMS',
-			'guia_conteudo.cerebro_texto' => 'The app features a predictive safety engine (Engine 2.0):\n\n• Biometric Profile: Cross-references biological sex, age, weight, and active protocol to suggest relevant exams for medical discussion (avoiding redundant tests), with direct email or copy options.\n\n• Smart Frequency (Baseline, 90, 180, and 365 days): Organizes exams by real validity — including once-in-a-lifetime Lp(a), optional Cystatin C for high muscle mass athletes, and cardiology/imaging screening (such as Coronary CT Angiography every 3–5 years at medical discretion). Completed exams are automatically hidden while still valid.\n\n• Preparation Protocols: Provides the blood Pre-Exam Checklist (Fasting, Training Pause/CPK, Pelvic Rest), Menstrual Cycle windows for female profiles, and specific preparation for CT Angiography (recent Creatinine, 4h fasting, and 24h caffeine-free).',
+			'guia_conteudo.cerebro_texto' => 'The app features a predictive safety engine (Engine 2.0):\n\n• Biometric Profile: Cross-references biological sex, age, weight, and active protocol to suggest relevant exams for medical discussion (avoiding redundant tests), with direct email or copy options.\n\n• Smart Frequency (Baseline, 90, 180, and 365 days): Organizes exams by real validity — including once-in-a-lifetime Lp(a), optional Cystatin C for high muscle mass athletes, and cardiology/imaging screening (such as Coronary CT Angiography every 3–5 years at medical discretion). Completed exams are automatically hidden while still valid.\n\n• Preparation Protocols: Provides the blood Pre-Exam Checklist (Fasting, Training Pause/CPK, Pelvic Rest), Menstrual Cycle windows for female profiles, and specific preparation for CT Angiography (recent Creatinine, 4h fasting, and 24h caffeine-free). \n\n• Drug-Lab Interferences: By listing your Continuous Oral Medications / Adjuvants in the Treatment tab (such as Finasteride, Dutasteride, Biotin, Creatine, or Metformin), the app cross-references them with your injectables to flag potential false positives or false negatives in lab results (e.g., PSA reduction by 5-alpha-reductase inhibitors or immunoassay cross-reactivity). These alerts are educational and do not replace medical advice—always inform your physician and lab of all substances in use.',
 			'guia_conteudo.notificacoes_titulo' => '🔔 NATIVE NOTIFICATION ENGINE',
 			'guia_conteudo.notificacoes_texto' => 'To ensure maximum performance and save battery, our engine adopts a silent architecture:\n\n• Anti-Spam Queue: Recent devices limit alarms per app. Therefore, the app automatically schedules the next 60 injections and refreshes the queue as you mark doses completed.\n\n• Android Tip: To prevent OS delays or blocks, keep Battery set to "Unrestricted" and "Alarms & reminders" allowed in Settings → Apps → Injectables Control.',
 			'guia_conteudo.seringas_titulo' => '💉 SYRINGES AND NEEDLES GUIDE',
@@ -1467,6 +1493,22 @@ extension on TranslationsEn {
 			'lab_engine.relatorio.angio_3' => '• Zero caffeine, pre-workouts, energy drinks, or stimulants for 24h prior (keeps heart rate low for image clarity).',
 			'lab_engine.relatorio.angio_4' => '• Inform your doctor about contrast allergies or metformin use.',
 			'lab_engine.relatorio.aviso_final' => 'Notice: Informational list for medical discussion. Acute symptoms require immediate evaluation without waiting for the 45 or 90-day window.',
+			'interferencias.secao_relatorio' => '⚠️ DETECTED MEDICATION INTERFERENCES:',
+			'interferencias.orais_perfil_label' => 'Continuous Oral Medications / Adjuvants',
+			'interferencias.orais_perfil_hint' => 'E.g.: Finasteride 1mg, Dutasteride, Biotin, Metformin, Creatine...',
+			'interferencias.orais_perfil_helper' => 'Used to detect lab exam interferences (e.g., Finasteride × PSA).',
+			'interferencias.psa_5ar_titulo' => 'PSA Interference (5-Alpha-Reductase Inhibitor)',
+			'interferencias.psa_5ar_msg' => ({required Object substancia}) => '${substancia} lowers serum PSA by ~50% after ~6 months (false-negative risk). Values must be adjusted (typically doubled) and tracked against nadir. Always inform your doctor.',
+			'interferencias.tremb_e2_titulo' => 'Estradiol Interference (Immunoassay)',
+			'interferencias.tremb_e2_msg' => ({required Object substancia}) => '${substancia} may cause false-positive high Estradiol (E2) on standard immunoassays (ECLIA/CMIA). Prefer LC-MS/MS testing and inform your doctor.',
+			'interferencias.nandro_testo_titulo' => 'Total Testosterone Interference',
+			'interferencias.nandro_testo_msg' => ({required Object substancia}) => '${substancia} may cross-react in standard Total Testosterone immunoassays. Consider LC-MS/MS if clinical discrepancy occurs.',
+			'interferencias.biotina_titulo' => 'Thyroid & Hormone Interference (Biotin)',
+			'interferencias.biotina_msg' => ({required Object substancia}) => 'High-dose ${substancia} can cause falsely low TSH and falsely high Free T4. Pause 48–72h before blood draw and inform the lab.',
+			'interferencias.creatina_titulo' => 'Physiological Creatinine Elevation',
+			'interferencias.creatina_msg' => ({required Object substancia}) => '${substancia} and high muscle mass can raise Creatinine without true kidney injury. Cross-check with Cystatin C.',
+			'interferencias.metformina_titulo' => 'Vitamin B12 & Contrast Caution',
+			'interferencias.metformina_msg' => ({required Object substancia}) => 'Long-term ${substancia} may deplete Vitamin B12 and requires medical guidance regarding temporary pause before iodinated contrast imaging (e.g., Coronary CT Angiography).',
 			_ => null,
 		};
 	}
