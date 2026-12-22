@@ -1,7 +1,7 @@
 name: controle_injetaveis
 description: "A new Flutter project."
 publish_to: "none"
-version: 2.0.1+90
+version: 2.0.2+91
 
 environment:
   sdk: ^3.13.4
@@ -37,6 +37,9 @@ flutter:
     - assets/seringa_icon.png
     - assets/logo.webp
     - assets/icone_app.webp
+    - assets/gmail_icon.png
+    - assets/instagram_icon.png
+    - assets/google_play_badge.png
     - assets/regiao/
   fonts:
     - family: PlusJakartaSans

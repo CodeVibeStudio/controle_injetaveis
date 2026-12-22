@@ -571,6 +571,42 @@ class _LoginEcraState extends State<LoginEcra> {
                 const Divider(color: Colors.white24),
                 const SizedBox(height: 16),
 
+                if (kIsWeb) ...[
+                  InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => _abrirUrl(
+                      'https://play.google.com/store/apps/details?id=br.com.codevibestudio.injetaveis',
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                      child: Image.asset(
+                        'assets/google_play_badge.png',
+                        height: 46,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) => const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.shop_rounded,
+                              color: Colors.greenAccent,
+                              size: 22,
+                            ),
+                            SizedBox(width: 8),
+                            Text(
+                              'Disponível no Google Play',
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+
                 InkWell(
                   onTap: () => _abrirUrl('mailto:codevibe.br@gmail.com'),
                   child: Padding(
@@ -578,7 +614,17 @@ class _LoginEcraState extends State<LoginEcra> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.email, color: Colors.red[400], size: 20),
+                        Image.asset(
+                          'assets/gmail_icon.png',
+                          height: 20,
+                          width: 20,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            Icons.email,
+                            color: Colors.red[400],
+                            size: 20,
+                          ),
+                        ),
                         const SizedBox(width: 8),
                         const Text(
                           'codevibe.br@gmail.com',
@@ -593,18 +639,25 @@ class _LoginEcraState extends State<LoginEcra> {
                 InkWell(
                   onTap: () =>
                       _abrirUrl('https://instagram.com/codevibestudio'),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4.0),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4.0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.camera_alt,
-                          color: Colors.pinkAccent,
-                          size: 20,
+                        Image.asset(
+                          'assets/instagram_icon.png',
+                          height: 20,
+                          width: 20,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) =>
+                              const Icon(
+                                Icons.camera_alt,
+                                color: Colors.pinkAccent,
+                                size: 20,
+                              ),
                         ),
-                        SizedBox(width: 8),
-                        Text(
+                        const SizedBox(width: 8),
+                        const Text(
                           '@codevibestudio',
                           style: TextStyle(color: Color(0xFF64748B)),
                         ),
