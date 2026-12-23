@@ -41,6 +41,7 @@ flutter:
     - assets/instagram_icon.png
     - assets/google_play_badge.png
     - assets/regiao/
+    - assets/cycle_planner/
   fonts:
     - family: PlusJakartaSans
       fonts:

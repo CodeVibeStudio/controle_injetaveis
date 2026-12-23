@@ -69,6 +69,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$clinico$pt clinico = Translations$clinico$pt.internal(_root);
 	late final Translations$lab_engine$pt lab_engine = Translations$lab_engine$pt.internal(_root);
 	late final Translations$interferencias$pt interferencias = Translations$interferencias$pt.internal(_root);
+	late final Translations$cyclePlanner$pt cyclePlanner = Translations$cyclePlanner$pt.internal(_root);
 }
 
 // Path: notificacoes
@@ -1688,6 +1689,43 @@ class Translations$interferencias$pt {
 	String metformina_msg({required Object substancia}) => '${substancia} de uso contínuo pode reduzir a Vitamina B12 e exige orientação médica para pausa antes de exames com contraste iodado (ex: Angiotomografia).';
 }
 
+// Path: cyclePlanner
+class Translations$cyclePlanner$pt {
+	Translations$cyclePlanner$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Planejar ciclo'
+	String get title => 'Planejar ciclo';
+
+	/// pt: 'Configure seu perfil, explore sugestões e simule a curva farmacocinética com efeito pico-vale.'
+	String get subtitle => 'Configure seu perfil, explore sugestões e simule a curva farmacocinética com efeito pico-vale.';
+
+	/// pt: 'Simulação farmacocinética e guia clínico educativo. Não substitui orientação médica nem exames laboratoriais.'
+	String get educationalNotice => 'Simulação farmacocinética e guia clínico educativo. Não substitui orientação médica nem exames laboratoriais.';
+
+	late final Translations$cyclePlanner$profile$pt profile = Translations$cyclePlanner$profile$pt.internal(_root);
+	late final Translations$cyclePlanner$routeInfo$pt routeInfo = Translations$cyclePlanner$routeInfo$pt.internal(_root);
+	late final Translations$cyclePlanner$femaleGuideline$pt femaleGuideline = Translations$cyclePlanner$femaleGuideline$pt.internal(_root);
+	late final Translations$cyclePlanner$objectives$pt objectives = Translations$cyclePlanner$objectives$pt.internal(_root);
+	late final Translations$cyclePlanner$compounds$pt compounds = Translations$cyclePlanner$compounds$pt.internal(_root);
+	late final Translations$cyclePlanner$frequencies$pt frequencies = Translations$cyclePlanner$frequencies$pt.internal(_root);
+	late final Translations$cyclePlanner$categories$pt categories = Translations$cyclePlanner$categories$pt.internal(_root);
+	late final Translations$cyclePlanner$actions$pt actions = Translations$cyclePlanner$actions$pt.internal(_root);
+	late final Translations$cyclePlanner$dialogs$pt dialogs = Translations$cyclePlanner$dialogs$pt.internal(_root);
+	late final Translations$cyclePlanner$plans$pt plans = Translations$cyclePlanner$plans$pt.internal(_root);
+	late final Translations$cyclePlanner$validation$pt validation = Translations$cyclePlanner$validation$pt.internal(_root);
+	late final Translations$cyclePlanner$errors$pt errors = Translations$cyclePlanner$errors$pt.internal(_root);
+	late final Translations$cyclePlanner$emptyResult$pt emptyResult = Translations$cyclePlanner$emptyResult$pt.internal(_root);
+	late final Translations$cyclePlanner$summary$pt summary = Translations$cyclePlanner$summary$pt.internal(_root);
+	late final Translations$cyclePlanner$risk$pt risk = Translations$cyclePlanner$risk$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$pt flags = Translations$cyclePlanner$flags$pt.internal(_root);
+	late final Translations$cyclePlanner$charts$pt charts = Translations$cyclePlanner$charts$pt.internal(_root);
+	late final Translations$cyclePlanner$runs$pt runs = Translations$cyclePlanner$runs$pt.internal(_root);
+}
+
 // Path: exames.nomes
 class Translations$exames$nomes$pt {
 	Translations$exames$nomes$pt.internal(this._root);
@@ -1866,6 +1904,1118 @@ class Translations$lab_engine$relatorio$pt {
 
 	/// pt: 'Aviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.'
 	String get aviso_final => 'Aviso: Lista informativa para discussão médica. Sintomas agudos exigem avaliação imediata sem aguardar a janela de 45 ou 90 dias.';
+}
+
+// Path: cyclePlanner.profile
+class Translations$cyclePlanner$profile$pt {
+	Translations$cyclePlanner$profile$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Perfil'
+	String get title => 'Perfil';
+
+	/// pt: 'Sexo biológico'
+	String get sex => 'Sexo biológico';
+
+	/// pt: 'Homem'
+	String get male => 'Homem';
+
+	/// pt: 'Mulher'
+	String get female => 'Mulher';
+
+	/// pt: 'Tipo de aplicação'
+	String get route => 'Tipo de aplicação';
+
+	/// pt: 'Intramuscular (IM)'
+	String get im => 'Intramuscular (IM)';
+
+	/// pt: 'Subcutânea (SC)'
+	String get sc => 'Subcutânea (SC)';
+
+	/// pt: 'Peso corporal (kg)'
+	String get weight => 'Peso corporal (kg)';
+
+	/// pt: 'Data de início'
+	String get startDate => 'Data de início';
+}
+
+// Path: cyclePlanner.routeInfo
+class Translations$cyclePlanner$routeInfo$pt {
+	Translations$cyclePlanner$routeInfo$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Modo intramuscular (IM — 90°): absorção muscular padrão com pico mais rápido. Indicado para volumes médios/maiores (1–3 mL) em ventroglúteo, glúteo ou vasto lateral (agulha 21–25G).'
+	String get im => 'Modo intramuscular (IM — 90°): absorção muscular padrão com pico mais rápido. Indicado para volumes médios/maiores (1–3 mL) em ventroglúteo, glúteo ou vasto lateral (agulha 21–25G).';
+
+	/// pt: 'Modo subcutâneo (SC — 45°): liberação mais lenta e prolongada (meia-vida aparente ~+22%), suavizando o efeito pico-vale. Indicado para microdoses de até 0,5 mL por ponto (agulha 27–30G).'
+	String get sc => 'Modo subcutâneo (SC — 45°): liberação mais lenta e prolongada (meia-vida aparente ~+22%), suavizando o efeito pico-vale. Indicado para microdoses de até 0,5 mL por ponto (agulha 27–30G).';
+}
+
+// Path: cyclePlanner.femaleGuideline
+class Translations$cyclePlanner$femaleGuideline$pt {
+	Translations$cyclePlanner$femaleGuideline$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Diretrizes de segurança para protocolo feminino'
+	String get title => 'Diretrizes de segurança para protocolo feminino';
+
+	/// pt: 'Use apenas 1 substância por ciclo, em doses baixas e ciclos curtos (6–8 semanas). NUNCA utilize testosterona injetável, trembolona, Dianabol ou inibidores de aromatase (anastrozol/letrozol). Mulheres não fazem Cruise — faça pausa de 2–3 meses pós-ciclo para o retorno do eixo HPO e da menstruação.'
+	String get body => 'Use apenas 1 substância por ciclo, em doses baixas e ciclos curtos (6–8 semanas). NUNCA utilize testosterona injetável, trembolona, Dianabol ou inibidores de aromatase (anastrozol/letrozol). Mulheres não fazem Cruise — faça pausa de 2–3 meses pós-ciclo para o retorno do eixo HPO e da menstruação.';
+}
+
+// Path: cyclePlanner.objectives
+class Translations$cyclePlanner$objectives$pt {
+	Translations$cyclePlanner$objectives$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Sugestões de ciclos por objetivo'
+	String get title => 'Sugestões de ciclos por objetivo';
+
+	late final Translations$cyclePlanner$objectives$trt$pt trt = Translations$cyclePlanner$objectives$trt$pt.internal(_root);
+	late final Translations$cyclePlanner$objectives$bulking$pt bulking = Translations$cyclePlanner$objectives$bulking$pt.internal(_root);
+	late final Translations$cyclePlanner$objectives$cutting$pt cutting = Translations$cyclePlanner$objectives$cutting$pt.internal(_root);
+	late final Translations$cyclePlanner$objectives$cruising$pt cruising = Translations$cyclePlanner$objectives$cruising$pt.internal(_root);
+
+	/// pt: 'Mulheres NÃO fazem Cruising / Blast & Cruise devido ao risco de virilização acumulativa irreversível e supressão crônica do eixo HPO.'
+	String get noCruisingFemale => 'Mulheres NÃO fazem Cruising / Blast & Cruise devido ao risco de virilização acumulativa irreversível e supressão crônica do eixo HPO.';
+
+	/// pt: 'Nenhuma sugestão disponível para este objetivo.'
+	String get noSuggestions => 'Nenhuma sugestão disponível para este objetivo.';
+
+	/// pt: 'Aplicar'
+	String get apply => 'Aplicar';
+}
+
+// Path: cyclePlanner.compounds
+class Translations$cyclePlanner$compounds$pt {
+	Translations$cyclePlanner$compounds$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Substâncias / compostos do ciclo (${count})'
+	String title({required Object count}) => 'Substâncias / compostos do ciclo (${count})';
+
+	/// pt: 'Composto #${index}'
+	String itemTitle({required Object index}) => 'Composto #${index}';
+
+	/// pt: 'Substância / éster'
+	String get substance => 'Substância / éster';
+
+	/// pt: 'Dose por aplicação (mg)'
+	String get dose => 'Dose por aplicação (mg)';
+
+	/// pt: 'Frequência'
+	String get frequency => 'Frequência';
+
+	/// pt: 'Semana início'
+	String get startWeek => 'Semana início';
+
+	/// pt: 'Semana fim'
+	String get endWeek => 'Semana fim';
+
+	/// pt: 'Aplicar frontload (dobrar a 1ª dose para atingir o nível estável mais rápido)'
+	String get frontload => 'Aplicar frontload (dobrar a 1ª dose para atingir o nível estável mais rápido)';
+
+	/// pt: 'Remover'
+	String get remove => 'Remover';
+
+	/// pt: 'Adicionar outra substância ao stack'
+	String get add => 'Adicionar outra substância ao stack';
+
+	/// pt: 't½ ${days} d'
+	String halfLife({required Object days}) => 't½ ${days} d';
+
+	/// pt: 'A:A ${ratio}'
+	String ratio({required Object ratio}) => 'A:A ${ratio}';
+}
+
+// Path: cyclePlanner.frequencies
+class Translations$cyclePlanner$frequencies$pt {
+	Translations$cyclePlanner$frequencies$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Todos os dias (ED)'
+	String get ed => 'Todos os dias (ED)';
+
+	/// pt: 'Dia sim / dia não (DSDN / EOD)'
+	String get eod => 'Dia sim / dia não (DSDN / EOD)';
+
+	/// pt: 'A cada 3 dias (E3D)'
+	String get e3d => 'A cada 3 dias (E3D)';
+
+	/// pt: '3x por semana (Seg/Qua/Sex)'
+	String get x3Week => '3x por semana (Seg/Qua/Sex)';
+
+	/// pt: '2x por semana (Seg/Qui — E3.5D)'
+	String get x2Week => '2x por semana (Seg/Qui — E3.5D)';
+
+	/// pt: 'A cada 4 dias (E4D)'
+	String get e4d => 'A cada 4 dias (E4D)';
+
+	/// pt: 'A cada 5 dias (E5D)'
+	String get e5d => 'A cada 5 dias (E5D)';
+
+	/// pt: '1x por semana (E7D)'
+	String get x1Week => '1x por semana (E7D)';
+
+	/// pt: 'A cada 10 dias (E10D)'
+	String get e10d => 'A cada 10 dias (E10D)';
+
+	/// pt: 'A cada 14 dias (E14D)'
+	String get e14d => 'A cada 14 dias (E14D)';
+}
+
+// Path: cyclePlanner.categories
+class Translations$cyclePlanner$categories$pt {
+	Translations$cyclePlanner$categories$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Testosteronas (base)'
+	String get testosterone => 'Testosteronas (base)';
+
+	/// pt: 'Derivados de DHT (injetáveis)'
+	String get dht => 'Derivados de DHT (injetáveis)';
+
+	/// pt: 'Derivados de testosterona'
+	String get testosteroneDerivatives => 'Derivados de testosterona';
+
+	/// pt: '19-Nors (nandrolona e trembolona)'
+	String get nor19 => '19-Nors (nandrolona e trembolona)';
+
+	/// pt: 'Orais (17-aa e DHT)'
+	String get orals => 'Orais (17-aa e DHT)';
+
+	/// pt: 'GH e peptídeos'
+	String get peptides => 'GH e peptídeos';
+}
+
+// Path: cyclePlanner.actions
+class Translations$cyclePlanner$actions$pt {
+	Translations$cyclePlanner$actions$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Calcular e simular ciclo'
+	String get simulate => 'Calcular e simular ciclo';
+
+	/// pt: 'Limpar'
+	String get clear => 'Limpar';
+
+	/// pt: 'Salvar'
+	String get save => 'Salvar';
+
+	/// pt: 'Planos salvos'
+	String get savedPlans => 'Planos salvos';
+
+	/// pt: 'Cancelar'
+	String get cancel => 'Cancelar';
+
+	/// pt: 'Confirmar'
+	String get confirm => 'Confirmar';
+
+	/// pt: 'Excluir'
+	String get delete => 'Excluir';
+
+	/// pt: 'Tentar novamente'
+	String get retry => 'Tentar novamente';
+}
+
+// Path: cyclePlanner.dialogs
+class Translations$cyclePlanner$dialogs$pt {
+	Translations$cyclePlanner$dialogs$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Limpar planejamento?'
+	String get clearTitle => 'Limpar planejamento?';
+
+	/// pt: 'Todos os compostos e o resultado atual serão descartados. Planos já salvos não são afetados.'
+	String get clearMessage => 'Todos os compostos e o resultado atual serão descartados. Planos já salvos não são afetados.';
+
+	/// pt: 'Excluir planejamento?'
+	String get deleteTitle => 'Excluir planejamento?';
+
+	/// pt: 'O plano "${name}" será excluído permanentemente. Esta ação não pode ser desfeita.'
+	String deleteMessage({required Object name}) => 'O plano "${name}" será excluído permanentemente. Esta ação não pode ser desfeita.';
+
+	/// pt: 'Salvar planejamento'
+	String get saveTitle => 'Salvar planejamento';
+
+	/// pt: 'Nome do plano'
+	String get planName => 'Nome do plano';
+}
+
+// Path: cyclePlanner.plans
+class Translations$cyclePlanner$plans$pt {
+	Translations$cyclePlanner$plans$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Planos salvos'
+	String get title => 'Planos salvos';
+
+	/// pt: 'Você ainda não salvou nenhum planejamento.'
+	String get empty => 'Você ainda não salvou nenhum planejamento.';
+
+	/// pt: 'Plano sem nome'
+	String get untitled => 'Plano sem nome';
+
+	/// pt: '${count} compostos'
+	String itemsCount({required Object count}) => '${count} compostos';
+
+	/// pt: 'Planejamento salvo.'
+	String get saved => 'Planejamento salvo.';
+
+	/// pt: 'Planejamento excluído.'
+	String get deleted => 'Planejamento excluído.';
+
+	/// pt: 'Planejamento carregado. Toque em calcular para simular.'
+	String get loaded => 'Planejamento carregado. Toque em calcular para simular.';
+}
+
+// Path: cyclePlanner.validation
+class Translations$cyclePlanner$validation$pt {
+	Translations$cyclePlanner$validation$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Obrigatório'
+	String get requiredField => 'Obrigatório';
+
+	/// pt: 'Informe um número maior que zero'
+	String get positiveNumber => 'Informe um número maior que zero';
+
+	/// pt: 'Informe um número inteiro (mín. 1)'
+	String get integer => 'Informe um número inteiro (mín. 1)';
+
+	/// pt: 'A semana final deve ser ≥ inicial'
+	String get endBeforeStart => 'A semana final deve ser ≥ inicial';
+
+	/// pt: 'Peso entre 30 e 300 kg'
+	String get weightRange => 'Peso entre 30 e 300 kg';
+
+	/// pt: 'Nenhum composto válido para simular. Revise doses e semanas.'
+	String get noValidItems => 'Nenhum composto válido para simular. Revise doses e semanas.';
+
+	/// pt: 'Corrija os campos destacados antes de simular.'
+	String get fixErrors => 'Corrija os campos destacados antes de simular.';
+}
+
+// Path: cyclePlanner.errors
+class Translations$cyclePlanner$errors$pt {
+	Translations$cyclePlanner$errors$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Ocorreu um erro inesperado.'
+	String get generic => 'Ocorreu um erro inesperado.';
+
+	/// pt: 'Não foi possível carregar o catálogo de compostos.'
+	String get loadCatalog => 'Não foi possível carregar o catálogo de compostos.';
+
+	/// pt: 'Entre na sua conta para salvar ou carregar planejamentos.'
+	String get notAuthenticated => 'Entre na sua conta para salvar ou carregar planejamentos.';
+
+	/// pt: 'Não foi possível salvar o planejamento.'
+	String get saveFailed => 'Não foi possível salvar o planejamento.';
+
+	/// pt: 'Não foi possível carregar os planejamentos.'
+	String get loadFailed => 'Não foi possível carregar os planejamentos.';
+
+	/// pt: 'Não foi possível excluir o planejamento.'
+	String get deleteFailed => 'Não foi possível excluir o planejamento.';
+}
+
+// Path: cyclePlanner.emptyResult
+class Translations$cyclePlanner$emptyResult$pt {
+	Translations$cyclePlanner$emptyResult$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Pronto para simular seu protocolo'
+	String get title => 'Pronto para simular seu protocolo';
+
+	/// pt: 'Selecione sexo, via de aplicação e peso, escolha um ciclo sugerido ou monte seu stack e toque em "Calcular e simular ciclo" para gerar a curva farmacocinética, a oscilação pico-vale e os alertas.'
+	String get body => 'Selecione sexo, via de aplicação e peso, escolha um ciclo sugerido ou monte seu stack e toque em "Calcular e simular ciclo" para gerar a curva farmacocinética, a oscilação pico-vale e os alertas.';
+
+	/// pt: 'Os parâmetros mudaram desde o último cálculo. Toque em calcular para atualizar.'
+	String get stale => 'Os parâmetros mudaram desde o último cálculo. Toque em calcular para atualizar.';
+}
+
+// Path: cyclePlanner.summary
+class Translations$cyclePlanner$summary$pt {
+	Translations$cyclePlanner$summary$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Resumo do ciclo'
+	String get title => 'Resumo do ciclo';
+
+	/// pt: 'Perfil / via'
+	String get profileRoute => 'Perfil / via';
+
+	/// pt: '${sex} (${weight} kg) — ${route}'
+	String profileRouteValue({required Object sex, required Object weight, required Object route}) => '${sex} (${weight} kg) — ${route}';
+
+	/// pt: 'Início / término'
+	String get period => 'Início / término';
+
+	/// pt: '${start} até ${end}'
+	String periodValue({required Object start, required Object end}) => '${start} até ${end}';
+
+	/// pt: 'Dose semanal total (pico)'
+	String get peakWeeklyDose => 'Dose semanal total (pico)';
+
+	/// pt: '${mg} mg (${perKg} mg/kg)'
+	String peakWeeklyDoseValue({required Object mg, required Object perKg}) => '${mg} mg (${perKg} mg/kg)';
+
+	/// pt: 'Oscilação pico-vale'
+	String get oscillation => 'Oscilação pico-vale';
+
+	/// pt: '± ${pct}%'
+	String oscillationValue({required Object pct}) => '± ${pct}%';
+
+	/// pt: 'Total de aplicações'
+	String get totalApplications => 'Total de aplicações';
+
+	/// pt: '${injections} injeções / ${orals} doses orais (${total} no total)'
+	String totalApplicationsValue({required Object injections, required Object orals, required Object total}) => '${injections} injeções / ${orals} doses orais (${total} no total)';
+
+	/// pt: 'Maior meia-vida'
+	String get longestHalfLife => 'Maior meia-vida';
+
+	/// pt: '${name} (${days} dias)'
+	String longestHalfLifeValue({required Object name, required Object days}) => '${name} (${days} dias)';
+
+	/// pt: '${name} (${days} dias • SC estendida)'
+	String longestHalfLifeScValue({required Object name, required Object days}) => '${name} (${days} dias • SC estendida)';
+
+	/// pt: 'Início estimado da TPC'
+	String get tpcStart => 'Início estimado da TPC';
+
+	/// pt: 'Não aplicável (sem supressão hormonal)'
+	String get tpcNotApplicable => 'Não aplicável (sem supressão hormonal)';
+
+	/// pt: 'Pós-ciclo / retorno HPO (~${date})'
+	String postCycleHpo({required Object date}) => 'Pós-ciclo / retorno HPO (~${date})';
+
+	/// pt: 'Índice de supressão / fígado oral'
+	String get indexes => 'Índice de supressão / fígado oral';
+
+	/// pt: 'HPT: ${suppression} | Estresse hepático: ${liver}'
+	String indexesValue({required Object suppression, required Object liver}) => 'HPT: ${suppression} | Estresse hepático: ${liver}';
+
+	/// pt: 'Pico de exposição modelada'
+	String get peakExposure => 'Pico de exposição modelada';
+
+	/// pt: '${mg} mg ativos estimados'
+	String peakExposureValue({required Object mg}) => '${mg} mg ativos estimados';
+}
+
+// Path: cyclePlanner.risk
+class Translations$cyclePlanner$risk$pt {
+	Translations$cyclePlanner$risk$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Nível heurístico de risco e alertas'
+	String get title => 'Nível heurístico de risco e alertas';
+
+	/// pt: '${level} — ${score}/100'
+	String scoreLabel({required Object level, required Object score}) => '${level} — ${score}/100';
+
+	/// pt: 'Pontuação heurística de triagem educativa; exames de sangue (hemograma, perfil lipídico, enzimas hepáticas, E2, prolactina) e pressão arterial têm peso clínico superior.'
+	String get disclaimer => 'Pontuação heurística de triagem educativa; exames de sangue (hemograma, perfil lipídico, enzimas hepáticas, E2, prolactina) e pressão arterial têm peso clínico superior.';
+
+	/// pt: 'Alertas heurísticos'
+	String get alertsTitle => 'Alertas heurísticos';
+
+	late final Translations$cyclePlanner$risk$levels$pt levels = Translations$cyclePlanner$risk$levels$pt.internal(_root);
+	late final Translations$cyclePlanner$risk$severity$pt severity = Translations$cyclePlanner$risk$severity$pt.internal(_root);
+	late final Translations$cyclePlanner$risk$bars$pt bars = Translations$cyclePlanner$risk$bars$pt.internal(_root);
+	late final Translations$cyclePlanner$risk$arom$pt arom = Translations$cyclePlanner$risk$arom$pt.internal(_root);
+	late final Translations$cyclePlanner$risk$fertility$pt fertility = Translations$cyclePlanner$risk$fertility$pt.internal(_root);
+}
+
+// Path: cyclePlanner.flags
+class Translations$cyclePlanner$flags$pt {
+	Translations$cyclePlanner$flags$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$cyclePlanner$flags$femaleContraindicated$pt femaleContraindicated = Translations$cyclePlanner$flags$femaleContraindicated$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$femaleStanozolol$pt femaleStanozolol = Translations$cyclePlanner$flags$femaleStanozolol$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$femaleStack$pt femaleStack = Translations$cyclePlanner$flags$femaleStack$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$femaleLongDuration$pt femaleLongDuration = Translations$cyclePlanner$flags$femaleLongDuration$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$noTestosteroneBase$pt noTestosteroneBase = Translations$cyclePlanner$flags$noTestosteroneBase$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$double19Nor$pt double19Nor = Translations$cyclePlanner$flags$double19Nor$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$scHighVolume$pt scHighVolume = Translations$cyclePlanner$flags$scHighVolume$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$scActive$pt scActive = Translations$cyclePlanner$flags$scActive$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$has19Nor$pt has19Nor = Translations$cyclePlanner$flags$has19Nor$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$stackedOrals$pt stackedOrals = Translations$cyclePlanner$flags$stackedOrals$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$prolongedOral$pt prolongedOral = Translations$cyclePlanner$flags$prolongedOral$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$aromHigh$pt aromHigh = Translations$cyclePlanner$flags$aromHigh$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$aromMedium$pt aromMedium = Translations$cyclePlanner$flags$aromMedium$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$e2Suppression$pt e2Suppression = Translations$cyclePlanner$flags$e2Suppression$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$hptSuppressionFemale$pt hptSuppressionFemale = Translations$cyclePlanner$flags$hptSuppressionFemale$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$hptSuppressionMale$pt hptSuppressionMale = Translations$cyclePlanner$flags$hptSuppressionMale$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$highWeeklyLoad$pt highWeeklyLoad = Translations$cyclePlanner$flags$highWeeklyLoad$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$ultraLongHalfLife$pt ultraLongHalfLife = Translations$cyclePlanner$flags$ultraLongHalfLife$pt.internal(_root);
+	late final Translations$cyclePlanner$flags$conservative$pt conservative = Translations$cyclePlanner$flags$conservative$pt.internal(_root);
+}
+
+// Path: cyclePlanner.charts
+class Translations$cyclePlanner$charts$pt {
+	Translations$cyclePlanner$charts$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Gráfico de exposição relativa'
+	String get exposureTitle => 'Gráfico de exposição relativa';
+
+	/// pt: 'Toque no gráfico para ver os valores. Toque na legenda para mostrar/ocultar curvas.'
+	String get exposureHint => 'Toque no gráfico para ver os valores. Toque na legenda para mostrar/ocultar curvas.';
+
+	/// pt: 'Semanas'
+	String get weeks => 'Semanas';
+
+	/// pt: 'Exposição relativa (mg modelados)'
+	String get exposureAxis => 'Exposição relativa (mg modelados)';
+
+	/// pt: 'Fim do ciclo'
+	String get endOfCycle => 'Fim do ciclo';
+
+	/// pt: 'Início TPC'
+	String get tpcStart => 'Início TPC';
+
+	/// pt: 'Zoom (semanas ${from}–${to})'
+	String zoom({required Object from, required Object to}) => 'Zoom (semanas ${from}–${to})';
+
+	/// pt: 'Restaurar zoom'
+	String get resetZoom => 'Restaurar zoom';
+
+	/// pt: 'Exposição total empilhada'
+	String get totalStacked => 'Exposição total empilhada';
+
+	/// pt: 'pico ${mg} mg'
+	String peakMg({required Object mg}) => 'pico ${mg} mg';
+
+	/// pt: 'Estimativa de testosterona total no exame de sangue (ng/dL)'
+	String get serumTitle => 'Estimativa de testosterona total no exame de sangue (ng/dL)';
+
+	/// pt: 'Testosterona total estimada (ng/dL)'
+	String get serumAxis => 'Testosterona total estimada (ng/dL)';
+
+	/// pt: 'A estimativa sérica só é exibida quando o ciclo inclui uma base de testosterona.'
+	String get serumNoBase => 'A estimativa sérica só é exibida quando o ciclo inclui uma base de testosterona.';
+
+	/// pt: 'Sensibilidade individual'
+	String get sensitivityTitle => 'Sensibilidade individual';
+
+	/// pt: 'Ajuste em passos de 10% para calibrar a curva com seus exames reais (−50% menos sensível … +50% mais sensível).'
+	String get sensitivityHelp => 'Ajuste em passos de 10% para calibrar a curva com seus exames reais (−50% menos sensível … +50% mais sensível).';
+
+	/// pt: '${pct}%'
+	String sensitivityValue({required Object pct}) => '${pct}%';
+
+	/// pt: 'Testosterona real (LC-MS/MS)'
+	String get lcms => 'Testosterona real (LC-MS/MS)';
+
+	/// pt: 'Imunoensaio / ECLIA (exame comum)'
+	String get immunoassay => 'Imunoensaio / ECLIA (exame comum)';
+
+	/// pt: 'Sem reação cruzada relevante neste protocolo'
+	String get noCrossReactivity => 'Sem reação cruzada relevante neste protocolo';
+
+	/// pt: 'Reação cruzada: +${pct}% na média (${names})'
+	String crossReactivity({required Object pct, required Object names}) => 'Reação cruzada: +${pct}% na média (${names})';
+
+	/// pt: 'Pico'
+	String get peak => 'Pico';
+
+	/// pt: 'Média estável'
+	String get stableAverage => 'Média estável';
+
+	/// pt: 'Vale'
+	String get trough => 'Vale';
+
+	/// pt: 'Faixa fisiológica (300–900 ng/dL)'
+	String get physiologicalRange => 'Faixa fisiológica (300–900 ng/dL)';
+
+	/// pt: 'Variabilidade individual (±20%)'
+	String get variability => 'Variabilidade individual (±20%)';
+
+	late final Translations$cyclePlanner$charts$crossLevel$pt crossLevel = Translations$cyclePlanner$charts$crossLevel$pt.internal(_root);
+}
+
+// Path: cyclePlanner.runs
+class Translations$cyclePlanner$runs$pt {
+	Translations$cyclePlanner$runs$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Resumo por composto'
+	String get title => 'Resumo por composto';
+
+	/// pt: 'Dose semanal'
+	String get weeklyDose => 'Dose semanal';
+
+	/// pt: 'Total no ciclo'
+	String get totalDose => 'Total no ciclo';
+
+	/// pt: 'Aplicações'
+	String get applications => 'Aplicações';
+
+	/// pt: 'Meia-vida efetiva'
+	String get halfLife => 'Meia-vida efetiva';
+
+	/// pt: 'Período'
+	String get period => 'Período';
+
+	/// pt: 'Sem. ${start} a ${end}'
+	String periodValue({required Object start, required Object end}) => 'Sem. ${start} a ${end}';
+}
+
+// Path: cyclePlanner.objectives.trt
+class Translations$cyclePlanner$objectives$trt$pt {
+	Translations$cyclePlanner$objectives$trt$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'TRT / Reposição'
+	String get label => 'TRT / Reposição';
+
+	/// pt: 'Estabilidade hormonal contínua'
+	String get desc => 'Estabilidade hormonal contínua';
+}
+
+// Path: cyclePlanner.objectives.bulking
+class Translations$cyclePlanner$objectives$bulking$pt {
+	Translations$cyclePlanner$objectives$bulking$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Bulking / Volume'
+	String get label => 'Bulking / Volume';
+
+	/// pt: 'Hipertrofia e ganho de massa'
+	String get desc => 'Hipertrofia e ganho de massa';
+}
+
+// Path: cyclePlanner.objectives.cutting
+class Translations$cyclePlanner$objectives$cutting$pt {
+	Translations$cyclePlanner$objectives$cutting$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Cutting / Definição'
+	String get label => 'Cutting / Definição';
+
+	/// pt: 'Preservação magra e definição'
+	String get desc => 'Preservação magra e definição';
+}
+
+// Path: cyclePlanner.objectives.cruising
+class Translations$cyclePlanner$objectives$cruising$pt {
+	Translations$cyclePlanner$objectives$cruising$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Cruising / Ponte'
+	String get label => 'Cruising / Ponte';
+
+	/// pt: 'Manutenção e recuperação de exames'
+	String get desc => 'Manutenção e recuperação de exames';
+}
+
+// Path: cyclePlanner.risk.levels
+class Translations$cyclePlanner$risk$levels$pt {
+	Translations$cyclePlanner$risk$levels$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Baixo'
+	String get low => 'Baixo';
+
+	/// pt: 'Moderado'
+	String get moderate => 'Moderado';
+
+	/// pt: 'Alto'
+	String get high => 'Alto';
+
+	/// pt: 'Muito alto'
+	String get veryHigh => 'Muito alto';
+}
+
+// Path: cyclePlanner.risk.severity
+class Translations$cyclePlanner$risk$severity$pt {
+	Translations$cyclePlanner$risk$severity$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Crítico'
+	String get critical => 'Crítico';
+
+	/// pt: 'Alto'
+	String get high => 'Alto';
+
+	/// pt: 'Atenção'
+	String get medium => 'Atenção';
+
+	/// pt: 'Info'
+	String get low => 'Info';
+}
+
+// Path: cyclePlanner.risk.bars
+class Translations$cyclePlanner$risk$bars$pt {
+	Translations$cyclePlanner$risk$bars$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Supressão HPT (índice ${value})'
+	String suppression({required Object value}) => 'Supressão HPT (índice ${value})';
+
+	/// pt: 'Sobrecarga hepática (${value})'
+	String liver({required Object value}) => 'Sobrecarga hepática (${value})';
+
+	/// pt: 'Aromatização (${label})'
+	String aromatization({required Object label}) => 'Aromatização (${label})';
+
+	/// pt: 'Complexidade (1 composto)'
+	String get complexityOne => 'Complexidade (1 composto)';
+
+	/// pt: 'Complexidade (${count} compostos)'
+	String complexityMany({required Object count}) => 'Complexidade (${count} compostos)';
+
+	/// pt: 'Fertilidade (${label})'
+	String fertility({required Object label}) => 'Fertilidade (${label})';
+}
+
+// Path: cyclePlanner.risk.arom
+class Translations$cyclePlanner$risk$arom$pt {
+	Translations$cyclePlanner$risk$arom$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Nula (não aromatiza)'
+	String get none => 'Nula (não aromatiza)';
+
+	/// pt: 'Risco de E2 baixo (antiestrogênico)'
+	String get lowE2 => 'Risco de E2 baixo (antiestrogênico)';
+
+	/// pt: 'Muito baixa (modulada por DHT)'
+	String get veryLow => 'Muito baixa (modulada por DHT)';
+
+	/// pt: 'Leve'
+	String get mild => 'Leve';
+
+	/// pt: 'Moderada / intermediária'
+	String get moderate => 'Moderada / intermediária';
+
+	/// pt: 'Alta'
+	String get high => 'Alta';
+
+	/// pt: 'Muito alta'
+	String get veryHigh => 'Muito alta';
+}
+
+// Path: cyclePlanner.risk.fertility
+class Translations$cyclePlanner$risk$fertility$pt {
+	Translations$cyclePlanner$risk$fertility$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Sem impacto gonadal'
+	String get none => 'Sem impacto gonadal';
+
+	/// pt: 'Severo — ${count} compostos 19-Nor'
+	String severe({required Object count}) => 'Severo — ${count} compostos 19-Nor';
+
+	/// pt: 'Alto — 19-Nor presente (${name})'
+	String high19Nor({required Object name}) => 'Alto — 19-Nor presente (${name})';
+
+	/// pt: 'Moderado-alto (supressão de LH/FSH e espermatogênese)'
+	String get modHighMale => 'Moderado-alto (supressão de LH/FSH e espermatogênese)';
+
+	/// pt: 'Moderado-alto (supressão HPO / ovulação)'
+	String get modHighFemale => 'Moderado-alto (supressão HPO / ovulação)';
+
+	/// pt: 'Moderado (queda de LH/FSH — acompanhar o eixo)'
+	String get modMale => 'Moderado (queda de LH/FSH — acompanhar o eixo)';
+
+	/// pt: 'Moderado (alteração do ciclo menstrual)'
+	String get modFemale => 'Moderado (alteração do ciclo menstrual)';
+
+	/// pt: 'Leve a moderado (supressão parcial)'
+	String get mild => 'Leve a moderado (supressão parcial)';
+}
+
+// Path: cyclePlanner.flags.femaleContraindicated
+class Translations$cyclePlanner$flags$femaleContraindicated$pt {
+	Translations$cyclePlanner$flags$femaleContraindicated$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Substância contraindicada para mulheres (${names})'
+	String title({required Object names}) => 'Substância contraindicada para mulheres (${names})';
+
+	/// pt: 'Conforme a documentação clínica (Guia Feminino), testosterona injetável, trembolona, Dianabol, Hemogenin e Superdrol causam virilização severa e potencialmente irreversível (engrossamento da voz, clitoromegalia, pelos faciais). Evite totalmente.'
+	String get desc => 'Conforme a documentação clínica (Guia Feminino), testosterona injetável, trembolona, Dianabol, Hemogenin e Superdrol causam virilização severa e potencialmente irreversível (engrossamento da voz, clitoromegalia, pelos faciais). Evite totalmente.';
+}
+
+// Path: cyclePlanner.flags.femaleStanozolol
+class Translations$cyclePlanner$flags$femaleStanozolol$pt {
+	Translations$cyclePlanner$flags$femaleStanozolol$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Stanozolol em mulheres — alto risco de virilização'
+	String get title => 'Stanozolol em mulheres — alto risco de virilização';
+
+	/// pt: 'O Stanozolol apresenta alta taxa de virilização acumulativa, agressividade lipídica e ressecamento articular. É fortemente desaconselhado para o público feminino.'
+	String get desc => 'O Stanozolol apresenta alta taxa de virilização acumulativa, agressividade lipídica e ressecamento articular. É fortemente desaconselhado para o público feminino.';
+}
+
+// Path: cyclePlanner.flags.femaleStack
+class Translations$cyclePlanner$flags$femaleStack$pt {
+	Translations$cyclePlanner$flags$femaleStack$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Empilhamento de ${count} substâncias em protocolo feminino'
+	String title({required Object count}) => 'Empilhamento de ${count} substâncias em protocolo feminino';
+
+	/// pt: 'Regra de segurança feminina: nunca misture EAAs. Use apenas 1 substância por vez, em doses baixas e ciclos curtos (6–8 semanas), para identificar sinais precoces de virilização.'
+	String get desc => 'Regra de segurança feminina: nunca misture EAAs. Use apenas 1 substância por vez, em doses baixas e ciclos curtos (6–8 semanas), para identificar sinais precoces de virilização.';
+}
+
+// Path: cyclePlanner.flags.femaleLongDuration
+class Translations$cyclePlanner$flags$femaleLongDuration$pt {
+	Translations$cyclePlanner$flags$femaleLongDuration$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Duração prolongada para mulheres (${weeks} semanas)'
+	String title({required Object weeks}) => 'Duração prolongada para mulheres (${weeks} semanas)';
+
+	/// pt: 'Ciclos femininos costumam ser limitados a 6–8 semanas (máx. 10 em intermediárias) para reduzir a virilização acumulativa e facilitar o retorno do eixo HPO e da menstruação.'
+	String get desc => 'Ciclos femininos costumam ser limitados a 6–8 semanas (máx. 10 em intermediárias) para reduzir a virilização acumulativa e facilitar o retorno do eixo HPO e da menstruação.';
+}
+
+// Path: cyclePlanner.flags.noTestosteroneBase
+class Translations$cyclePlanner$flags$noTestosteroneBase$pt {
+	Translations$cyclePlanner$flags$noTestosteroneBase$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Ausência de base de testosterona'
+	String get title => 'Ausência de base de testosterona';
+
+	/// pt: 'O protocolo masculino inclui compostos supressivos sem uma base de testosterona. Isso costuma derrubar o estradiol (E2) e o DHT, causando queda de libido, fadiga e ressecamento articular.'
+	String get desc => 'O protocolo masculino inclui compostos supressivos sem uma base de testosterona. Isso costuma derrubar o estradiol (E2) e o DHT, causando queda de libido, fadiga e ressecamento articular.';
+}
+
+// Path: cyclePlanner.flags.double19Nor
+class Translations$cyclePlanner$flags$double19Nor$pt {
+	Translations$cyclePlanner$flags$double19Nor$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Combinação de dois 19-Nor (trembolona + nandrolona)'
+	String get title => 'Combinação de dois 19-Nor (trembolona + nandrolona)';
+
+	/// pt: 'Misturar trembolona com Deca/NPP amplifica fortemente a elevação de prolactina, a atividade progestogênica, a supressão severa do eixo e os colaterais psicológicos/sexuais.'
+	String get desc => 'Misturar trembolona com Deca/NPP amplifica fortemente a elevação de prolactina, a atividade progestogênica, a supressão severa do eixo e os colaterais psicológicos/sexuais.';
+}
+
+// Path: cyclePlanner.flags.scHighVolume
+class Translations$cyclePlanner$flags$scHighVolume$pt {
+	Translations$cyclePlanner$flags$scHighVolume$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Aplicação subcutânea (SC) com volume elevado — atenção a nódulos'
+	String get title => 'Aplicação subcutânea (SC) com volume elevado — atenção a nódulos';
+
+	/// pt: 'A via SC desacelera a absorção e reduz picos/vales, porém volumes oleosos altos (>0,5–1 mL por ponto) no subcutâneo aumentam o risco de granulomas/nódulos oleosos. Considere fracionar em microdoses ou aplicar IM (90°) para volumes maiores.'
+	String get desc => 'A via SC desacelera a absorção e reduz picos/vales, porém volumes oleosos altos (>0,5–1 mL por ponto) no subcutâneo aumentam o risco de granulomas/nódulos oleosos. Considere fracionar em microdoses ou aplicar IM (90°) para volumes maiores.';
+}
+
+// Path: cyclePlanner.flags.scActive
+class Translations$cyclePlanner$flags$scActive$pt {
+	Translations$cyclePlanner$flags$scActive$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Aplicação subcutânea (SC) ativa — liberação mais lenta e estável'
+	String get title => 'Aplicação subcutânea (SC) ativa — liberação mais lenta e estável';
+
+	/// pt: 'A via SC prolonga a meia-vida aparente (~+22%), suaviza oscilações pico-vale e reduz picos agudos de aromatização. Ideal para microdoses de até 0,5 mL por ponto.'
+	String get desc => 'A via SC prolonga a meia-vida aparente (~+22%), suaviza oscilações pico-vale e reduz picos agudos de aromatização. Ideal para microdoses de até 0,5 mL por ponto.';
+}
+
+// Path: cyclePlanner.flags.has19Nor
+class Translations$cyclePlanner$flags$has19Nor$pt {
+	Translations$cyclePlanner$flags$has19Nor$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Presença de composto 19-Nor (prolactina e fertilidade)'
+	String get title => 'Presença de composto 19-Nor (prolactina e fertilidade)';
+
+	/// pt: 'Você incluiu ${names}. Metabólitos 19-Nor causam supressão prolongada do eixo HPT/fertilidade e podem elevar a prolactina — monitore exames e considere HCG/acompanhamento médico se planejar TPC.'
+	String desc({required Object names}) => 'Você incluiu ${names}. Metabólitos 19-Nor causam supressão prolongada do eixo HPT/fertilidade e podem elevar a prolactina — monitore exames e considere HCG/acompanhamento médico se planejar TPC.';
+}
+
+// Path: cyclePlanner.flags.stackedOrals
+class Translations$cyclePlanner$flags$stackedOrals$pt {
+	Translations$cyclePlanner$flags$stackedOrals$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Empilhamento simultâneo de orais 17-aa'
+	String get title => 'Empilhamento simultâneo de orais 17-aa';
+
+	/// pt: 'Foram detectados ${count} compostos hepatotóxicos (17-aa) usados ao mesmo tempo. Isso multiplica o estresse hepático (TGO/TGP/GGT) e piora o colesterol (HDL/LDL).'
+	String desc({required Object count}) => 'Foram detectados ${count} compostos hepatotóxicos (17-aa) usados ao mesmo tempo. Isso multiplica o estresse hepático (TGO/TGP/GGT) e piora o colesterol (HDL/LDL).';
+}
+
+// Path: cyclePlanner.flags.prolongedOral
+class Translations$cyclePlanner$flags$prolongedOral$pt {
+	Translations$cyclePlanner$flags$prolongedOral$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Uso prolongado de hepatotóxico (${weeks} semanas)'
+	String title({required Object weeks}) => 'Uso prolongado de hepatotóxico (${weeks} semanas)';
+
+	/// pt: 'Compostos 17-alfa-alquilados costumam ser limitados a 4–6 semanas para reduzir o risco de colestase e elevação acentuada de enzimas hepáticas.'
+	String get desc => 'Compostos 17-alfa-alquilados costumam ser limitados a 4–6 semanas para reduzir o risco de colestase e elevação acentuada de enzimas hepáticas.';
+}
+
+// Path: cyclePlanner.flags.aromHigh
+class Translations$cyclePlanner$flags$aromHigh$pt {
+	Translations$cyclePlanner$flags$aromHigh$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Aromatização ${label} (risco estrogênico elevado)'
+	String title({required Object label}) => 'Aromatização ${label} (risco estrogênico elevado)';
+
+	/// pt: 'A combinação de doses aromatizantes eleva fortemente a probabilidade de estradiol (E2) alto, retenção hídrica, hipertensão e sensibilidade mamilar/ginecomastia. Monitore o E2 laboratorialmente antes de considerar ajuste de dose ou IA.'
+	String get desc => 'A combinação de doses aromatizantes eleva fortemente a probabilidade de estradiol (E2) alto, retenção hídrica, hipertensão e sensibilidade mamilar/ginecomastia. Monitore o E2 laboratorialmente antes de considerar ajuste de dose ou IA.';
+}
+
+// Path: cyclePlanner.flags.aromMedium
+class Translations$cyclePlanner$flags$aromMedium$pt {
+	Translations$cyclePlanner$flags$aromMedium$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Aromatização ${label} — monitorar estradiol (E2)'
+	String title({required Object label}) => 'Aromatização ${label} — monitorar estradiol (E2)';
+
+	/// pt: 'Nesta faixa de dose (${dose} mg/sem), ocorre conversão relevante para estradiol (E2).'
+	String desc({required Object dose}) => 'Nesta faixa de dose (${dose} mg/sem), ocorre conversão relevante para estradiol (E2).';
+
+	/// pt: 'Aplicações 1x/semana IM geram picos maiores que aumentam a aromatização — fracionar em 2x/sem ou usar a via SC ajuda a estabilizar o E2.'
+	String get hint => 'Aplicações 1x/semana IM geram picos maiores que aumentam a aromatização — fracionar em 2x/sem ou usar a via SC ajuda a estabilizar o E2.';
+
+	/// pt: 'Acompanhe o E2 em exames (relação T/E2 saudável entre 10:1 e 20:1) e os sinais clínicos.'
+	String get descEnd => 'Acompanhe o E2 em exames (relação T/E2 saudável entre 10:1 e 20:1) e os sinais clínicos.';
+}
+
+// Path: cyclePlanner.flags.e2Suppression
+class Translations$cyclePlanner$flags$e2Suppression$pt {
+	Translations$cyclePlanner$flags$e2Suppression$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Possível supressão excessiva de estradiol (E2)'
+	String get title => 'Possível supressão excessiva de estradiol (E2)';
+
+	/// pt: 'A proporção de derivados de DHT com efeito antiestrogênico (ex.: Primobolan/Masteron) frente à testosterona pode reduzir demais o E2, causando dor articular e baixa libido.'
+	String get desc => 'A proporção de derivados de DHT com efeito antiestrogênico (ex.: Primobolan/Masteron) frente à testosterona pode reduzir demais o E2, causando dor articular e baixa libido.';
+}
+
+// Path: cyclePlanner.flags.hptSuppressionFemale
+class Translations$cyclePlanner$flags$hptSuppressionFemale$pt {
+	Translations$cyclePlanner$flags$hptSuppressionFemale$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Supressão do eixo HPO e impacto no ciclo menstrual'
+	String get title => 'Supressão do eixo HPO e impacto no ciclo menstrual';
+
+	/// pt: 'O uso de andrógenos exógenos inibe o eixo HPO (LH/FSH/estradiol), podendo atrasar ou interromper a menstruação. Programe pausa de 2–3 meses pós-ciclo e exames hormonais.'
+	String get desc => 'O uso de andrógenos exógenos inibe o eixo HPO (LH/FSH/estradiol), podendo atrasar ou interromper a menstruação. Programe pausa de 2–3 meses pós-ciclo e exames hormonais.';
+}
+
+// Path: cyclePlanner.flags.hptSuppressionMale
+class Translations$cyclePlanner$flags$hptSuppressionMale$pt {
+	Translations$cyclePlanner$flags$hptSuppressionMale$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Supressão do eixo HPT e impacto na fertilidade (espermatogênese)'
+	String get title => 'Supressão do eixo HPT e impacto na fertilidade (espermatogênese)';
+
+	/// pt: 'Mesmo sem 19-Nors, a administração exógena de testosterona/EAAs zera LH e FSH, reduzindo a produção intratesticular e a contagem espermática (60–90% dos casos em 8–12 sem). Se deseja preservar a fertilidade, discuta HCG com seu médico e planeje a TPC ao término.'
+	String get desc => 'Mesmo sem 19-Nors, a administração exógena de testosterona/EAAs zera LH e FSH, reduzindo a produção intratesticular e a contagem espermática (60–90% dos casos em 8–12 sem). Se deseja preservar a fertilidade, discuta HCG com seu médico e planeje a TPC ao término.';
+}
+
+// Path: cyclePlanner.flags.highWeeklyLoad
+class Translations$cyclePlanner$flags$highWeeklyLoad$pt {
+	Translations$cyclePlanner$flags$highWeeklyLoad$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Carga semanal elevada (${dose} mg/sem — ${perKg} mg/kg)'
+	String title({required Object dose, required Object perKg}) => 'Carga semanal elevada (${dose} mg/sem — ${perKg} mg/kg)';
+
+	/// pt: 'Doses totais acima de 10 mg/kg/semana aumentam de forma significativa o risco cardiovascular (hematócrito, hipertensão, dislipidemia e remodelamento cardíaco).'
+	String get desc => 'Doses totais acima de 10 mg/kg/semana aumentam de forma significativa o risco cardiovascular (hematócrito, hipertensão, dislipidemia e remodelamento cardíaco).';
+}
+
+// Path: cyclePlanner.flags.ultraLongHalfLife
+class Translations$cyclePlanner$flags$ultraLongHalfLife$pt {
+	Translations$cyclePlanner$flags$ultraLongHalfLife$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Éster de meia-vida ultralonga (${name}: ${days} dias)'
+	String title({required Object name, required Object days}) => 'Éster de meia-vida ultralonga (${name}: ${days} dias)';
+
+	/// pt: 'Compostos com meia-vida ≥ 12 dias demoram várias semanas para atingir estabilidade e para sair do organismo antes de iniciar uma TPC efetiva.'
+	String get desc => 'Compostos com meia-vida ≥ 12 dias demoram várias semanas para atingir estabilidade e para sair do organismo antes de iniciar uma TPC efetiva.';
+}
+
+// Path: cyclePlanner.flags.conservative
+class Translations$cyclePlanner$flags$conservative$pt {
+	Translations$cyclePlanner$flags$conservative$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'Perfil heurístico relativamente conservador'
+	String get title => 'Perfil heurístico relativamente conservador';
+
+	/// pt: 'Nenhum alerta crítico de empilhamento extremo foi acionado. Ainda assim, exames laboratoriais periódicos e aferição de pressão arterial são indispensáveis.'
+	String get desc => 'Nenhum alerta crítico de empilhamento extremo foi acionado. Ainda assim, exames laboratoriais periódicos e aferição de pressão arterial são indispensáveis.';
+}
+
+// Path: cyclePlanner.charts.crossLevel
+class Translations$cyclePlanner$charts$crossLevel$pt {
+	Translations$cyclePlanner$charts$crossLevel$pt.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// pt: 'muito alta'
+	String get veryHigh => 'muito alta';
+
+	/// pt: 'moderada'
+	String get moderate => 'moderada';
+
+	/// pt: 'leve'
+	String get mild => 'leve';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -2442,6 +3592,228 @@ extension on Translations {
 			'interferencias.creatina_msg' => ({required Object substancia}) => '${substancia} e alta massa muscular podem elevar a Creatinina sem lesão renal real. Avalie em conjunto com Cistatina C.',
 			'interferencias.metformina_titulo' => 'Atenção à Vitamina B12 e Contraste',
 			'interferencias.metformina_msg' => ({required Object substancia}) => '${substancia} de uso contínuo pode reduzir a Vitamina B12 e exige orientação médica para pausa antes de exames com contraste iodado (ex: Angiotomografia).',
+			'cyclePlanner.title' => 'Planejar ciclo',
+			'cyclePlanner.subtitle' => 'Configure seu perfil, explore sugestões e simule a curva farmacocinética com efeito pico-vale.',
+			'cyclePlanner.educationalNotice' => 'Simulação farmacocinética e guia clínico educativo. Não substitui orientação médica nem exames laboratoriais.',
+			'cyclePlanner.profile.title' => 'Perfil',
+			'cyclePlanner.profile.sex' => 'Sexo biológico',
+			'cyclePlanner.profile.male' => 'Homem',
+			'cyclePlanner.profile.female' => 'Mulher',
+			'cyclePlanner.profile.route' => 'Tipo de aplicação',
+			'cyclePlanner.profile.im' => 'Intramuscular (IM)',
+			'cyclePlanner.profile.sc' => 'Subcutânea (SC)',
+			'cyclePlanner.profile.weight' => 'Peso corporal (kg)',
+			'cyclePlanner.profile.startDate' => 'Data de início',
+			'cyclePlanner.routeInfo.im' => 'Modo intramuscular (IM — 90°): absorção muscular padrão com pico mais rápido. Indicado para volumes médios/maiores (1–3 mL) em ventroglúteo, glúteo ou vasto lateral (agulha 21–25G).',
+			'cyclePlanner.routeInfo.sc' => 'Modo subcutâneo (SC — 45°): liberação mais lenta e prolongada (meia-vida aparente ~+22%), suavizando o efeito pico-vale. Indicado para microdoses de até 0,5 mL por ponto (agulha 27–30G).',
+			'cyclePlanner.femaleGuideline.title' => 'Diretrizes de segurança para protocolo feminino',
+			'cyclePlanner.femaleGuideline.body' => 'Use apenas 1 substância por ciclo, em doses baixas e ciclos curtos (6–8 semanas). NUNCA utilize testosterona injetável, trembolona, Dianabol ou inibidores de aromatase (anastrozol/letrozol). Mulheres não fazem Cruise — faça pausa de 2–3 meses pós-ciclo para o retorno do eixo HPO e da menstruação.',
+			'cyclePlanner.objectives.title' => 'Sugestões de ciclos por objetivo',
+			'cyclePlanner.objectives.trt.label' => 'TRT / Reposição',
+			'cyclePlanner.objectives.trt.desc' => 'Estabilidade hormonal contínua',
+			'cyclePlanner.objectives.bulking.label' => 'Bulking / Volume',
+			'cyclePlanner.objectives.bulking.desc' => 'Hipertrofia e ganho de massa',
+			'cyclePlanner.objectives.cutting.label' => 'Cutting / Definição',
+			'cyclePlanner.objectives.cutting.desc' => 'Preservação magra e definição',
+			'cyclePlanner.objectives.cruising.label' => 'Cruising / Ponte',
+			'cyclePlanner.objectives.cruising.desc' => 'Manutenção e recuperação de exames',
+			'cyclePlanner.objectives.noCruisingFemale' => 'Mulheres NÃO fazem Cruising / Blast & Cruise devido ao risco de virilização acumulativa irreversível e supressão crônica do eixo HPO.',
+			'cyclePlanner.objectives.noSuggestions' => 'Nenhuma sugestão disponível para este objetivo.',
+			'cyclePlanner.objectives.apply' => 'Aplicar',
+			'cyclePlanner.compounds.title' => ({required Object count}) => 'Substâncias / compostos do ciclo (${count})',
+			'cyclePlanner.compounds.itemTitle' => ({required Object index}) => 'Composto #${index}',
+			'cyclePlanner.compounds.substance' => 'Substância / éster',
+			'cyclePlanner.compounds.dose' => 'Dose por aplicação (mg)',
+			'cyclePlanner.compounds.frequency' => 'Frequência',
+			'cyclePlanner.compounds.startWeek' => 'Semana início',
+			'cyclePlanner.compounds.endWeek' => 'Semana fim',
+			'cyclePlanner.compounds.frontload' => 'Aplicar frontload (dobrar a 1ª dose para atingir o nível estável mais rápido)',
+			'cyclePlanner.compounds.remove' => 'Remover',
+			'cyclePlanner.compounds.add' => 'Adicionar outra substância ao stack',
+			'cyclePlanner.compounds.halfLife' => ({required Object days}) => 't½ ${days} d',
+			'cyclePlanner.compounds.ratio' => ({required Object ratio}) => 'A:A ${ratio}',
+			'cyclePlanner.frequencies.ed' => 'Todos os dias (ED)',
+			'cyclePlanner.frequencies.eod' => 'Dia sim / dia não (DSDN / EOD)',
+			'cyclePlanner.frequencies.e3d' => 'A cada 3 dias (E3D)',
+			'cyclePlanner.frequencies.x3Week' => '3x por semana (Seg/Qua/Sex)',
+			'cyclePlanner.frequencies.x2Week' => '2x por semana (Seg/Qui — E3.5D)',
+			'cyclePlanner.frequencies.e4d' => 'A cada 4 dias (E4D)',
+			'cyclePlanner.frequencies.e5d' => 'A cada 5 dias (E5D)',
+			'cyclePlanner.frequencies.x1Week' => '1x por semana (E7D)',
+			'cyclePlanner.frequencies.e10d' => 'A cada 10 dias (E10D)',
+			'cyclePlanner.frequencies.e14d' => 'A cada 14 dias (E14D)',
+			'cyclePlanner.categories.testosterone' => 'Testosteronas (base)',
+			'cyclePlanner.categories.dht' => 'Derivados de DHT (injetáveis)',
+			'cyclePlanner.categories.testosteroneDerivatives' => 'Derivados de testosterona',
+			'cyclePlanner.categories.nor19' => '19-Nors (nandrolona e trembolona)',
+			'cyclePlanner.categories.orals' => 'Orais (17-aa e DHT)',
+			'cyclePlanner.categories.peptides' => 'GH e peptídeos',
+			'cyclePlanner.actions.simulate' => 'Calcular e simular ciclo',
+			'cyclePlanner.actions.clear' => 'Limpar',
+			'cyclePlanner.actions.save' => 'Salvar',
+			'cyclePlanner.actions.savedPlans' => 'Planos salvos',
+			'cyclePlanner.actions.cancel' => 'Cancelar',
+			'cyclePlanner.actions.confirm' => 'Confirmar',
+			'cyclePlanner.actions.delete' => 'Excluir',
+			'cyclePlanner.actions.retry' => 'Tentar novamente',
+			'cyclePlanner.dialogs.clearTitle' => 'Limpar planejamento?',
+			'cyclePlanner.dialogs.clearMessage' => 'Todos os compostos e o resultado atual serão descartados. Planos já salvos não são afetados.',
+			'cyclePlanner.dialogs.deleteTitle' => 'Excluir planejamento?',
+			'cyclePlanner.dialogs.deleteMessage' => ({required Object name}) => 'O plano "${name}" será excluído permanentemente. Esta ação não pode ser desfeita.',
+			'cyclePlanner.dialogs.saveTitle' => 'Salvar planejamento',
+			'cyclePlanner.dialogs.planName' => 'Nome do plano',
+			'cyclePlanner.plans.title' => 'Planos salvos',
+			'cyclePlanner.plans.empty' => 'Você ainda não salvou nenhum planejamento.',
+			'cyclePlanner.plans.untitled' => 'Plano sem nome',
+			'cyclePlanner.plans.itemsCount' => ({required Object count}) => '${count} compostos',
+			'cyclePlanner.plans.saved' => 'Planejamento salvo.',
+			'cyclePlanner.plans.deleted' => 'Planejamento excluído.',
+			'cyclePlanner.plans.loaded' => 'Planejamento carregado. Toque em calcular para simular.',
+			'cyclePlanner.validation.requiredField' => 'Obrigatório',
+			'cyclePlanner.validation.positiveNumber' => 'Informe um número maior que zero',
+			'cyclePlanner.validation.integer' => 'Informe um número inteiro (mín. 1)',
+			'cyclePlanner.validation.endBeforeStart' => 'A semana final deve ser ≥ inicial',
+			'cyclePlanner.validation.weightRange' => 'Peso entre 30 e 300 kg',
+			'cyclePlanner.validation.noValidItems' => 'Nenhum composto válido para simular. Revise doses e semanas.',
+			'cyclePlanner.validation.fixErrors' => 'Corrija os campos destacados antes de simular.',
+			'cyclePlanner.errors.generic' => 'Ocorreu um erro inesperado.',
+			'cyclePlanner.errors.loadCatalog' => 'Não foi possível carregar o catálogo de compostos.',
+			'cyclePlanner.errors.notAuthenticated' => 'Entre na sua conta para salvar ou carregar planejamentos.',
+			'cyclePlanner.errors.saveFailed' => 'Não foi possível salvar o planejamento.',
+			'cyclePlanner.errors.loadFailed' => 'Não foi possível carregar os planejamentos.',
+			'cyclePlanner.errors.deleteFailed' => 'Não foi possível excluir o planejamento.',
+			'cyclePlanner.emptyResult.title' => 'Pronto para simular seu protocolo',
+			'cyclePlanner.emptyResult.body' => 'Selecione sexo, via de aplicação e peso, escolha um ciclo sugerido ou monte seu stack e toque em "Calcular e simular ciclo" para gerar a curva farmacocinética, a oscilação pico-vale e os alertas.',
+			'cyclePlanner.emptyResult.stale' => 'Os parâmetros mudaram desde o último cálculo. Toque em calcular para atualizar.',
+			'cyclePlanner.summary.title' => 'Resumo do ciclo',
+			'cyclePlanner.summary.profileRoute' => 'Perfil / via',
+			'cyclePlanner.summary.profileRouteValue' => ({required Object sex, required Object weight, required Object route}) => '${sex} (${weight} kg) — ${route}',
+			'cyclePlanner.summary.period' => 'Início / término',
+			'cyclePlanner.summary.periodValue' => ({required Object start, required Object end}) => '${start} até ${end}',
+			'cyclePlanner.summary.peakWeeklyDose' => 'Dose semanal total (pico)',
+			'cyclePlanner.summary.peakWeeklyDoseValue' => ({required Object mg, required Object perKg}) => '${mg} mg (${perKg} mg/kg)',
+			'cyclePlanner.summary.oscillation' => 'Oscilação pico-vale',
+			'cyclePlanner.summary.oscillationValue' => ({required Object pct}) => '± ${pct}%',
+			'cyclePlanner.summary.totalApplications' => 'Total de aplicações',
+			'cyclePlanner.summary.totalApplicationsValue' => ({required Object injections, required Object orals, required Object total}) => '${injections} injeções / ${orals} doses orais (${total} no total)',
+			'cyclePlanner.summary.longestHalfLife' => 'Maior meia-vida',
+			'cyclePlanner.summary.longestHalfLifeValue' => ({required Object name, required Object days}) => '${name} (${days} dias)',
+			'cyclePlanner.summary.longestHalfLifeScValue' => ({required Object name, required Object days}) => '${name} (${days} dias • SC estendida)',
+			'cyclePlanner.summary.tpcStart' => 'Início estimado da TPC',
+			'cyclePlanner.summary.tpcNotApplicable' => 'Não aplicável (sem supressão hormonal)',
+			'cyclePlanner.summary.postCycleHpo' => ({required Object date}) => 'Pós-ciclo / retorno HPO (~${date})',
+			'cyclePlanner.summary.indexes' => 'Índice de supressão / fígado oral',
+			'cyclePlanner.summary.indexesValue' => ({required Object suppression, required Object liver}) => 'HPT: ${suppression} | Estresse hepático: ${liver}',
+			'cyclePlanner.summary.peakExposure' => 'Pico de exposição modelada',
+			'cyclePlanner.summary.peakExposureValue' => ({required Object mg}) => '${mg} mg ativos estimados',
+			'cyclePlanner.risk.title' => 'Nível heurístico de risco e alertas',
+			'cyclePlanner.risk.scoreLabel' => ({required Object level, required Object score}) => '${level} — ${score}/100',
+			'cyclePlanner.risk.disclaimer' => 'Pontuação heurística de triagem educativa; exames de sangue (hemograma, perfil lipídico, enzimas hepáticas, E2, prolactina) e pressão arterial têm peso clínico superior.',
+			'cyclePlanner.risk.alertsTitle' => 'Alertas heurísticos',
+			'cyclePlanner.risk.levels.low' => 'Baixo',
+			'cyclePlanner.risk.levels.moderate' => 'Moderado',
+			'cyclePlanner.risk.levels.high' => 'Alto',
+			'cyclePlanner.risk.levels.veryHigh' => 'Muito alto',
+			'cyclePlanner.risk.severity.critical' => 'Crítico',
+			'cyclePlanner.risk.severity.high' => 'Alto',
+			'cyclePlanner.risk.severity.medium' => 'Atenção',
+			'cyclePlanner.risk.severity.low' => 'Info',
+			'cyclePlanner.risk.bars.suppression' => ({required Object value}) => 'Supressão HPT (índice ${value})',
+			'cyclePlanner.risk.bars.liver' => ({required Object value}) => 'Sobrecarga hepática (${value})',
+			'cyclePlanner.risk.bars.aromatization' => ({required Object label}) => 'Aromatização (${label})',
+			'cyclePlanner.risk.bars.complexityOne' => 'Complexidade (1 composto)',
+			'cyclePlanner.risk.bars.complexityMany' => ({required Object count}) => 'Complexidade (${count} compostos)',
+			'cyclePlanner.risk.bars.fertility' => ({required Object label}) => 'Fertilidade (${label})',
+			'cyclePlanner.risk.arom.none' => 'Nula (não aromatiza)',
+			'cyclePlanner.risk.arom.lowE2' => 'Risco de E2 baixo (antiestrogênico)',
+			'cyclePlanner.risk.arom.veryLow' => 'Muito baixa (modulada por DHT)',
+			'cyclePlanner.risk.arom.mild' => 'Leve',
+			'cyclePlanner.risk.arom.moderate' => 'Moderada / intermediária',
+			'cyclePlanner.risk.arom.high' => 'Alta',
+			'cyclePlanner.risk.arom.veryHigh' => 'Muito alta',
+			'cyclePlanner.risk.fertility.none' => 'Sem impacto gonadal',
+			'cyclePlanner.risk.fertility.severe' => ({required Object count}) => 'Severo — ${count} compostos 19-Nor',
+			'cyclePlanner.risk.fertility.high19Nor' => ({required Object name}) => 'Alto — 19-Nor presente (${name})',
+			'cyclePlanner.risk.fertility.modHighMale' => 'Moderado-alto (supressão de LH/FSH e espermatogênese)',
+			'cyclePlanner.risk.fertility.modHighFemale' => 'Moderado-alto (supressão HPO / ovulação)',
+			'cyclePlanner.risk.fertility.modMale' => 'Moderado (queda de LH/FSH — acompanhar o eixo)',
+			'cyclePlanner.risk.fertility.modFemale' => 'Moderado (alteração do ciclo menstrual)',
+			'cyclePlanner.risk.fertility.mild' => 'Leve a moderado (supressão parcial)',
+			'cyclePlanner.flags.femaleContraindicated.title' => ({required Object names}) => 'Substância contraindicada para mulheres (${names})',
+			'cyclePlanner.flags.femaleContraindicated.desc' => 'Conforme a documentação clínica (Guia Feminino), testosterona injetável, trembolona, Dianabol, Hemogenin e Superdrol causam virilização severa e potencialmente irreversível (engrossamento da voz, clitoromegalia, pelos faciais). Evite totalmente.',
+			'cyclePlanner.flags.femaleStanozolol.title' => 'Stanozolol em mulheres — alto risco de virilização',
+			'cyclePlanner.flags.femaleStanozolol.desc' => 'O Stanozolol apresenta alta taxa de virilização acumulativa, agressividade lipídica e ressecamento articular. É fortemente desaconselhado para o público feminino.',
+			'cyclePlanner.flags.femaleStack.title' => ({required Object count}) => 'Empilhamento de ${count} substâncias em protocolo feminino',
+			'cyclePlanner.flags.femaleStack.desc' => 'Regra de segurança feminina: nunca misture EAAs. Use apenas 1 substância por vez, em doses baixas e ciclos curtos (6–8 semanas), para identificar sinais precoces de virilização.',
+			'cyclePlanner.flags.femaleLongDuration.title' => ({required Object weeks}) => 'Duração prolongada para mulheres (${weeks} semanas)',
+			'cyclePlanner.flags.femaleLongDuration.desc' => 'Ciclos femininos costumam ser limitados a 6–8 semanas (máx. 10 em intermediárias) para reduzir a virilização acumulativa e facilitar o retorno do eixo HPO e da menstruação.',
+			'cyclePlanner.flags.noTestosteroneBase.title' => 'Ausência de base de testosterona',
+			'cyclePlanner.flags.noTestosteroneBase.desc' => 'O protocolo masculino inclui compostos supressivos sem uma base de testosterona. Isso costuma derrubar o estradiol (E2) e o DHT, causando queda de libido, fadiga e ressecamento articular.',
+			'cyclePlanner.flags.double19Nor.title' => 'Combinação de dois 19-Nor (trembolona + nandrolona)',
+			'cyclePlanner.flags.double19Nor.desc' => 'Misturar trembolona com Deca/NPP amplifica fortemente a elevação de prolactina, a atividade progestogênica, a supressão severa do eixo e os colaterais psicológicos/sexuais.',
+			'cyclePlanner.flags.scHighVolume.title' => 'Aplicação subcutânea (SC) com volume elevado — atenção a nódulos',
+			'cyclePlanner.flags.scHighVolume.desc' => 'A via SC desacelera a absorção e reduz picos/vales, porém volumes oleosos altos (>0,5–1 mL por ponto) no subcutâneo aumentam o risco de granulomas/nódulos oleosos. Considere fracionar em microdoses ou aplicar IM (90°) para volumes maiores.',
+			'cyclePlanner.flags.scActive.title' => 'Aplicação subcutânea (SC) ativa — liberação mais lenta e estável',
+			'cyclePlanner.flags.scActive.desc' => 'A via SC prolonga a meia-vida aparente (~+22%), suaviza oscilações pico-vale e reduz picos agudos de aromatização. Ideal para microdoses de até 0,5 mL por ponto.',
+			'cyclePlanner.flags.has19Nor.title' => 'Presença de composto 19-Nor (prolactina e fertilidade)',
+			'cyclePlanner.flags.has19Nor.desc' => ({required Object names}) => 'Você incluiu ${names}. Metabólitos 19-Nor causam supressão prolongada do eixo HPT/fertilidade e podem elevar a prolactina — monitore exames e considere HCG/acompanhamento médico se planejar TPC.',
+			'cyclePlanner.flags.stackedOrals.title' => 'Empilhamento simultâneo de orais 17-aa',
+			'cyclePlanner.flags.stackedOrals.desc' => ({required Object count}) => 'Foram detectados ${count} compostos hepatotóxicos (17-aa) usados ao mesmo tempo. Isso multiplica o estresse hepático (TGO/TGP/GGT) e piora o colesterol (HDL/LDL).',
+			'cyclePlanner.flags.prolongedOral.title' => ({required Object weeks}) => 'Uso prolongado de hepatotóxico (${weeks} semanas)',
+			'cyclePlanner.flags.prolongedOral.desc' => 'Compostos 17-alfa-alquilados costumam ser limitados a 4–6 semanas para reduzir o risco de colestase e elevação acentuada de enzimas hepáticas.',
+			'cyclePlanner.flags.aromHigh.title' => ({required Object label}) => 'Aromatização ${label} (risco estrogênico elevado)',
+			'cyclePlanner.flags.aromHigh.desc' => 'A combinação de doses aromatizantes eleva fortemente a probabilidade de estradiol (E2) alto, retenção hídrica, hipertensão e sensibilidade mamilar/ginecomastia. Monitore o E2 laboratorialmente antes de considerar ajuste de dose ou IA.',
+			'cyclePlanner.flags.aromMedium.title' => ({required Object label}) => 'Aromatização ${label} — monitorar estradiol (E2)',
+			'cyclePlanner.flags.aromMedium.desc' => ({required Object dose}) => 'Nesta faixa de dose (${dose} mg/sem), ocorre conversão relevante para estradiol (E2).',
+			'cyclePlanner.flags.aromMedium.hint' => 'Aplicações 1x/semana IM geram picos maiores que aumentam a aromatização — fracionar em 2x/sem ou usar a via SC ajuda a estabilizar o E2.',
+			'cyclePlanner.flags.aromMedium.descEnd' => 'Acompanhe o E2 em exames (relação T/E2 saudável entre 10:1 e 20:1) e os sinais clínicos.',
+			'cyclePlanner.flags.e2Suppression.title' => 'Possível supressão excessiva de estradiol (E2)',
+			'cyclePlanner.flags.e2Suppression.desc' => 'A proporção de derivados de DHT com efeito antiestrogênico (ex.: Primobolan/Masteron) frente à testosterona pode reduzir demais o E2, causando dor articular e baixa libido.',
+			'cyclePlanner.flags.hptSuppressionFemale.title' => 'Supressão do eixo HPO e impacto no ciclo menstrual',
+			'cyclePlanner.flags.hptSuppressionFemale.desc' => 'O uso de andrógenos exógenos inibe o eixo HPO (LH/FSH/estradiol), podendo atrasar ou interromper a menstruação. Programe pausa de 2–3 meses pós-ciclo e exames hormonais.',
+			'cyclePlanner.flags.hptSuppressionMale.title' => 'Supressão do eixo HPT e impacto na fertilidade (espermatogênese)',
+			'cyclePlanner.flags.hptSuppressionMale.desc' => 'Mesmo sem 19-Nors, a administração exógena de testosterona/EAAs zera LH e FSH, reduzindo a produção intratesticular e a contagem espermática (60–90% dos casos em 8–12 sem). Se deseja preservar a fertilidade, discuta HCG com seu médico e planeje a TPC ao término.',
+			'cyclePlanner.flags.highWeeklyLoad.title' => ({required Object dose, required Object perKg}) => 'Carga semanal elevada (${dose} mg/sem — ${perKg} mg/kg)',
+			'cyclePlanner.flags.highWeeklyLoad.desc' => 'Doses totais acima de 10 mg/kg/semana aumentam de forma significativa o risco cardiovascular (hematócrito, hipertensão, dislipidemia e remodelamento cardíaco).',
+			'cyclePlanner.flags.ultraLongHalfLife.title' => ({required Object name, required Object days}) => 'Éster de meia-vida ultralonga (${name}: ${days} dias)',
+			'cyclePlanner.flags.ultraLongHalfLife.desc' => 'Compostos com meia-vida ≥ 12 dias demoram várias semanas para atingir estabilidade e para sair do organismo antes de iniciar uma TPC efetiva.',
+			'cyclePlanner.flags.conservative.title' => 'Perfil heurístico relativamente conservador',
+			'cyclePlanner.flags.conservative.desc' => 'Nenhum alerta crítico de empilhamento extremo foi acionado. Ainda assim, exames laboratoriais periódicos e aferição de pressão arterial são indispensáveis.',
+			'cyclePlanner.charts.exposureTitle' => 'Gráfico de exposição relativa',
+			'cyclePlanner.charts.exposureHint' => 'Toque no gráfico para ver os valores. Toque na legenda para mostrar/ocultar curvas.',
+			'cyclePlanner.charts.weeks' => 'Semanas',
+			'cyclePlanner.charts.exposureAxis' => 'Exposição relativa (mg modelados)',
+			'cyclePlanner.charts.endOfCycle' => 'Fim do ciclo',
+			'cyclePlanner.charts.tpcStart' => 'Início TPC',
+			'cyclePlanner.charts.zoom' => ({required Object from, required Object to}) => 'Zoom (semanas ${from}–${to})',
+			'cyclePlanner.charts.resetZoom' => 'Restaurar zoom',
+			'cyclePlanner.charts.totalStacked' => 'Exposição total empilhada',
+			'cyclePlanner.charts.peakMg' => ({required Object mg}) => 'pico ${mg} mg',
+			'cyclePlanner.charts.serumTitle' => 'Estimativa de testosterona total no exame de sangue (ng/dL)',
+			'cyclePlanner.charts.serumAxis' => 'Testosterona total estimada (ng/dL)',
+			'cyclePlanner.charts.serumNoBase' => 'A estimativa sérica só é exibida quando o ciclo inclui uma base de testosterona.',
+			'cyclePlanner.charts.sensitivityTitle' => 'Sensibilidade individual',
+			'cyclePlanner.charts.sensitivityHelp' => 'Ajuste em passos de 10% para calibrar a curva com seus exames reais (−50% menos sensível … +50% mais sensível).',
+			'cyclePlanner.charts.sensitivityValue' => ({required Object pct}) => '${pct}%',
+			'cyclePlanner.charts.lcms' => 'Testosterona real (LC-MS/MS)',
+			'cyclePlanner.charts.immunoassay' => 'Imunoensaio / ECLIA (exame comum)',
+			'cyclePlanner.charts.noCrossReactivity' => 'Sem reação cruzada relevante neste protocolo',
+			'cyclePlanner.charts.crossReactivity' => ({required Object pct, required Object names}) => 'Reação cruzada: +${pct}% na média (${names})',
+			'cyclePlanner.charts.peak' => 'Pico',
+			'cyclePlanner.charts.stableAverage' => 'Média estável',
+			'cyclePlanner.charts.trough' => 'Vale',
+			'cyclePlanner.charts.physiologicalRange' => 'Faixa fisiológica (300–900 ng/dL)',
+			'cyclePlanner.charts.variability' => 'Variabilidade individual (±20%)',
+			'cyclePlanner.charts.crossLevel.veryHigh' => 'muito alta',
+			'cyclePlanner.charts.crossLevel.moderate' => 'moderada',
+			'cyclePlanner.charts.crossLevel.mild' => 'leve',
+			'cyclePlanner.runs.title' => 'Resumo por composto',
+			'cyclePlanner.runs.weeklyDose' => 'Dose semanal',
+			'cyclePlanner.runs.totalDose' => 'Total no ciclo',
+			'cyclePlanner.runs.applications' => 'Aplicações',
+			'cyclePlanner.runs.halfLife' => 'Meia-vida efetiva',
+			'cyclePlanner.runs.period' => 'Período',
+			'cyclePlanner.runs.periodValue' => ({required Object start, required Object end}) => 'Sem. ${start} a ${end}',
 			_ => null,
 		};
 	}

@@ -636,5 +636,323 @@
     "creatina_msg": "${substancia} e alta massa muscular podem elevar a Creatinina sem lesão renal real. Avalie em conjunto com Cistatina C.",
     "metformina_titulo": "Atenção à Vitamina B12 e Contraste",
     "metformina_msg": "${substancia} de uso contínuo pode reduzir a Vitamina B12 e exige orientação médica para pausa antes de exames com contraste iodado (ex: Angiotomografia)."
+  },
+  "cyclePlanner": {
+    "title": "Planejar ciclo",
+    "subtitle": "Configure seu perfil, explore sugestões e simule a curva farmacocinética com efeito pico-vale.",
+    "educationalNotice": "Simulação farmacocinética e guia clínico educativo. Não substitui orientação médica nem exames laboratoriais.",
+    "profile": {
+      "title": "Perfil",
+      "sex": "Sexo biológico",
+      "male": "Homem",
+      "female": "Mulher",
+      "route": "Tipo de aplicação",
+      "im": "Intramuscular (IM)",
+      "sc": "Subcutânea (SC)",
+      "weight": "Peso corporal (kg)",
+      "startDate": "Data de início"
+    },
+    "routeInfo": {
+      "im": "Modo intramuscular (IM — 90°): absorção muscular padrão com pico mais rápido. Indicado para volumes médios/maiores (1–3 mL) em ventroglúteo, glúteo ou vasto lateral (agulha 21–25G).",
+      "sc": "Modo subcutâneo (SC — 45°): liberação mais lenta e prolongada (meia-vida aparente ~+22%), suavizando o efeito pico-vale. Indicado para microdoses de até 0,5 mL por ponto (agulha 27–30G)."
+    },
+    "femaleGuideline": {
+      "title": "Diretrizes de segurança para protocolo feminino",
+      "body": "Use apenas 1 substância por ciclo, em doses baixas e ciclos curtos (6–8 semanas). NUNCA utilize testosterona injetável, trembolona, Dianabol ou inibidores de aromatase (anastrozol/letrozol). Mulheres não fazem Cruise — faça pausa de 2–3 meses pós-ciclo para o retorno do eixo HPO e da menstruação."
+    },
+    "objectives": {
+      "title": "Sugestões de ciclos por objetivo",
+      "trt": {
+        "label": "TRT / Reposição",
+        "desc": "Estabilidade hormonal contínua"
+      },
+      "bulking": {
+        "label": "Bulking / Volume",
+        "desc": "Hipertrofia e ganho de massa"
+      },
+      "cutting": {
+        "label": "Cutting / Definição",
+        "desc": "Preservação magra e definição"
+      },
+      "cruising": {
+        "label": "Cruising / Ponte",
+        "desc": "Manutenção e recuperação de exames"
+      },
+      "noCruisingFemale": "Mulheres NÃO fazem Cruising / Blast & Cruise devido ao risco de virilização acumulativa irreversível e supressão crônica do eixo HPO.",
+      "noSuggestions": "Nenhuma sugestão disponível para este objetivo.",
+      "apply": "Aplicar"
+    },
+    "compounds": {
+      "title": "Substâncias / compostos do ciclo (${count})",
+      "itemTitle": "Composto #${index}",
+      "substance": "Substância / éster",
+      "dose": "Dose por aplicação (mg)",
+      "frequency": "Frequência",
+      "startWeek": "Semana início",
+      "endWeek": "Semana fim",
+      "frontload": "Aplicar frontload (dobrar a 1ª dose para atingir o nível estável mais rápido)",
+      "remove": "Remover",
+      "add": "Adicionar outra substância ao stack",
+      "halfLife": "t½ ${days} d",
+      "ratio": "A:A ${ratio}"
+    },
+    "frequencies": {
+      "ed": "Todos os dias (ED)",
+      "eod": "Dia sim / dia não (DSDN / EOD)",
+      "e3d": "A cada 3 dias (E3D)",
+      "x3Week": "3x por semana (Seg/Qua/Sex)",
+      "x2Week": "2x por semana (Seg/Qui — E3.5D)",
+      "e4d": "A cada 4 dias (E4D)",
+      "e5d": "A cada 5 dias (E5D)",
+      "x1Week": "1x por semana (E7D)",
+      "e10d": "A cada 10 dias (E10D)",
+      "e14d": "A cada 14 dias (E14D)"
+    },
+    "categories": {
+      "testosterone": "Testosteronas (base)",
+      "dht": "Derivados de DHT (injetáveis)",
+      "testosteroneDerivatives": "Derivados de testosterona",
+      "nor19": "19-Nors (nandrolona e trembolona)",
+      "orals": "Orais (17-aa e DHT)",
+      "peptides": "GH e peptídeos"
+    },
+    "actions": {
+      "simulate": "Calcular e simular ciclo",
+      "clear": "Limpar",
+      "save": "Salvar",
+      "savedPlans": "Planos salvos",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "delete": "Excluir",
+      "retry": "Tentar novamente"
+    },
+    "dialogs": {
+      "clearTitle": "Limpar planejamento?",
+      "clearMessage": "Todos os compostos e o resultado atual serão descartados. Planos já salvos não são afetados.",
+      "deleteTitle": "Excluir planejamento?",
+      "deleteMessage": "O plano \"${name}\" será excluído permanentemente. Esta ação não pode ser desfeita.",
+      "saveTitle": "Salvar planejamento",
+      "planName": "Nome do plano"
+    },
+    "plans": {
+      "title": "Planos salvos",
+      "empty": "Você ainda não salvou nenhum planejamento.",
+      "untitled": "Plano sem nome",
+      "itemsCount": "${count} compostos",
+      "saved": "Planejamento salvo.",
+      "deleted": "Planejamento excluído.",
+      "loaded": "Planejamento carregado. Toque em calcular para simular."
+    },
+    "validation": {
+      "requiredField": "Obrigatório",
+      "positiveNumber": "Informe um número maior que zero",
+      "integer": "Informe um número inteiro (mín. 1)",
+      "endBeforeStart": "A semana final deve ser ≥ inicial",
+      "weightRange": "Peso entre 30 e 300 kg",
+      "noValidItems": "Nenhum composto válido para simular. Revise doses e semanas.",
+      "fixErrors": "Corrija os campos destacados antes de simular."
+    },
+    "errors": {
+      "generic": "Ocorreu um erro inesperado.",
+      "loadCatalog": "Não foi possível carregar o catálogo de compostos.",
+      "notAuthenticated": "Entre na sua conta para salvar ou carregar planejamentos.",
+      "saveFailed": "Não foi possível salvar o planejamento.",
+      "loadFailed": "Não foi possível carregar os planejamentos.",
+      "deleteFailed": "Não foi possível excluir o planejamento."
+    },
+    "emptyResult": {
+      "title": "Pronto para simular seu protocolo",
+      "body": "Selecione sexo, via de aplicação e peso, escolha um ciclo sugerido ou monte seu stack e toque em \"Calcular e simular ciclo\" para gerar a curva farmacocinética, a oscilação pico-vale e os alertas.",
+      "stale": "Os parâmetros mudaram desde o último cálculo. Toque em calcular para atualizar."
+    },
+    "summary": {
+      "title": "Resumo do ciclo",
+      "profileRoute": "Perfil / via",
+      "profileRouteValue": "${sex} (${weight} kg) — ${route}",
+      "period": "Início / término",
+      "periodValue": "${start} até ${end}",
+      "peakWeeklyDose": "Dose semanal total (pico)",
+      "peakWeeklyDoseValue": "${mg} mg (${perKg} mg/kg)",
+      "oscillation": "Oscilação pico-vale",
+      "oscillationValue": "± ${pct}%",
+      "totalApplications": "Total de aplicações",
+      "totalApplicationsValue": "${injections} injeções / ${orals} doses orais (${total} no total)",
+      "longestHalfLife": "Maior meia-vida",
+      "longestHalfLifeValue": "${name} (${days} dias)",
+      "longestHalfLifeScValue": "${name} (${days} dias • SC estendida)",
+      "tpcStart": "Início estimado da TPC",
+      "tpcNotApplicable": "Não aplicável (sem supressão hormonal)",
+      "postCycleHpo": "Pós-ciclo / retorno HPO (~${date})",
+      "indexes": "Índice de supressão / fígado oral",
+      "indexesValue": "HPT: ${suppression} | Estresse hepático: ${liver}",
+      "peakExposure": "Pico de exposição modelada",
+      "peakExposureValue": "${mg} mg ativos estimados"
+    },
+    "risk": {
+      "title": "Nível heurístico de risco e alertas",
+      "scoreLabel": "${level} — ${score}/100",
+      "disclaimer": "Pontuação heurística de triagem educativa; exames de sangue (hemograma, perfil lipídico, enzimas hepáticas, E2, prolactina) e pressão arterial têm peso clínico superior.",
+      "alertsTitle": "Alertas heurísticos",
+      "levels": {
+        "low": "Baixo",
+        "moderate": "Moderado",
+        "high": "Alto",
+        "veryHigh": "Muito alto"
+      },
+      "severity": {
+        "critical": "Crítico",
+        "high": "Alto",
+        "medium": "Atenção",
+        "low": "Info"
+      },
+      "bars": {
+        "suppression": "Supressão HPT (índice ${value})",
+        "liver": "Sobrecarga hepática (${value})",
+        "aromatization": "Aromatização (${label})",
+        "complexityOne": "Complexidade (1 composto)",
+        "complexityMany": "Complexidade (${count} compostos)",
+        "fertility": "Fertilidade (${label})"
+      },
+      "arom": {
+        "none": "Nula (não aromatiza)",
+        "lowE2": "Risco de E2 baixo (antiestrogênico)",
+        "veryLow": "Muito baixa (modulada por DHT)",
+        "mild": "Leve",
+        "moderate": "Moderada / intermediária",
+        "high": "Alta",
+        "veryHigh": "Muito alta"
+      },
+      "fertility": {
+        "none": "Sem impacto gonadal",
+        "severe": "Severo — ${count} compostos 19-Nor",
+        "high19Nor": "Alto — 19-Nor presente (${name})",
+        "modHighMale": "Moderado-alto (supressão de LH/FSH e espermatogênese)",
+        "modHighFemale": "Moderado-alto (supressão HPO / ovulação)",
+        "modMale": "Moderado (queda de LH/FSH — acompanhar o eixo)",
+        "modFemale": "Moderado (alteração do ciclo menstrual)",
+        "mild": "Leve a moderado (supressão parcial)"
+      }
+    },
+    "flags": {
+      "femaleContraindicated": {
+        "title": "Substância contraindicada para mulheres (${names})",
+        "desc": "Conforme a documentação clínica (Guia Feminino), testosterona injetável, trembolona, Dianabol, Hemogenin e Superdrol causam virilização severa e potencialmente irreversível (engrossamento da voz, clitoromegalia, pelos faciais). Evite totalmente."
+      },
+      "femaleStanozolol": {
+        "title": "Stanozolol em mulheres — alto risco de virilização",
+        "desc": "O Stanozolol apresenta alta taxa de virilização acumulativa, agressividade lipídica e ressecamento articular. É fortemente desaconselhado para o público feminino."
+      },
+      "femaleStack": {
+        "title": "Empilhamento de ${count} substâncias em protocolo feminino",
+        "desc": "Regra de segurança feminina: nunca misture EAAs. Use apenas 1 substância por vez, em doses baixas e ciclos curtos (6–8 semanas), para identificar sinais precoces de virilização."
+      },
+      "femaleLongDuration": {
+        "title": "Duração prolongada para mulheres (${weeks} semanas)",
+        "desc": "Ciclos femininos costumam ser limitados a 6–8 semanas (máx. 10 em intermediárias) para reduzir a virilização acumulativa e facilitar o retorno do eixo HPO e da menstruação."
+      },
+      "noTestosteroneBase": {
+        "title": "Ausência de base de testosterona",
+        "desc": "O protocolo masculino inclui compostos supressivos sem uma base de testosterona. Isso costuma derrubar o estradiol (E2) e o DHT, causando queda de libido, fadiga e ressecamento articular."
+      },
+      "double19Nor": {
+        "title": "Combinação de dois 19-Nor (trembolona + nandrolona)",
+        "desc": "Misturar trembolona com Deca/NPP amplifica fortemente a elevação de prolactina, a atividade progestogênica, a supressão severa do eixo e os colaterais psicológicos/sexuais."
+      },
+      "scHighVolume": {
+        "title": "Aplicação subcutânea (SC) com volume elevado — atenção a nódulos",
+        "desc": "A via SC desacelera a absorção e reduz picos/vales, porém volumes oleosos altos (>0,5–1 mL por ponto) no subcutâneo aumentam o risco de granulomas/nódulos oleosos. Considere fracionar em microdoses ou aplicar IM (90°) para volumes maiores."
+      },
+      "scActive": {
+        "title": "Aplicação subcutânea (SC) ativa — liberação mais lenta e estável",
+        "desc": "A via SC prolonga a meia-vida aparente (~+22%), suaviza oscilações pico-vale e reduz picos agudos de aromatização. Ideal para microdoses de até 0,5 mL por ponto."
+      },
+      "has19Nor": {
+        "title": "Presença de composto 19-Nor (prolactina e fertilidade)",
+        "desc": "Você incluiu ${names}. Metabólitos 19-Nor causam supressão prolongada do eixo HPT/fertilidade e podem elevar a prolactina — monitore exames e considere HCG/acompanhamento médico se planejar TPC."
+      },
+      "stackedOrals": {
+        "title": "Empilhamento simultâneo de orais 17-aa",
+        "desc": "Foram detectados ${count} compostos hepatotóxicos (17-aa) usados ao mesmo tempo. Isso multiplica o estresse hepático (TGO/TGP/GGT) e piora o colesterol (HDL/LDL)."
+      },
+      "prolongedOral": {
+        "title": "Uso prolongado de hepatotóxico (${weeks} semanas)",
+        "desc": "Compostos 17-alfa-alquilados costumam ser limitados a 4–6 semanas para reduzir o risco de colestase e elevação acentuada de enzimas hepáticas."
+      },
+      "aromHigh": {
+        "title": "Aromatização ${label} (risco estrogênico elevado)",
+        "desc": "A combinação de doses aromatizantes eleva fortemente a probabilidade de estradiol (E2) alto, retenção hídrica, hipertensão e sensibilidade mamilar/ginecomastia. Monitore o E2 laboratorialmente antes de considerar ajuste de dose ou IA."
+      },
+      "aromMedium": {
+        "title": "Aromatização ${label} — monitorar estradiol (E2)",
+        "desc": "Nesta faixa de dose (${dose} mg/sem), ocorre conversão relevante para estradiol (E2).",
+        "hint": "Aplicações 1x/semana IM geram picos maiores que aumentam a aromatização — fracionar em 2x/sem ou usar a via SC ajuda a estabilizar o E2.",
+        "descEnd": "Acompanhe o E2 em exames (relação T/E2 saudável entre 10:1 e 20:1) e os sinais clínicos."
+      },
+      "e2Suppression": {
+        "title": "Possível supressão excessiva de estradiol (E2)",
+        "desc": "A proporção de derivados de DHT com efeito antiestrogênico (ex.: Primobolan/Masteron) frente à testosterona pode reduzir demais o E2, causando dor articular e baixa libido."
+      },
+      "hptSuppressionFemale": {
+        "title": "Supressão do eixo HPO e impacto no ciclo menstrual",
+        "desc": "O uso de andrógenos exógenos inibe o eixo HPO (LH/FSH/estradiol), podendo atrasar ou interromper a menstruação. Programe pausa de 2–3 meses pós-ciclo e exames hormonais."
+      },
+      "hptSuppressionMale": {
+        "title": "Supressão do eixo HPT e impacto na fertilidade (espermatogênese)",
+        "desc": "Mesmo sem 19-Nors, a administração exógena de testosterona/EAAs zera LH e FSH, reduzindo a produção intratesticular e a contagem espermática (60–90% dos casos em 8–12 sem). Se deseja preservar a fertilidade, discuta HCG com seu médico e planeje a TPC ao término."
+      },
+      "highWeeklyLoad": {
+        "title": "Carga semanal elevada (${dose} mg/sem — ${perKg} mg/kg)",
+        "desc": "Doses totais acima de 10 mg/kg/semana aumentam de forma significativa o risco cardiovascular (hematócrito, hipertensão, dislipidemia e remodelamento cardíaco)."
+      },
+      "ultraLongHalfLife": {
+        "title": "Éster de meia-vida ultralonga (${name}: ${days} dias)",
+        "desc": "Compostos com meia-vida ≥ 12 dias demoram várias semanas para atingir estabilidade e para sair do organismo antes de iniciar uma TPC efetiva."
+      },
+      "conservative": {
+        "title": "Perfil heurístico relativamente conservador",
+        "desc": "Nenhum alerta crítico de empilhamento extremo foi acionado. Ainda assim, exames laboratoriais periódicos e aferição de pressão arterial são indispensáveis."
+      }
+    },
+    "charts": {
+      "exposureTitle": "Gráfico de exposição relativa",
+      "exposureHint": "Toque no gráfico para ver os valores. Toque na legenda para mostrar/ocultar curvas.",
+      "weeks": "Semanas",
+      "exposureAxis": "Exposição relativa (mg modelados)",
+      "endOfCycle": "Fim do ciclo",
+      "tpcStart": "Início TPC",
+      "zoom": "Zoom (semanas ${from}–${to})",
+      "resetZoom": "Restaurar zoom",
+      "totalStacked": "Exposição total empilhada",
+      "peakMg": "pico ${mg} mg",
+      "serumTitle": "Estimativa de testosterona total no exame de sangue (ng/dL)",
+      "serumAxis": "Testosterona total estimada (ng/dL)",
+      "serumNoBase": "A estimativa sérica só é exibida quando o ciclo inclui uma base de testosterona.",
+      "sensitivityTitle": "Sensibilidade individual",
+      "sensitivityHelp": "Ajuste em passos de 10% para calibrar a curva com seus exames reais (−50% menos sensível … +50% mais sensível).",
+      "sensitivityValue": "${pct}%",
+      "lcms": "Testosterona real (LC-MS/MS)",
+      "immunoassay": "Imunoensaio / ECLIA (exame comum)",
+      "noCrossReactivity": "Sem reação cruzada relevante neste protocolo",
+      "crossReactivity": "Reação cruzada: +${pct}% na média (${names})",
+      "peak": "Pico",
+      "stableAverage": "Média estável",
+      "trough": "Vale",
+      "physiologicalRange": "Faixa fisiológica (300–900 ng/dL)",
+      "variability": "Variabilidade individual (±20%)",
+      "crossLevel": {
+        "veryHigh": "muito alta",
+        "moderate": "moderada",
+        "mild": "leve"
+      }
+    },
+    "runs": {
+      "title": "Resumo por composto",
+      "weeklyDose": "Dose semanal",
+      "totalDose": "Total no ciclo",
+      "applications": "Aplicações",
+      "halfLife": "Meia-vida efetiva",
+      "period": "Período",
+      "periodValue": "Sem. ${start} a ${end}"
+    }
   }
 }

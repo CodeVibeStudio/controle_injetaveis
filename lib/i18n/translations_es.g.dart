@@ -67,6 +67,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$clinico$es clinico = _Translations$clinico$es._(_root);
 	@override late final _Translations$lab_engine$es lab_engine = _Translations$lab_engine$es._(_root);
 	@override late final _Translations$interferencias$es interferencias = _Translations$interferencias$es._(_root);
+	@override late final _Translations$cyclePlanner$es cyclePlanner = _Translations$cyclePlanner$es._(_root);
 }
 
 // Path: notificacoes
@@ -851,6 +852,36 @@ class _Translations$interferencias$es extends Translations$interferencias$pt {
 	@override String metformina_msg({required Object substancia}) => '${substancia} de uso continuo puede reducir la Vitamina B12 y requiere orientación médica para pausa antes de exámenes con contraste yodado (ej.: Angiotomografía).';
 }
 
+// Path: cyclePlanner
+class _Translations$cyclePlanner$es extends Translations$cyclePlanner$pt {
+	_Translations$cyclePlanner$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Planificar ciclo';
+	@override String get subtitle => 'Configura tu perfil, explora sugerencias y simula la curva farmacocinética con efecto pico-valle.';
+	@override String get educationalNotice => 'Simulación farmacocinética y guía clínica educativa. No sustituye la orientación médica ni los análisis de laboratorio.';
+	@override late final _Translations$cyclePlanner$profile$es profile = _Translations$cyclePlanner$profile$es._(_root);
+	@override late final _Translations$cyclePlanner$routeInfo$es routeInfo = _Translations$cyclePlanner$routeInfo$es._(_root);
+	@override late final _Translations$cyclePlanner$femaleGuideline$es femaleGuideline = _Translations$cyclePlanner$femaleGuideline$es._(_root);
+	@override late final _Translations$cyclePlanner$objectives$es objectives = _Translations$cyclePlanner$objectives$es._(_root);
+	@override late final _Translations$cyclePlanner$compounds$es compounds = _Translations$cyclePlanner$compounds$es._(_root);
+	@override late final _Translations$cyclePlanner$frequencies$es frequencies = _Translations$cyclePlanner$frequencies$es._(_root);
+	@override late final _Translations$cyclePlanner$categories$es categories = _Translations$cyclePlanner$categories$es._(_root);
+	@override late final _Translations$cyclePlanner$actions$es actions = _Translations$cyclePlanner$actions$es._(_root);
+	@override late final _Translations$cyclePlanner$dialogs$es dialogs = _Translations$cyclePlanner$dialogs$es._(_root);
+	@override late final _Translations$cyclePlanner$plans$es plans = _Translations$cyclePlanner$plans$es._(_root);
+	@override late final _Translations$cyclePlanner$validation$es validation = _Translations$cyclePlanner$validation$es._(_root);
+	@override late final _Translations$cyclePlanner$errors$es errors = _Translations$cyclePlanner$errors$es._(_root);
+	@override late final _Translations$cyclePlanner$emptyResult$es emptyResult = _Translations$cyclePlanner$emptyResult$es._(_root);
+	@override late final _Translations$cyclePlanner$summary$es summary = _Translations$cyclePlanner$summary$es._(_root);
+	@override late final _Translations$cyclePlanner$risk$es risk = _Translations$cyclePlanner$risk$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$es flags = _Translations$cyclePlanner$flags$es._(_root);
+	@override late final _Translations$cyclePlanner$charts$es charts = _Translations$cyclePlanner$charts$es._(_root);
+	@override late final _Translations$cyclePlanner$runs$es runs = _Translations$cyclePlanner$runs$es._(_root);
+}
+
 // Path: exames.nomes
 class _Translations$exames$nomes$es extends Translations$exames$nomes$pt {
 	_Translations$exames$nomes$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -933,6 +964,677 @@ class _Translations$lab_engine$relatorio$es extends Translations$lab_engine$rela
 	@override String get angio_3 => '• Cero cafeína, pre-entrenos, energizantes o estimulantes en las 24h previas (mantiene la FC baja para nitidez de la imagen).';
 	@override String get angio_4 => '• Informar al médico alergias al contraste o uso de metformina.';
 	@override String get aviso_final => 'Aviso: Lista informativa para discusión médica. Los síntomas agudos requieren evaluación inmediata sin esperar la ventana de 45 o 90 días.';
+}
+
+// Path: cyclePlanner.profile
+class _Translations$cyclePlanner$profile$es extends Translations$cyclePlanner$profile$pt {
+	_Translations$cyclePlanner$profile$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Perfil';
+	@override String get sex => 'Sexo biológico';
+	@override String get male => 'Hombre';
+	@override String get female => 'Mujer';
+	@override String get route => 'Tipo de aplicación';
+	@override String get im => 'Intramuscular (IM)';
+	@override String get sc => 'Subcutánea (SC)';
+	@override String get weight => 'Peso corporal (kg)';
+	@override String get startDate => 'Fecha de inicio';
+}
+
+// Path: cyclePlanner.routeInfo
+class _Translations$cyclePlanner$routeInfo$es extends Translations$cyclePlanner$routeInfo$pt {
+	_Translations$cyclePlanner$routeInfo$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get im => 'Modo intramuscular (IM — 90°): absorción muscular estándar con pico más rápido. Indicado para volúmenes medios/mayores (1–3 mL) en ventroglúteo, glúteo o vasto lateral (aguja 21–25G).';
+	@override String get sc => 'Modo subcutáneo (SC — 45°): liberación más lenta y prolongada (vida media aparente ~+22%), suavizando el efecto pico-valle. Indicado para microdosis de hasta 0,5 mL por punto (aguja 27–30G).';
+}
+
+// Path: cyclePlanner.femaleGuideline
+class _Translations$cyclePlanner$femaleGuideline$es extends Translations$cyclePlanner$femaleGuideline$pt {
+	_Translations$cyclePlanner$femaleGuideline$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pautas de seguridad para protocolo femenino';
+	@override String get body => 'Use solo 1 sustancia por ciclo, en dosis bajas y ciclos cortos (6–8 semanas). NUNCA utilice testosterona inyectable, trembolona, Dianabol ni inhibidores de la aromatasa (anastrozol/letrozol). Las mujeres no hacen Cruise — haga una pausa de 2–3 meses tras el ciclo para el retorno del eje HPO y de la menstruación.';
+}
+
+// Path: cyclePlanner.objectives
+class _Translations$cyclePlanner$objectives$es extends Translations$cyclePlanner$objectives$pt {
+	_Translations$cyclePlanner$objectives$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sugerencias de ciclos por objetivo';
+	@override late final _Translations$cyclePlanner$objectives$trt$es trt = _Translations$cyclePlanner$objectives$trt$es._(_root);
+	@override late final _Translations$cyclePlanner$objectives$bulking$es bulking = _Translations$cyclePlanner$objectives$bulking$es._(_root);
+	@override late final _Translations$cyclePlanner$objectives$cutting$es cutting = _Translations$cyclePlanner$objectives$cutting$es._(_root);
+	@override late final _Translations$cyclePlanner$objectives$cruising$es cruising = _Translations$cyclePlanner$objectives$cruising$es._(_root);
+	@override String get noCruisingFemale => 'Las mujeres NO hacen Cruising / Blast & Cruise por el riesgo de virilización acumulativa irreversible y supresión crónica del eje HPO.';
+	@override String get noSuggestions => 'No hay sugerencias disponibles para este objetivo.';
+	@override String get apply => 'Aplicar';
+}
+
+// Path: cyclePlanner.compounds
+class _Translations$cyclePlanner$compounds$es extends Translations$cyclePlanner$compounds$pt {
+	_Translations$cyclePlanner$compounds$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object count}) => 'Sustancias / compuestos del ciclo (${count})';
+	@override String itemTitle({required Object index}) => 'Compuesto #${index}';
+	@override String get substance => 'Sustancia / éster';
+	@override String get dose => 'Dosis por aplicación (mg)';
+	@override String get frequency => 'Frecuencia';
+	@override String get startWeek => 'Semana inicio';
+	@override String get endWeek => 'Semana fin';
+	@override String get frontload => 'Aplicar frontload (duplicar la 1ª dosis para alcanzar el nivel estable más rápido)';
+	@override String get remove => 'Quitar';
+	@override String get add => 'Añadir otra sustancia al stack';
+	@override String halfLife({required Object days}) => 't½ ${days} d';
+	@override String ratio({required Object ratio}) => 'A:A ${ratio}';
+}
+
+// Path: cyclePlanner.frequencies
+class _Translations$cyclePlanner$frequencies$es extends Translations$cyclePlanner$frequencies$pt {
+	_Translations$cyclePlanner$frequencies$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get ed => 'Todos los días (ED)';
+	@override String get eod => 'Día por medio (DSDN / EOD)';
+	@override String get e3d => 'Cada 3 días (E3D)';
+	@override String get x3Week => '3x por semana (Lun/Mié/Vie)';
+	@override String get x2Week => '2x por semana (Lun/Jue — E3.5D)';
+	@override String get e4d => 'Cada 4 días (E4D)';
+	@override String get e5d => 'Cada 5 días (E5D)';
+	@override String get x1Week => '1x por semana (E7D)';
+	@override String get e10d => 'Cada 10 días (E10D)';
+	@override String get e14d => 'Cada 14 días (E14D)';
+}
+
+// Path: cyclePlanner.categories
+class _Translations$cyclePlanner$categories$es extends Translations$cyclePlanner$categories$pt {
+	_Translations$cyclePlanner$categories$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get testosterone => 'Testosteronas (base)';
+	@override String get dht => 'Derivados de DHT (inyectables)';
+	@override String get testosteroneDerivatives => 'Derivados de testosterona';
+	@override String get nor19 => '19-Nors (nandrolona y trembolona)';
+	@override String get orals => 'Orales (17-aa y DHT)';
+	@override String get peptides => 'GH y péptidos';
+}
+
+// Path: cyclePlanner.actions
+class _Translations$cyclePlanner$actions$es extends Translations$cyclePlanner$actions$pt {
+	_Translations$cyclePlanner$actions$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get simulate => 'Calcular y simular ciclo';
+	@override String get clear => 'Limpiar';
+	@override String get save => 'Guardar';
+	@override String get savedPlans => 'Planes guardados';
+	@override String get cancel => 'Cancelar';
+	@override String get confirm => 'Confirmar';
+	@override String get delete => 'Eliminar';
+	@override String get retry => 'Reintentar';
+}
+
+// Path: cyclePlanner.dialogs
+class _Translations$cyclePlanner$dialogs$es extends Translations$cyclePlanner$dialogs$pt {
+	_Translations$cyclePlanner$dialogs$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get clearTitle => '¿Limpiar planificación?';
+	@override String get clearMessage => 'Se descartarán todos los compuestos y el resultado actual. Los planes ya guardados no se ven afectados.';
+	@override String get deleteTitle => '¿Eliminar planificación?';
+	@override String deleteMessage({required Object name}) => 'El plan "${name}" se eliminará de forma permanente. Esta acción no se puede deshacer.';
+	@override String get saveTitle => 'Guardar planificación';
+	@override String get planName => 'Nombre del plan';
+}
+
+// Path: cyclePlanner.plans
+class _Translations$cyclePlanner$plans$es extends Translations$cyclePlanner$plans$pt {
+	_Translations$cyclePlanner$plans$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Planes guardados';
+	@override String get empty => 'Aún no has guardado ninguna planificación.';
+	@override String get untitled => 'Plan sin nombre';
+	@override String itemsCount({required Object count}) => '${count} compuestos';
+	@override String get saved => 'Planificación guardada.';
+	@override String get deleted => 'Planificación eliminada.';
+	@override String get loaded => 'Planificación cargada. Toca calcular para simular.';
+}
+
+// Path: cyclePlanner.validation
+class _Translations$cyclePlanner$validation$es extends Translations$cyclePlanner$validation$pt {
+	_Translations$cyclePlanner$validation$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get requiredField => 'Obligatorio';
+	@override String get positiveNumber => 'Introduce un número mayor que cero';
+	@override String get integer => 'Introduce un número entero (mín. 1)';
+	@override String get endBeforeStart => 'La semana final debe ser ≥ inicial';
+	@override String get weightRange => 'Peso entre 30 y 300 kg';
+	@override String get noValidItems => 'Ningún compuesto válido para simular. Revisa dosis y semanas.';
+	@override String get fixErrors => 'Corrige los campos resaltados antes de simular.';
+}
+
+// Path: cyclePlanner.errors
+class _Translations$cyclePlanner$errors$es extends Translations$cyclePlanner$errors$pt {
+	_Translations$cyclePlanner$errors$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get generic => 'Ocurrió un error inesperado.';
+	@override String get loadCatalog => 'No se pudo cargar el catálogo de compuestos.';
+	@override String get notAuthenticated => 'Inicia sesión para guardar o cargar planificaciones.';
+	@override String get saveFailed => 'No se pudo guardar la planificación.';
+	@override String get loadFailed => 'No se pudieron cargar las planificaciones.';
+	@override String get deleteFailed => 'No se pudo eliminar la planificación.';
+}
+
+// Path: cyclePlanner.emptyResult
+class _Translations$cyclePlanner$emptyResult$es extends Translations$cyclePlanner$emptyResult$pt {
+	_Translations$cyclePlanner$emptyResult$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Listo para simular tu protocolo';
+	@override String get body => 'Selecciona sexo, vía de aplicación y peso, elige un ciclo sugerido o arma tu stack y toca "Calcular y simular ciclo" para generar la curva farmacocinética, la oscilación pico-valle y las alertas.';
+	@override String get stale => 'Los parámetros cambiaron desde el último cálculo. Toca calcular para actualizar.';
+}
+
+// Path: cyclePlanner.summary
+class _Translations$cyclePlanner$summary$es extends Translations$cyclePlanner$summary$pt {
+	_Translations$cyclePlanner$summary$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Resumen del ciclo';
+	@override String get profileRoute => 'Perfil / vía';
+	@override String profileRouteValue({required Object sex, required Object weight, required Object route}) => '${sex} (${weight} kg) — ${route}';
+	@override String get period => 'Inicio / fin';
+	@override String periodValue({required Object start, required Object end}) => '${start} hasta ${end}';
+	@override String get peakWeeklyDose => 'Dosis semanal total (pico)';
+	@override String peakWeeklyDoseValue({required Object mg, required Object perKg}) => '${mg} mg (${perKg} mg/kg)';
+	@override String get oscillation => 'Oscilación pico-valle';
+	@override String oscillationValue({required Object pct}) => '± ${pct}%';
+	@override String get totalApplications => 'Total de aplicaciones';
+	@override String totalApplicationsValue({required Object injections, required Object orals, required Object total}) => '${injections} inyecciones / ${orals} dosis orales (${total} en total)';
+	@override String get longestHalfLife => 'Mayor vida media';
+	@override String longestHalfLifeValue({required Object name, required Object days}) => '${name} (${days} días)';
+	@override String longestHalfLifeScValue({required Object name, required Object days}) => '${name} (${days} días • SC extendida)';
+	@override String get tpcStart => 'Inicio estimado de la TPC';
+	@override String get tpcNotApplicable => 'No aplicable (sin supresión hormonal)';
+	@override String postCycleHpo({required Object date}) => 'Post-ciclo / retorno del eje HPO (~${date})';
+	@override String get indexes => 'Índice de supresión / hígado oral';
+	@override String indexesValue({required Object suppression, required Object liver}) => 'HPT: ${suppression} | Estrés hepático: ${liver}';
+	@override String get peakExposure => 'Pico de exposición modelada';
+	@override String peakExposureValue({required Object mg}) => '${mg} mg activos estimados';
+}
+
+// Path: cyclePlanner.risk
+class _Translations$cyclePlanner$risk$es extends Translations$cyclePlanner$risk$pt {
+	_Translations$cyclePlanner$risk$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nivel heurístico de riesgo y alertas';
+	@override String scoreLabel({required Object level, required Object score}) => '${level} — ${score}/100';
+	@override String get disclaimer => 'Puntuación heurística de cribado educativo; los análisis de sangre (hemograma, perfil lipídico, enzimas hepáticas, E2, prolactina) y la presión arterial tienen mayor peso clínico.';
+	@override String get alertsTitle => 'Alertas heurísticas';
+	@override late final _Translations$cyclePlanner$risk$levels$es levels = _Translations$cyclePlanner$risk$levels$es._(_root);
+	@override late final _Translations$cyclePlanner$risk$severity$es severity = _Translations$cyclePlanner$risk$severity$es._(_root);
+	@override late final _Translations$cyclePlanner$risk$bars$es bars = _Translations$cyclePlanner$risk$bars$es._(_root);
+	@override late final _Translations$cyclePlanner$risk$arom$es arom = _Translations$cyclePlanner$risk$arom$es._(_root);
+	@override late final _Translations$cyclePlanner$risk$fertility$es fertility = _Translations$cyclePlanner$risk$fertility$es._(_root);
+}
+
+// Path: cyclePlanner.flags
+class _Translations$cyclePlanner$flags$es extends Translations$cyclePlanner$flags$pt {
+	_Translations$cyclePlanner$flags$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$cyclePlanner$flags$femaleContraindicated$es femaleContraindicated = _Translations$cyclePlanner$flags$femaleContraindicated$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$femaleStanozolol$es femaleStanozolol = _Translations$cyclePlanner$flags$femaleStanozolol$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$femaleStack$es femaleStack = _Translations$cyclePlanner$flags$femaleStack$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$femaleLongDuration$es femaleLongDuration = _Translations$cyclePlanner$flags$femaleLongDuration$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$noTestosteroneBase$es noTestosteroneBase = _Translations$cyclePlanner$flags$noTestosteroneBase$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$double19Nor$es double19Nor = _Translations$cyclePlanner$flags$double19Nor$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$scHighVolume$es scHighVolume = _Translations$cyclePlanner$flags$scHighVolume$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$scActive$es scActive = _Translations$cyclePlanner$flags$scActive$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$has19Nor$es has19Nor = _Translations$cyclePlanner$flags$has19Nor$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$stackedOrals$es stackedOrals = _Translations$cyclePlanner$flags$stackedOrals$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$prolongedOral$es prolongedOral = _Translations$cyclePlanner$flags$prolongedOral$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$aromHigh$es aromHigh = _Translations$cyclePlanner$flags$aromHigh$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$aromMedium$es aromMedium = _Translations$cyclePlanner$flags$aromMedium$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$e2Suppression$es e2Suppression = _Translations$cyclePlanner$flags$e2Suppression$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$hptSuppressionFemale$es hptSuppressionFemale = _Translations$cyclePlanner$flags$hptSuppressionFemale$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$hptSuppressionMale$es hptSuppressionMale = _Translations$cyclePlanner$flags$hptSuppressionMale$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$highWeeklyLoad$es highWeeklyLoad = _Translations$cyclePlanner$flags$highWeeklyLoad$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$ultraLongHalfLife$es ultraLongHalfLife = _Translations$cyclePlanner$flags$ultraLongHalfLife$es._(_root);
+	@override late final _Translations$cyclePlanner$flags$conservative$es conservative = _Translations$cyclePlanner$flags$conservative$es._(_root);
+}
+
+// Path: cyclePlanner.charts
+class _Translations$cyclePlanner$charts$es extends Translations$cyclePlanner$charts$pt {
+	_Translations$cyclePlanner$charts$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get exposureTitle => 'Gráfico de exposición relativa';
+	@override String get exposureHint => 'Toca el gráfico para ver los valores. Toca la leyenda para mostrar/ocultar curvas.';
+	@override String get weeks => 'Semanas';
+	@override String get exposureAxis => 'Exposición relativa (mg modelados)';
+	@override String get endOfCycle => 'Fin del ciclo';
+	@override String get tpcStart => 'Inicio TPC';
+	@override String zoom({required Object from, required Object to}) => 'Zoom (semanas ${from}–${to})';
+	@override String get resetZoom => 'Restablecer zoom';
+	@override String get totalStacked => 'Exposición total apilada';
+	@override String peakMg({required Object mg}) => 'pico ${mg} mg';
+	@override String get serumTitle => 'Estimación de testosterona total en análisis de sangre (ng/dL)';
+	@override String get serumAxis => 'Testosterona total estimada (ng/dL)';
+	@override String get serumNoBase => 'La estimación sérica solo se muestra cuando el ciclo incluye una base de testosterona.';
+	@override String get sensitivityTitle => 'Sensibilidad individual';
+	@override String get sensitivityHelp => 'Ajusta en pasos de 10% para calibrar la curva con tus análisis reales (−50% menos sensible … +50% más sensible).';
+	@override String sensitivityValue({required Object pct}) => '${pct}%';
+	@override String get lcms => 'Testosterona real (LC-MS/MS)';
+	@override String get immunoassay => 'Inmunoensayo / ECLIA (análisis común)';
+	@override String get noCrossReactivity => 'Sin reacción cruzada relevante en este protocolo';
+	@override String crossReactivity({required Object pct, required Object names}) => 'Reacción cruzada: +${pct}% de media (${names})';
+	@override String get peak => 'Pico';
+	@override String get stableAverage => 'Media estable';
+	@override String get trough => 'Valle';
+	@override String get physiologicalRange => 'Rango fisiológico (300–900 ng/dL)';
+	@override String get variability => 'Variabilidad individual (±20%)';
+	@override late final _Translations$cyclePlanner$charts$crossLevel$es crossLevel = _Translations$cyclePlanner$charts$crossLevel$es._(_root);
+}
+
+// Path: cyclePlanner.runs
+class _Translations$cyclePlanner$runs$es extends Translations$cyclePlanner$runs$pt {
+	_Translations$cyclePlanner$runs$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Resumen por compuesto';
+	@override String get weeklyDose => 'Dosis semanal';
+	@override String get totalDose => 'Total en el ciclo';
+	@override String get applications => 'Aplicaciones';
+	@override String get halfLife => 'Vida media efectiva';
+	@override String get period => 'Período';
+	@override String periodValue({required Object start, required Object end}) => 'Sem. ${start} a ${end}';
+}
+
+// Path: cyclePlanner.objectives.trt
+class _Translations$cyclePlanner$objectives$trt$es extends Translations$cyclePlanner$objectives$trt$pt {
+	_Translations$cyclePlanner$objectives$trt$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'TRT / Reposición';
+	@override String get desc => 'Estabilidad hormonal continua';
+}
+
+// Path: cyclePlanner.objectives.bulking
+class _Translations$cyclePlanner$objectives$bulking$es extends Translations$cyclePlanner$objectives$bulking$pt {
+	_Translations$cyclePlanner$objectives$bulking$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Bulking / Volumen';
+	@override String get desc => 'Hipertrofia y ganancia de masa';
+}
+
+// Path: cyclePlanner.objectives.cutting
+class _Translations$cyclePlanner$objectives$cutting$es extends Translations$cyclePlanner$objectives$cutting$pt {
+	_Translations$cyclePlanner$objectives$cutting$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Cutting / Definición';
+	@override String get desc => 'Preservación magra y definición';
+}
+
+// Path: cyclePlanner.objectives.cruising
+class _Translations$cyclePlanner$objectives$cruising$es extends Translations$cyclePlanner$objectives$cruising$pt {
+	_Translations$cyclePlanner$objectives$cruising$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get label => 'Cruising / Puente';
+	@override String get desc => 'Mantenimiento y recuperación de análisis';
+}
+
+// Path: cyclePlanner.risk.levels
+class _Translations$cyclePlanner$risk$levels$es extends Translations$cyclePlanner$risk$levels$pt {
+	_Translations$cyclePlanner$risk$levels$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get low => 'Bajo';
+	@override String get moderate => 'Moderado';
+	@override String get high => 'Alto';
+	@override String get veryHigh => 'Muy alto';
+}
+
+// Path: cyclePlanner.risk.severity
+class _Translations$cyclePlanner$risk$severity$es extends Translations$cyclePlanner$risk$severity$pt {
+	_Translations$cyclePlanner$risk$severity$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get critical => 'Crítico';
+	@override String get high => 'Alto';
+	@override String get medium => 'Atención';
+	@override String get low => 'Info';
+}
+
+// Path: cyclePlanner.risk.bars
+class _Translations$cyclePlanner$risk$bars$es extends Translations$cyclePlanner$risk$bars$pt {
+	_Translations$cyclePlanner$risk$bars$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String suppression({required Object value}) => 'Supresión HPT (índice ${value})';
+	@override String liver({required Object value}) => 'Sobrecarga hepática (${value})';
+	@override String aromatization({required Object label}) => 'Aromatización (${label})';
+	@override String get complexityOne => 'Complejidad (1 compuesto)';
+	@override String complexityMany({required Object count}) => 'Complejidad (${count} compuestos)';
+	@override String fertility({required Object label}) => 'Fertilidad (${label})';
+}
+
+// Path: cyclePlanner.risk.arom
+class _Translations$cyclePlanner$risk$arom$es extends Translations$cyclePlanner$risk$arom$pt {
+	_Translations$cyclePlanner$risk$arom$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get none => 'Nula (no aromatiza)';
+	@override String get lowE2 => 'Riesgo de E2 bajo (antiestrogénico)';
+	@override String get veryLow => 'Muy baja (modulada por DHT)';
+	@override String get mild => 'Leve';
+	@override String get moderate => 'Moderada / intermedia';
+	@override String get high => 'Alta';
+	@override String get veryHigh => 'Muy alta';
+}
+
+// Path: cyclePlanner.risk.fertility
+class _Translations$cyclePlanner$risk$fertility$es extends Translations$cyclePlanner$risk$fertility$pt {
+	_Translations$cyclePlanner$risk$fertility$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get none => 'Sin impacto gonadal';
+	@override String severe({required Object count}) => 'Severo — ${count} compuestos 19-Nor';
+	@override String high19Nor({required Object name}) => 'Alto — 19-Nor presente (${name})';
+	@override String get modHighMale => 'Moderado-alto (supresión de LH/FSH y espermatogénesis)';
+	@override String get modHighFemale => 'Moderado-alto (supresión HPO / ovulación)';
+	@override String get modMale => 'Moderado (caída de LH/FSH — vigilar el eje)';
+	@override String get modFemale => 'Moderado (alteración del ciclo menstrual)';
+	@override String get mild => 'Leve a moderado (supresión parcial)';
+}
+
+// Path: cyclePlanner.flags.femaleContraindicated
+class _Translations$cyclePlanner$flags$femaleContraindicated$es extends Translations$cyclePlanner$flags$femaleContraindicated$pt {
+	_Translations$cyclePlanner$flags$femaleContraindicated$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object names}) => 'Sustancia contraindicada para mujeres (${names})';
+	@override String get desc => 'Según la documentación clínica (Guía Femenina), la testosterona inyectable, la trembolona, Dianabol, Hemogenin y Superdrol causan virilización severa y potencialmente irreversible (engrosamiento de la voz, clitoromegalia, vello facial). Evitar por completo.';
+}
+
+// Path: cyclePlanner.flags.femaleStanozolol
+class _Translations$cyclePlanner$flags$femaleStanozolol$es extends Translations$cyclePlanner$flags$femaleStanozolol$pt {
+	_Translations$cyclePlanner$flags$femaleStanozolol$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Estanozolol en mujeres — alto riesgo de virilización';
+	@override String get desc => 'El estanozolol presenta una alta tasa de virilización acumulativa, agresividad lipídica y sequedad articular. Se desaconseja firmemente en mujeres.';
+}
+
+// Path: cyclePlanner.flags.femaleStack
+class _Translations$cyclePlanner$flags$femaleStack$es extends Translations$cyclePlanner$flags$femaleStack$pt {
+	_Translations$cyclePlanner$flags$femaleStack$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object count}) => 'Apilamiento de ${count} sustancias en protocolo femenino';
+	@override String get desc => 'Regla de seguridad femenina: nunca mezcles EAA. Usa solo 1 sustancia a la vez, en dosis bajas y ciclos cortos (6–8 semanas), para identificar signos tempranos de virilización.';
+}
+
+// Path: cyclePlanner.flags.femaleLongDuration
+class _Translations$cyclePlanner$flags$femaleLongDuration$es extends Translations$cyclePlanner$flags$femaleLongDuration$pt {
+	_Translations$cyclePlanner$flags$femaleLongDuration$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object weeks}) => 'Duración prolongada para mujeres (${weeks} semanas)';
+	@override String get desc => 'Los ciclos femeninos suelen limitarse a 6–8 semanas (máx. 10 en intermedias) para reducir la virilización acumulativa y facilitar el retorno del eje HPO y de la menstruación.';
+}
+
+// Path: cyclePlanner.flags.noTestosteroneBase
+class _Translations$cyclePlanner$flags$noTestosteroneBase$es extends Translations$cyclePlanner$flags$noTestosteroneBase$pt {
+	_Translations$cyclePlanner$flags$noTestosteroneBase$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ausencia de base de testosterona';
+	@override String get desc => 'El protocolo masculino incluye compuestos supresores sin una base de testosterona. Esto suele hundir el estradiol (E2) y la DHT, causando baja libido, fatiga y sequedad articular.';
+}
+
+// Path: cyclePlanner.flags.double19Nor
+class _Translations$cyclePlanner$flags$double19Nor$es extends Translations$cyclePlanner$flags$double19Nor$pt {
+	_Translations$cyclePlanner$flags$double19Nor$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Combinación de dos 19-Nor (trembolona + nandrolona)';
+	@override String get desc => 'Mezclar trembolona con Deca/NPP amplifica fuertemente la elevación de prolactina, la actividad progestágena, la supresión severa del eje y los efectos secundarios psicológicos/sexuales.';
+}
+
+// Path: cyclePlanner.flags.scHighVolume
+class _Translations$cyclePlanner$flags$scHighVolume$es extends Translations$cyclePlanner$flags$scHighVolume$pt {
+	_Translations$cyclePlanner$flags$scHighVolume$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aplicación subcutánea (SC) con volumen elevado — atención a nódulos';
+	@override String get desc => 'La vía SC ralentiza la absorción y reduce picos/valles, pero volúmenes oleosos altos (>0,5–1 mL por punto) en el subcutáneo aumentan el riesgo de granulomas/nódulos oleosos. Considera fraccionar en microdosis o aplicar IM (90°) para volúmenes mayores.';
+}
+
+// Path: cyclePlanner.flags.scActive
+class _Translations$cyclePlanner$flags$scActive$es extends Translations$cyclePlanner$flags$scActive$pt {
+	_Translations$cyclePlanner$flags$scActive$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aplicación subcutánea (SC) activa — liberación más lenta y estable';
+	@override String get desc => 'La vía SC prolonga la vida media aparente (~+22%), suaviza las oscilaciones pico-valle y reduce los picos agudos de aromatización. Ideal para microdosis de hasta 0,5 mL por punto.';
+}
+
+// Path: cyclePlanner.flags.has19Nor
+class _Translations$cyclePlanner$flags$has19Nor$es extends Translations$cyclePlanner$flags$has19Nor$pt {
+	_Translations$cyclePlanner$flags$has19Nor$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Presencia de compuesto 19-Nor (prolactina y fertilidad)';
+	@override String desc({required Object names}) => 'Has incluido ${names}. Los metabolitos 19-Nor causan supresión prolongada del eje HPT/fertilidad y pueden elevar la prolactina — vigila los análisis y considera HCG/seguimiento médico si planeas TPC.';
+}
+
+// Path: cyclePlanner.flags.stackedOrals
+class _Translations$cyclePlanner$flags$stackedOrals$es extends Translations$cyclePlanner$flags$stackedOrals$pt {
+	_Translations$cyclePlanner$flags$stackedOrals$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Apilamiento simultáneo de orales 17-aa';
+	@override String desc({required Object count}) => 'Se detectaron ${count} compuestos hepatotóxicos (17-aa) usados al mismo tiempo. Esto multiplica el estrés hepático (TGO/TGP/GGT) y empeora el colesterol (HDL/LDL).';
+}
+
+// Path: cyclePlanner.flags.prolongedOral
+class _Translations$cyclePlanner$flags$prolongedOral$es extends Translations$cyclePlanner$flags$prolongedOral$pt {
+	_Translations$cyclePlanner$flags$prolongedOral$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object weeks}) => 'Uso prolongado de hepatotóxico (${weeks} semanas)';
+	@override String get desc => 'Los compuestos 17-alfa-alquilados suelen limitarse a 4–6 semanas para reducir el riesgo de colestasis y elevación marcada de enzimas hepáticas.';
+}
+
+// Path: cyclePlanner.flags.aromHigh
+class _Translations$cyclePlanner$flags$aromHigh$es extends Translations$cyclePlanner$flags$aromHigh$pt {
+	_Translations$cyclePlanner$flags$aromHigh$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object label}) => 'Aromatización ${label} (riesgo estrogénico elevado)';
+	@override String get desc => 'La combinación de dosis aromatizantes eleva fuertemente la probabilidad de estradiol (E2) alto, retención de líquidos, hipertensión y sensibilidad mamaria/ginecomastia. Controla el E2 en laboratorio antes de considerar un ajuste de dosis o un IA.';
+}
+
+// Path: cyclePlanner.flags.aromMedium
+class _Translations$cyclePlanner$flags$aromMedium$es extends Translations$cyclePlanner$flags$aromMedium$pt {
+	_Translations$cyclePlanner$flags$aromMedium$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object label}) => 'Aromatización ${label} — vigilar el estradiol (E2)';
+	@override String desc({required Object dose}) => 'En este rango de dosis (${dose} mg/sem) ocurre una conversión relevante a estradiol (E2).';
+	@override String get hint => 'Las aplicaciones IM 1x/semana generan picos mayores que aumentan la aromatización — fraccionar en 2x/sem o usar la vía SC ayuda a estabilizar el E2.';
+	@override String get descEnd => 'Sigue el E2 en los análisis (relación T/E2 saludable entre 10:1 y 20:1) y los signos clínicos.';
+}
+
+// Path: cyclePlanner.flags.e2Suppression
+class _Translations$cyclePlanner$flags$e2Suppression$es extends Translations$cyclePlanner$flags$e2Suppression$pt {
+	_Translations$cyclePlanner$flags$e2Suppression$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Posible supresión excesiva de estradiol (E2)';
+	@override String get desc => 'La proporción de derivados de DHT con efecto antiestrogénico (p. ej., Primobolan/Masteron) frente a la testosterona puede reducir demasiado el E2, causando dolor articular y baja libido.';
+}
+
+// Path: cyclePlanner.flags.hptSuppressionFemale
+class _Translations$cyclePlanner$flags$hptSuppressionFemale$es extends Translations$cyclePlanner$flags$hptSuppressionFemale$pt {
+	_Translations$cyclePlanner$flags$hptSuppressionFemale$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supresión del eje HPO e impacto en el ciclo menstrual';
+	@override String get desc => 'El uso de andrógenos exógenos inhibe el eje HPO (LH/FSH/estradiol), pudiendo retrasar o detener la menstruación. Programa una pausa de 2–3 meses tras el ciclo y análisis hormonales.';
+}
+
+// Path: cyclePlanner.flags.hptSuppressionMale
+class _Translations$cyclePlanner$flags$hptSuppressionMale$es extends Translations$cyclePlanner$flags$hptSuppressionMale$pt {
+	_Translations$cyclePlanner$flags$hptSuppressionMale$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supresión del eje HPT e impacto en la fertilidad (espermatogénesis)';
+	@override String get desc => 'Incluso sin 19-Nors, la administración exógena de testosterona/EAA anula LH y FSH, reduciendo la producción intratesticular y el recuento espermático (60–90% de los casos a las 8–12 sem). Si deseas preservar la fertilidad, habla de la HCG con tu médico y planifica la TPC al finalizar.';
+}
+
+// Path: cyclePlanner.flags.highWeeklyLoad
+class _Translations$cyclePlanner$flags$highWeeklyLoad$es extends Translations$cyclePlanner$flags$highWeeklyLoad$pt {
+	_Translations$cyclePlanner$flags$highWeeklyLoad$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object dose, required Object perKg}) => 'Carga semanal elevada (${dose} mg/sem — ${perKg} mg/kg)';
+	@override String get desc => 'Dosis totales por encima de 10 mg/kg/semana aumentan de forma significativa el riesgo cardiovascular (hematocrito, hipertensión, dislipidemia y remodelado cardíaco).';
+}
+
+// Path: cyclePlanner.flags.ultraLongHalfLife
+class _Translations$cyclePlanner$flags$ultraLongHalfLife$es extends Translations$cyclePlanner$flags$ultraLongHalfLife$pt {
+	_Translations$cyclePlanner$flags$ultraLongHalfLife$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object name, required Object days}) => 'Éster de vida media ultralarga (${name}: ${days} días)';
+	@override String get desc => 'Los compuestos con vida media ≥ 12 días tardan varias semanas en alcanzar la estabilidad y en salir del organismo antes de iniciar una TPC efectiva.';
+}
+
+// Path: cyclePlanner.flags.conservative
+class _Translations$cyclePlanner$flags$conservative$es extends Translations$cyclePlanner$flags$conservative$pt {
+	_Translations$cyclePlanner$flags$conservative$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Perfil heurístico relativamente conservador';
+	@override String get desc => 'No se activó ninguna alerta crítica de apilamiento extremo. Aun así, los análisis de laboratorio periódicos y el control de la presión arterial son indispensables.';
+}
+
+// Path: cyclePlanner.charts.crossLevel
+class _Translations$cyclePlanner$charts$crossLevel$es extends Translations$cyclePlanner$charts$crossLevel$pt {
+	_Translations$cyclePlanner$charts$crossLevel$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get veryHigh => 'muy alta';
+	@override String get moderate => 'moderada';
+	@override String get mild => 'leve';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -1509,6 +2211,228 @@ extension on TranslationsEs {
 			'interferencias.creatina_msg' => ({required Object substancia}) => '${substancia} y alta masa muscular pueden elevar la Creatinina sin daño renal real. Evalúe junto con Cistatina C.',
 			'interferencias.metformina_titulo' => 'Atención a Vitamina B12 y Contraste',
 			'interferencias.metformina_msg' => ({required Object substancia}) => '${substancia} de uso continuo puede reducir la Vitamina B12 y requiere orientación médica para pausa antes de exámenes con contraste yodado (ej.: Angiotomografía).',
+			'cyclePlanner.title' => 'Planificar ciclo',
+			'cyclePlanner.subtitle' => 'Configura tu perfil, explora sugerencias y simula la curva farmacocinética con efecto pico-valle.',
+			'cyclePlanner.educationalNotice' => 'Simulación farmacocinética y guía clínica educativa. No sustituye la orientación médica ni los análisis de laboratorio.',
+			'cyclePlanner.profile.title' => 'Perfil',
+			'cyclePlanner.profile.sex' => 'Sexo biológico',
+			'cyclePlanner.profile.male' => 'Hombre',
+			'cyclePlanner.profile.female' => 'Mujer',
+			'cyclePlanner.profile.route' => 'Tipo de aplicación',
+			'cyclePlanner.profile.im' => 'Intramuscular (IM)',
+			'cyclePlanner.profile.sc' => 'Subcutánea (SC)',
+			'cyclePlanner.profile.weight' => 'Peso corporal (kg)',
+			'cyclePlanner.profile.startDate' => 'Fecha de inicio',
+			'cyclePlanner.routeInfo.im' => 'Modo intramuscular (IM — 90°): absorción muscular estándar con pico más rápido. Indicado para volúmenes medios/mayores (1–3 mL) en ventroglúteo, glúteo o vasto lateral (aguja 21–25G).',
+			'cyclePlanner.routeInfo.sc' => 'Modo subcutáneo (SC — 45°): liberación más lenta y prolongada (vida media aparente ~+22%), suavizando el efecto pico-valle. Indicado para microdosis de hasta 0,5 mL por punto (aguja 27–30G).',
+			'cyclePlanner.femaleGuideline.title' => 'Pautas de seguridad para protocolo femenino',
+			'cyclePlanner.femaleGuideline.body' => 'Use solo 1 sustancia por ciclo, en dosis bajas y ciclos cortos (6–8 semanas). NUNCA utilice testosterona inyectable, trembolona, Dianabol ni inhibidores de la aromatasa (anastrozol/letrozol). Las mujeres no hacen Cruise — haga una pausa de 2–3 meses tras el ciclo para el retorno del eje HPO y de la menstruación.',
+			'cyclePlanner.objectives.title' => 'Sugerencias de ciclos por objetivo',
+			'cyclePlanner.objectives.trt.label' => 'TRT / Reposición',
+			'cyclePlanner.objectives.trt.desc' => 'Estabilidad hormonal continua',
+			'cyclePlanner.objectives.bulking.label' => 'Bulking / Volumen',
+			'cyclePlanner.objectives.bulking.desc' => 'Hipertrofia y ganancia de masa',
+			'cyclePlanner.objectives.cutting.label' => 'Cutting / Definición',
+			'cyclePlanner.objectives.cutting.desc' => 'Preservación magra y definición',
+			'cyclePlanner.objectives.cruising.label' => 'Cruising / Puente',
+			'cyclePlanner.objectives.cruising.desc' => 'Mantenimiento y recuperación de análisis',
+			'cyclePlanner.objectives.noCruisingFemale' => 'Las mujeres NO hacen Cruising / Blast & Cruise por el riesgo de virilización acumulativa irreversible y supresión crónica del eje HPO.',
+			'cyclePlanner.objectives.noSuggestions' => 'No hay sugerencias disponibles para este objetivo.',
+			'cyclePlanner.objectives.apply' => 'Aplicar',
+			'cyclePlanner.compounds.title' => ({required Object count}) => 'Sustancias / compuestos del ciclo (${count})',
+			'cyclePlanner.compounds.itemTitle' => ({required Object index}) => 'Compuesto #${index}',
+			'cyclePlanner.compounds.substance' => 'Sustancia / éster',
+			'cyclePlanner.compounds.dose' => 'Dosis por aplicación (mg)',
+			'cyclePlanner.compounds.frequency' => 'Frecuencia',
+			'cyclePlanner.compounds.startWeek' => 'Semana inicio',
+			'cyclePlanner.compounds.endWeek' => 'Semana fin',
+			'cyclePlanner.compounds.frontload' => 'Aplicar frontload (duplicar la 1ª dosis para alcanzar el nivel estable más rápido)',
+			'cyclePlanner.compounds.remove' => 'Quitar',
+			'cyclePlanner.compounds.add' => 'Añadir otra sustancia al stack',
+			'cyclePlanner.compounds.halfLife' => ({required Object days}) => 't½ ${days} d',
+			'cyclePlanner.compounds.ratio' => ({required Object ratio}) => 'A:A ${ratio}',
+			'cyclePlanner.frequencies.ed' => 'Todos los días (ED)',
+			'cyclePlanner.frequencies.eod' => 'Día por medio (DSDN / EOD)',
+			'cyclePlanner.frequencies.e3d' => 'Cada 3 días (E3D)',
+			'cyclePlanner.frequencies.x3Week' => '3x por semana (Lun/Mié/Vie)',
+			'cyclePlanner.frequencies.x2Week' => '2x por semana (Lun/Jue — E3.5D)',
+			'cyclePlanner.frequencies.e4d' => 'Cada 4 días (E4D)',
+			'cyclePlanner.frequencies.e5d' => 'Cada 5 días (E5D)',
+			'cyclePlanner.frequencies.x1Week' => '1x por semana (E7D)',
+			'cyclePlanner.frequencies.e10d' => 'Cada 10 días (E10D)',
+			'cyclePlanner.frequencies.e14d' => 'Cada 14 días (E14D)',
+			'cyclePlanner.categories.testosterone' => 'Testosteronas (base)',
+			'cyclePlanner.categories.dht' => 'Derivados de DHT (inyectables)',
+			'cyclePlanner.categories.testosteroneDerivatives' => 'Derivados de testosterona',
+			'cyclePlanner.categories.nor19' => '19-Nors (nandrolona y trembolona)',
+			'cyclePlanner.categories.orals' => 'Orales (17-aa y DHT)',
+			'cyclePlanner.categories.peptides' => 'GH y péptidos',
+			'cyclePlanner.actions.simulate' => 'Calcular y simular ciclo',
+			'cyclePlanner.actions.clear' => 'Limpiar',
+			'cyclePlanner.actions.save' => 'Guardar',
+			'cyclePlanner.actions.savedPlans' => 'Planes guardados',
+			'cyclePlanner.actions.cancel' => 'Cancelar',
+			'cyclePlanner.actions.confirm' => 'Confirmar',
+			'cyclePlanner.actions.delete' => 'Eliminar',
+			'cyclePlanner.actions.retry' => 'Reintentar',
+			'cyclePlanner.dialogs.clearTitle' => '¿Limpiar planificación?',
+			'cyclePlanner.dialogs.clearMessage' => 'Se descartarán todos los compuestos y el resultado actual. Los planes ya guardados no se ven afectados.',
+			'cyclePlanner.dialogs.deleteTitle' => '¿Eliminar planificación?',
+			'cyclePlanner.dialogs.deleteMessage' => ({required Object name}) => 'El plan "${name}" se eliminará de forma permanente. Esta acción no se puede deshacer.',
+			'cyclePlanner.dialogs.saveTitle' => 'Guardar planificación',
+			'cyclePlanner.dialogs.planName' => 'Nombre del plan',
+			'cyclePlanner.plans.title' => 'Planes guardados',
+			'cyclePlanner.plans.empty' => 'Aún no has guardado ninguna planificación.',
+			'cyclePlanner.plans.untitled' => 'Plan sin nombre',
+			'cyclePlanner.plans.itemsCount' => ({required Object count}) => '${count} compuestos',
+			'cyclePlanner.plans.saved' => 'Planificación guardada.',
+			'cyclePlanner.plans.deleted' => 'Planificación eliminada.',
+			'cyclePlanner.plans.loaded' => 'Planificación cargada. Toca calcular para simular.',
+			'cyclePlanner.validation.requiredField' => 'Obligatorio',
+			'cyclePlanner.validation.positiveNumber' => 'Introduce un número mayor que cero',
+			'cyclePlanner.validation.integer' => 'Introduce un número entero (mín. 1)',
+			'cyclePlanner.validation.endBeforeStart' => 'La semana final debe ser ≥ inicial',
+			'cyclePlanner.validation.weightRange' => 'Peso entre 30 y 300 kg',
+			'cyclePlanner.validation.noValidItems' => 'Ningún compuesto válido para simular. Revisa dosis y semanas.',
+			'cyclePlanner.validation.fixErrors' => 'Corrige los campos resaltados antes de simular.',
+			'cyclePlanner.errors.generic' => 'Ocurrió un error inesperado.',
+			'cyclePlanner.errors.loadCatalog' => 'No se pudo cargar el catálogo de compuestos.',
+			'cyclePlanner.errors.notAuthenticated' => 'Inicia sesión para guardar o cargar planificaciones.',
+			'cyclePlanner.errors.saveFailed' => 'No se pudo guardar la planificación.',
+			'cyclePlanner.errors.loadFailed' => 'No se pudieron cargar las planificaciones.',
+			'cyclePlanner.errors.deleteFailed' => 'No se pudo eliminar la planificación.',
+			'cyclePlanner.emptyResult.title' => 'Listo para simular tu protocolo',
+			'cyclePlanner.emptyResult.body' => 'Selecciona sexo, vía de aplicación y peso, elige un ciclo sugerido o arma tu stack y toca "Calcular y simular ciclo" para generar la curva farmacocinética, la oscilación pico-valle y las alertas.',
+			'cyclePlanner.emptyResult.stale' => 'Los parámetros cambiaron desde el último cálculo. Toca calcular para actualizar.',
+			'cyclePlanner.summary.title' => 'Resumen del ciclo',
+			'cyclePlanner.summary.profileRoute' => 'Perfil / vía',
+			'cyclePlanner.summary.profileRouteValue' => ({required Object sex, required Object weight, required Object route}) => '${sex} (${weight} kg) — ${route}',
+			'cyclePlanner.summary.period' => 'Inicio / fin',
+			'cyclePlanner.summary.periodValue' => ({required Object start, required Object end}) => '${start} hasta ${end}',
+			'cyclePlanner.summary.peakWeeklyDose' => 'Dosis semanal total (pico)',
+			'cyclePlanner.summary.peakWeeklyDoseValue' => ({required Object mg, required Object perKg}) => '${mg} mg (${perKg} mg/kg)',
+			'cyclePlanner.summary.oscillation' => 'Oscilación pico-valle',
+			'cyclePlanner.summary.oscillationValue' => ({required Object pct}) => '± ${pct}%',
+			'cyclePlanner.summary.totalApplications' => 'Total de aplicaciones',
+			'cyclePlanner.summary.totalApplicationsValue' => ({required Object injections, required Object orals, required Object total}) => '${injections} inyecciones / ${orals} dosis orales (${total} en total)',
+			'cyclePlanner.summary.longestHalfLife' => 'Mayor vida media',
+			'cyclePlanner.summary.longestHalfLifeValue' => ({required Object name, required Object days}) => '${name} (${days} días)',
+			'cyclePlanner.summary.longestHalfLifeScValue' => ({required Object name, required Object days}) => '${name} (${days} días • SC extendida)',
+			'cyclePlanner.summary.tpcStart' => 'Inicio estimado de la TPC',
+			'cyclePlanner.summary.tpcNotApplicable' => 'No aplicable (sin supresión hormonal)',
+			'cyclePlanner.summary.postCycleHpo' => ({required Object date}) => 'Post-ciclo / retorno del eje HPO (~${date})',
+			'cyclePlanner.summary.indexes' => 'Índice de supresión / hígado oral',
+			'cyclePlanner.summary.indexesValue' => ({required Object suppression, required Object liver}) => 'HPT: ${suppression} | Estrés hepático: ${liver}',
+			'cyclePlanner.summary.peakExposure' => 'Pico de exposición modelada',
+			'cyclePlanner.summary.peakExposureValue' => ({required Object mg}) => '${mg} mg activos estimados',
+			'cyclePlanner.risk.title' => 'Nivel heurístico de riesgo y alertas',
+			'cyclePlanner.risk.scoreLabel' => ({required Object level, required Object score}) => '${level} — ${score}/100',
+			'cyclePlanner.risk.disclaimer' => 'Puntuación heurística de cribado educativo; los análisis de sangre (hemograma, perfil lipídico, enzimas hepáticas, E2, prolactina) y la presión arterial tienen mayor peso clínico.',
+			'cyclePlanner.risk.alertsTitle' => 'Alertas heurísticas',
+			'cyclePlanner.risk.levels.low' => 'Bajo',
+			'cyclePlanner.risk.levels.moderate' => 'Moderado',
+			'cyclePlanner.risk.levels.high' => 'Alto',
+			'cyclePlanner.risk.levels.veryHigh' => 'Muy alto',
+			'cyclePlanner.risk.severity.critical' => 'Crítico',
+			'cyclePlanner.risk.severity.high' => 'Alto',
+			'cyclePlanner.risk.severity.medium' => 'Atención',
+			'cyclePlanner.risk.severity.low' => 'Info',
+			'cyclePlanner.risk.bars.suppression' => ({required Object value}) => 'Supresión HPT (índice ${value})',
+			'cyclePlanner.risk.bars.liver' => ({required Object value}) => 'Sobrecarga hepática (${value})',
+			'cyclePlanner.risk.bars.aromatization' => ({required Object label}) => 'Aromatización (${label})',
+			'cyclePlanner.risk.bars.complexityOne' => 'Complejidad (1 compuesto)',
+			'cyclePlanner.risk.bars.complexityMany' => ({required Object count}) => 'Complejidad (${count} compuestos)',
+			'cyclePlanner.risk.bars.fertility' => ({required Object label}) => 'Fertilidad (${label})',
+			'cyclePlanner.risk.arom.none' => 'Nula (no aromatiza)',
+			'cyclePlanner.risk.arom.lowE2' => 'Riesgo de E2 bajo (antiestrogénico)',
+			'cyclePlanner.risk.arom.veryLow' => 'Muy baja (modulada por DHT)',
+			'cyclePlanner.risk.arom.mild' => 'Leve',
+			'cyclePlanner.risk.arom.moderate' => 'Moderada / intermedia',
+			'cyclePlanner.risk.arom.high' => 'Alta',
+			'cyclePlanner.risk.arom.veryHigh' => 'Muy alta',
+			'cyclePlanner.risk.fertility.none' => 'Sin impacto gonadal',
+			'cyclePlanner.risk.fertility.severe' => ({required Object count}) => 'Severo — ${count} compuestos 19-Nor',
+			'cyclePlanner.risk.fertility.high19Nor' => ({required Object name}) => 'Alto — 19-Nor presente (${name})',
+			'cyclePlanner.risk.fertility.modHighMale' => 'Moderado-alto (supresión de LH/FSH y espermatogénesis)',
+			'cyclePlanner.risk.fertility.modHighFemale' => 'Moderado-alto (supresión HPO / ovulación)',
+			'cyclePlanner.risk.fertility.modMale' => 'Moderado (caída de LH/FSH — vigilar el eje)',
+			'cyclePlanner.risk.fertility.modFemale' => 'Moderado (alteración del ciclo menstrual)',
+			'cyclePlanner.risk.fertility.mild' => 'Leve a moderado (supresión parcial)',
+			'cyclePlanner.flags.femaleContraindicated.title' => ({required Object names}) => 'Sustancia contraindicada para mujeres (${names})',
+			'cyclePlanner.flags.femaleContraindicated.desc' => 'Según la documentación clínica (Guía Femenina), la testosterona inyectable, la trembolona, Dianabol, Hemogenin y Superdrol causan virilización severa y potencialmente irreversible (engrosamiento de la voz, clitoromegalia, vello facial). Evitar por completo.',
+			'cyclePlanner.flags.femaleStanozolol.title' => 'Estanozolol en mujeres — alto riesgo de virilización',
+			'cyclePlanner.flags.femaleStanozolol.desc' => 'El estanozolol presenta una alta tasa de virilización acumulativa, agresividad lipídica y sequedad articular. Se desaconseja firmemente en mujeres.',
+			'cyclePlanner.flags.femaleStack.title' => ({required Object count}) => 'Apilamiento de ${count} sustancias en protocolo femenino',
+			'cyclePlanner.flags.femaleStack.desc' => 'Regla de seguridad femenina: nunca mezcles EAA. Usa solo 1 sustancia a la vez, en dosis bajas y ciclos cortos (6–8 semanas), para identificar signos tempranos de virilización.',
+			'cyclePlanner.flags.femaleLongDuration.title' => ({required Object weeks}) => 'Duración prolongada para mujeres (${weeks} semanas)',
+			'cyclePlanner.flags.femaleLongDuration.desc' => 'Los ciclos femeninos suelen limitarse a 6–8 semanas (máx. 10 en intermedias) para reducir la virilización acumulativa y facilitar el retorno del eje HPO y de la menstruación.',
+			'cyclePlanner.flags.noTestosteroneBase.title' => 'Ausencia de base de testosterona',
+			'cyclePlanner.flags.noTestosteroneBase.desc' => 'El protocolo masculino incluye compuestos supresores sin una base de testosterona. Esto suele hundir el estradiol (E2) y la DHT, causando baja libido, fatiga y sequedad articular.',
+			'cyclePlanner.flags.double19Nor.title' => 'Combinación de dos 19-Nor (trembolona + nandrolona)',
+			'cyclePlanner.flags.double19Nor.desc' => 'Mezclar trembolona con Deca/NPP amplifica fuertemente la elevación de prolactina, la actividad progestágena, la supresión severa del eje y los efectos secundarios psicológicos/sexuales.',
+			'cyclePlanner.flags.scHighVolume.title' => 'Aplicación subcutánea (SC) con volumen elevado — atención a nódulos',
+			'cyclePlanner.flags.scHighVolume.desc' => 'La vía SC ralentiza la absorción y reduce picos/valles, pero volúmenes oleosos altos (>0,5–1 mL por punto) en el subcutáneo aumentan el riesgo de granulomas/nódulos oleosos. Considera fraccionar en microdosis o aplicar IM (90°) para volúmenes mayores.',
+			'cyclePlanner.flags.scActive.title' => 'Aplicación subcutánea (SC) activa — liberación más lenta y estable',
+			'cyclePlanner.flags.scActive.desc' => 'La vía SC prolonga la vida media aparente (~+22%), suaviza las oscilaciones pico-valle y reduce los picos agudos de aromatización. Ideal para microdosis de hasta 0,5 mL por punto.',
+			'cyclePlanner.flags.has19Nor.title' => 'Presencia de compuesto 19-Nor (prolactina y fertilidad)',
+			'cyclePlanner.flags.has19Nor.desc' => ({required Object names}) => 'Has incluido ${names}. Los metabolitos 19-Nor causan supresión prolongada del eje HPT/fertilidad y pueden elevar la prolactina — vigila los análisis y considera HCG/seguimiento médico si planeas TPC.',
+			'cyclePlanner.flags.stackedOrals.title' => 'Apilamiento simultáneo de orales 17-aa',
+			'cyclePlanner.flags.stackedOrals.desc' => ({required Object count}) => 'Se detectaron ${count} compuestos hepatotóxicos (17-aa) usados al mismo tiempo. Esto multiplica el estrés hepático (TGO/TGP/GGT) y empeora el colesterol (HDL/LDL).',
+			'cyclePlanner.flags.prolongedOral.title' => ({required Object weeks}) => 'Uso prolongado de hepatotóxico (${weeks} semanas)',
+			'cyclePlanner.flags.prolongedOral.desc' => 'Los compuestos 17-alfa-alquilados suelen limitarse a 4–6 semanas para reducir el riesgo de colestasis y elevación marcada de enzimas hepáticas.',
+			'cyclePlanner.flags.aromHigh.title' => ({required Object label}) => 'Aromatización ${label} (riesgo estrogénico elevado)',
+			'cyclePlanner.flags.aromHigh.desc' => 'La combinación de dosis aromatizantes eleva fuertemente la probabilidad de estradiol (E2) alto, retención de líquidos, hipertensión y sensibilidad mamaria/ginecomastia. Controla el E2 en laboratorio antes de considerar un ajuste de dosis o un IA.',
+			'cyclePlanner.flags.aromMedium.title' => ({required Object label}) => 'Aromatización ${label} — vigilar el estradiol (E2)',
+			'cyclePlanner.flags.aromMedium.desc' => ({required Object dose}) => 'En este rango de dosis (${dose} mg/sem) ocurre una conversión relevante a estradiol (E2).',
+			'cyclePlanner.flags.aromMedium.hint' => 'Las aplicaciones IM 1x/semana generan picos mayores que aumentan la aromatización — fraccionar en 2x/sem o usar la vía SC ayuda a estabilizar el E2.',
+			'cyclePlanner.flags.aromMedium.descEnd' => 'Sigue el E2 en los análisis (relación T/E2 saludable entre 10:1 y 20:1) y los signos clínicos.',
+			'cyclePlanner.flags.e2Suppression.title' => 'Posible supresión excesiva de estradiol (E2)',
+			'cyclePlanner.flags.e2Suppression.desc' => 'La proporción de derivados de DHT con efecto antiestrogénico (p. ej., Primobolan/Masteron) frente a la testosterona puede reducir demasiado el E2, causando dolor articular y baja libido.',
+			'cyclePlanner.flags.hptSuppressionFemale.title' => 'Supresión del eje HPO e impacto en el ciclo menstrual',
+			'cyclePlanner.flags.hptSuppressionFemale.desc' => 'El uso de andrógenos exógenos inhibe el eje HPO (LH/FSH/estradiol), pudiendo retrasar o detener la menstruación. Programa una pausa de 2–3 meses tras el ciclo y análisis hormonales.',
+			'cyclePlanner.flags.hptSuppressionMale.title' => 'Supresión del eje HPT e impacto en la fertilidad (espermatogénesis)',
+			'cyclePlanner.flags.hptSuppressionMale.desc' => 'Incluso sin 19-Nors, la administración exógena de testosterona/EAA anula LH y FSH, reduciendo la producción intratesticular y el recuento espermático (60–90% de los casos a las 8–12 sem). Si deseas preservar la fertilidad, habla de la HCG con tu médico y planifica la TPC al finalizar.',
+			'cyclePlanner.flags.highWeeklyLoad.title' => ({required Object dose, required Object perKg}) => 'Carga semanal elevada (${dose} mg/sem — ${perKg} mg/kg)',
+			'cyclePlanner.flags.highWeeklyLoad.desc' => 'Dosis totales por encima de 10 mg/kg/semana aumentan de forma significativa el riesgo cardiovascular (hematocrito, hipertensión, dislipidemia y remodelado cardíaco).',
+			'cyclePlanner.flags.ultraLongHalfLife.title' => ({required Object name, required Object days}) => 'Éster de vida media ultralarga (${name}: ${days} días)',
+			'cyclePlanner.flags.ultraLongHalfLife.desc' => 'Los compuestos con vida media ≥ 12 días tardan varias semanas en alcanzar la estabilidad y en salir del organismo antes de iniciar una TPC efectiva.',
+			'cyclePlanner.flags.conservative.title' => 'Perfil heurístico relativamente conservador',
+			'cyclePlanner.flags.conservative.desc' => 'No se activó ninguna alerta crítica de apilamiento extremo. Aun así, los análisis de laboratorio periódicos y el control de la presión arterial son indispensables.',
+			'cyclePlanner.charts.exposureTitle' => 'Gráfico de exposición relativa',
+			'cyclePlanner.charts.exposureHint' => 'Toca el gráfico para ver los valores. Toca la leyenda para mostrar/ocultar curvas.',
+			'cyclePlanner.charts.weeks' => 'Semanas',
+			'cyclePlanner.charts.exposureAxis' => 'Exposición relativa (mg modelados)',
+			'cyclePlanner.charts.endOfCycle' => 'Fin del ciclo',
+			'cyclePlanner.charts.tpcStart' => 'Inicio TPC',
+			'cyclePlanner.charts.zoom' => ({required Object from, required Object to}) => 'Zoom (semanas ${from}–${to})',
+			'cyclePlanner.charts.resetZoom' => 'Restablecer zoom',
+			'cyclePlanner.charts.totalStacked' => 'Exposición total apilada',
+			'cyclePlanner.charts.peakMg' => ({required Object mg}) => 'pico ${mg} mg',
+			'cyclePlanner.charts.serumTitle' => 'Estimación de testosterona total en análisis de sangre (ng/dL)',
+			'cyclePlanner.charts.serumAxis' => 'Testosterona total estimada (ng/dL)',
+			'cyclePlanner.charts.serumNoBase' => 'La estimación sérica solo se muestra cuando el ciclo incluye una base de testosterona.',
+			'cyclePlanner.charts.sensitivityTitle' => 'Sensibilidad individual',
+			'cyclePlanner.charts.sensitivityHelp' => 'Ajusta en pasos de 10% para calibrar la curva con tus análisis reales (−50% menos sensible … +50% más sensible).',
+			'cyclePlanner.charts.sensitivityValue' => ({required Object pct}) => '${pct}%',
+			'cyclePlanner.charts.lcms' => 'Testosterona real (LC-MS/MS)',
+			'cyclePlanner.charts.immunoassay' => 'Inmunoensayo / ECLIA (análisis común)',
+			'cyclePlanner.charts.noCrossReactivity' => 'Sin reacción cruzada relevante en este protocolo',
+			'cyclePlanner.charts.crossReactivity' => ({required Object pct, required Object names}) => 'Reacción cruzada: +${pct}% de media (${names})',
+			'cyclePlanner.charts.peak' => 'Pico',
+			'cyclePlanner.charts.stableAverage' => 'Media estable',
+			'cyclePlanner.charts.trough' => 'Valle',
+			'cyclePlanner.charts.physiologicalRange' => 'Rango fisiológico (300–900 ng/dL)',
+			'cyclePlanner.charts.variability' => 'Variabilidad individual (±20%)',
+			'cyclePlanner.charts.crossLevel.veryHigh' => 'muy alta',
+			'cyclePlanner.charts.crossLevel.moderate' => 'moderada',
+			'cyclePlanner.charts.crossLevel.mild' => 'leve',
+			'cyclePlanner.runs.title' => 'Resumen por compuesto',
+			'cyclePlanner.runs.weeklyDose' => 'Dosis semanal',
+			'cyclePlanner.runs.totalDose' => 'Total en el ciclo',
+			'cyclePlanner.runs.applications' => 'Aplicaciones',
+			'cyclePlanner.runs.halfLife' => 'Vida media efectiva',
+			'cyclePlanner.runs.period' => 'Período',
+			'cyclePlanner.runs.periodValue' => ({required Object start, required Object end}) => 'Sem. ${start} a ${end}',
 			_ => null,
 		};
 	}

@@ -27,6 +27,7 @@ import 'utils/lab_exams_engine.dart';
 import 'utils/evolucao_clinica_ecra.dart';
 import 'utils/pressao_arterial_ecra.dart';
 import 'features/peptidedb/screens/peptidedb_base_ecra.dart';
+import 'features/cycle_planner/screens/cycle_planner_screen.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -775,7 +776,7 @@ class _DashboardEcraState extends State<DashboardEcra> {
             style: const TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 15,
-              color: AppColors.primary,
+              color: Color.fromRGBO(122, 162, 247, 1),
               fontFeatures: [FontFeature.tabularFigures()],
             ),
           ),
@@ -3189,6 +3190,56 @@ class _SetupEcraState extends State<SetupEcra> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => const SimuladorCiclosEcra(),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Card(
+                color: AppColors.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  side: BorderSide(
+                    color: AppColors.primary.withValues(alpha: 0.45),
+                    width: 1,
+                  ),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  leading: CircleAvatar(
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.14),
+                    child: const Icon(
+                      Icons.event_note_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  title: Text(
+                    t.cyclePlanner.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  subtitle: Text(
+                    t.cyclePlanner.subtitle,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 22,
+                    color: AppColors.primary,
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const CyclePlannerScreen(),
                       ),
                     );
                   },
