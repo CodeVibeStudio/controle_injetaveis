@@ -14,7 +14,7 @@ class CyclePlannerController extends ChangeNotifier {
     required this.catalog,
     CyclePlanRepository? repository,
   }) : _repository = repository {
-    _items = <CycleItem>[_newItem()];
+    _items = <CycleItem>[];
   }
 
   final Catalog catalog;
@@ -61,7 +61,8 @@ class CyclePlannerController extends ChangeNotifier {
   }
 
   CycleItem _newItem({String? compoundId}) {
-    final id = compoundId ??
+    final id =
+        compoundId ??
         (catalog.hasCompound('test-cipionato')
             ? 'test-cipionato'
             : catalog.compounds.first.id);
@@ -151,14 +152,16 @@ class CyclePlannerController extends ChangeNotifier {
   void applySuggestion(SuggestedCycle suggestion) {
     _route = InjectionRoute.fromCode(suggestion.suggestedRoute);
     _items = suggestion.items
-        .map((s) => CycleItem(
-              compoundId: s.compoundId,
-              doseMg: s.doseMg,
-              frequencyId: s.frequencyId,
-              startWeek: s.startWeek,
-              endWeek: s.endWeek,
-              frontload: s.frontload,
-            ))
+        .map(
+          (s) => CycleItem(
+            compoundId: s.compoundId,
+            doseMg: s.doseMg,
+            frequencyId: s.frequencyId,
+            startWeek: s.startWeek,
+            endWeek: s.endWeek,
+            frontload: s.frontload,
+          ),
+        )
         .toList();
     _result = null;
     _stale = false;
@@ -212,9 +215,7 @@ class CyclePlannerController extends ChangeNotifier {
     _result = computed;
     _stale = false;
     notifyListeners();
-    return computed == null
-        ? SimulateOutcome.noValidItems
-        : SimulateOutcome.ok;
+    return computed == null ? SimulateOutcome.noValidItems : SimulateOutcome.ok;
   }
 
   /// Volta ao estado inicial (a UI pede confirmação antes).
@@ -243,7 +244,9 @@ class CyclePlannerController extends ChangeNotifier {
     _weightRevision++;
     _startDate = plan.startDate;
     _sensitivityPct = plan.sensitivityPct;
-    _items = plan.items.isEmpty ? <CycleItem>[_newItem()] : List<CycleItem>.of(plan.items);
+    _items = plan.items.isEmpty
+        ? <CycleItem>[_newItem()]
+        : List<CycleItem>.of(plan.items);
     _result = null;
     _stale = false;
     notifyListeners();
