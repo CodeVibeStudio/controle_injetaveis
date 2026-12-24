@@ -22,7 +22,6 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'utils/calculadora_reconstituicao_ecra.dart';
-import 'utils/simulador_ciclos_ecra.dart';
 import 'utils/lab_exams_engine.dart';
 import 'utils/evolucao_clinica_ecra.dart';
 import 'utils/pressao_arterial_ecra.dart';
@@ -3134,67 +3133,6 @@ class _SetupEcraState extends State<SetupEcra> {
               const Divider(thickness: 2),
               const SizedBox(height: 24),
 
-              Card(
-                color: AppColors.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  side: BorderSide(
-                    color: const Color(0xFF06B6D4).withValues(alpha: 0.45),
-                    width: 1,
-                  ),
-                ),
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  leading: CircleAvatar(
-                    backgroundColor: const Color(0xFF06B6D4)
-                        .withValues(alpha: 0.14),
-                    child: const Icon(
-                      Icons.auto_graph_rounded,
-                      color: Color(0xFF22D3EE),
-                    ),
-                  ),
-                  title: Text(
-                    t.setup.simulador_titulo,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  subtitle: Text(
-                    t.setup.simulador_subtitulo,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                    size: 22,
-                    color: Color(0xFF22D3EE),
-                  ),
-                  onTap: () async {
-                    if (!SubscriptionService.instance.isPro) {
-                      await showSoftPaywallModal(
-                        context,
-                        title: t.pro.features.simulator,
-                        description: t.pro.subtitle,
-                        icon: Icons.auto_graph_rounded,
-                      );
-                      return;
-                    }
-                    if (!context.mounted) return;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SimuladorCiclosEcra(),
-                      ),
-                    );
-                  },
-                ),
-              ),
               Card(
                 color: AppColors.surface,
                 shape: RoundedRectangleBorder(

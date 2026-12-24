@@ -55,32 +55,48 @@ class _ExposureChartState extends State<ExposureChart> {
     final totalColor = scheme.primary;
 
     final bars = <LineChartBarData>[];
+    final barLabels = <String>[];
     for (final s in chart.series) {
       if (_hidden.contains(s.id) || chart.series.length < 2) continue;
-      bars.add(LineChartBarData(
-        spots: buildSpots(chart.timesDays, s.values, _range.start, _range.end),
-        color: CycleFormat.hex(s.colorHex),
-        barWidth: 1.6,
-        isCurved: false,
-        dotData: const FlDotData(show: false),
-      ));
+      barLabels.add(s.label);
+      bars.add(
+        LineChartBarData(
+          spots: buildSpots(
+            chart.timesDays,
+            s.values,
+            _range.start,
+            _range.end,
+          ),
+          color: CycleFormat.hex(s.colorHex),
+          barWidth: 1.8,
+          isCurved: false,
+          dotData: const FlDotData(show: false),
+        ),
+      );
     }
     if (!_hidden.contains(_totalId)) {
-      bars.add(LineChartBarData(
-        spots: buildSpots(
-            chart.timesDays, chart.totalExposure, _range.start, _range.end),
-        color: totalColor,
-        barWidth: 2.2,
-        isCurved: false,
-        dotData: const FlDotData(show: false),
-        belowBarData: BarAreaData(
-          show: true,
-          color: totalColor.withValues(alpha: 0.12),
+      barLabels.add(tr.totalStacked);
+      bars.add(
+        LineChartBarData(
+          spots: buildSpots(
+            chart.timesDays,
+            chart.totalExposure,
+            _range.start,
+            _range.end,
+          ),
+          color: totalColor,
+          barWidth: 2.4,
+          isCurved: false,
+          dotData: const FlDotData(show: false),
+          belowBarData: BarAreaData(
+            show: true,
+            color: totalColor.withValues(alpha: 0.12),
+          ),
         ),
-      ));
+      );
     }
 
-    final maxY = chart.peakTotalMg * 1.15;
+    final maxY = chart.peakTotalMg <= 0 ? 100.0 : chart.peakTotalMg * 1.15;
     final yInterval = niceInterval(maxY);
     final span = _range.end - _range.start;
     final xInterval = span > 24 ? 4.0 : (span > 12 ? 2.0 : 1.0);
@@ -106,8 +122,10 @@ class _ExposureChartState extends State<ExposureChart> {
           children: <Widget>[
             Text(tr.exposureTitle, style: text.titleMedium),
             const SizedBox(height: 4),
-            Text(tr.exposureHint,
-                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            Text(
+              tr.exposureHint,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
@@ -142,10 +160,48 @@ class _ExposureChartState extends State<ExposureChart> {
                   clipData: const FlClipData.all(),
                   borderData: FlBorderData(show: false),
                   gridData: buildGrid(context, yInterval: yInterval),
-                  titlesData: buildTitles(context,
-                      xInterval: xInterval, yInterval: yInterval),
+                  titlesData: buildTitles(
+                    context,
+                    xInterval: xInterval,
+                    yInterval: yInterval,
+                  ),
                   lineBarsData: bars,
                   extraLinesData: ExtraLinesData(verticalLines: markers),
+                  lineTouchData: LineTouchData(
+                    touchTooltipData: LineTouchTooltipData(
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      getTooltipItems: (spots) {
+                        final lang = LocaleSettings.currentLocale.languageCode;
+                        final wk = lang == 'en' ? 'Wk' : 'Sem.';
+                        return <LineTooltipItem>[
+                          for (var i = 0; i < spots.length; i++)
+                            LineTooltipItem(
+                              i == 0
+                                  ? '$wk ${CycleFormat.number(spots[i].x, decimals: 1)} (${(spots[i].x * 7).round()} d)\n'
+                                  : '',
+                              const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 11.5,
+                              ),
+                              textAlign: TextAlign.left,
+                              children: <TextSpan>[
+                                TextSpan(
+                                  text:
+                                      '${spots[i].barIndex < barLabels.length ? barLabels[spots[i].barIndex] : tr.totalStacked}: ${CycleFormat.number(spots[i].y, decimals: 1)} mg',
+                                  style: TextStyle(
+                                    color: spots[i].bar.color ?? Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 11.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ];
+                      },
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -155,10 +211,7 @@ class _ExposureChartState extends State<ExposureChart> {
               children: <Widget>[
                 Expanded(
                   child: Text(
-                    tr.zoom(
-                      from: _range.start.round(),
-                      to: _range.end.round(),
-                    ),
+                    tr.zoom(from: _range.start.round(), to: _range.end.round()),
                     style: text.labelMedium,
                   ),
                 ),

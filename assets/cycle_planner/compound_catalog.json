@@ -31,11 +31,7 @@
       "label": "3x por semana (Seg/Qua/Sex)",
       "intervalDays": 2.3333333333333335,
       "perWeek": 3,
-      "weekDays": [
-        0,
-        2,
-        4
-      ]
+      "weekDays": [0, 2, 4]
     },
     {
       "id": "2x_week",
@@ -141,7 +137,7 @@
         "PSA Total/Livre"
       ],
       "clinicalProfile": {
-        "classe": "Base Hormonal (Família) Testosterona)",
+        "classe": "Base Hormonal (Família Testosterona)",
         "mecanismo": "Éster longo de liberação contínua (~70% hormônio ativo). Base clássica para TRT e ciclos de hipertrofia pela alta estabilidade sérica.",
         "beneficios": [
           "Base hormonal obrigatória em protocolos masculinos",
@@ -181,7 +177,7 @@
         "Aromatização para Estradiol (E2): retenção hídrica e risco de ginecomastia",
         "Elevação de hematócrito e pressão arterial",
         "Supressão do eixo HPT (LH/FSH)",
-        "Acne / oleosidade e hidratação da calvície androgenética em predispostos"
+        "Acne / oleosidade e aceleração da calvície androgenética em predispostos"
       ],
       "examesRecomendados": [
         "Testosterona Total e Livre",
@@ -240,7 +236,7 @@
       ],
       "clinicalProfile": {
         "classe": "Base Hormonal (Éster Curto)",
-        "mecanismo": "Éster curto (~83% hormônios ativos) de ação rápida e saída rápida do organismo, restrição do período de espera para TPC.",
+        "mecanismo": "Éster curto (~83% hormônio ativo) de ação rápida e saída rápida do organismo, reduzindo o período de espera para TPC.",
         "beneficios": [
           "Ação rápida e controle fino de colaterais",
           "Menor crash hormonal ao encerrar o ciclo",
@@ -252,7 +248,7 @@
         "virilizacao": "Extrema",
         "aromatizacao": "Moderada",
         "retencao": "Baixa a Moderada",
-        "combinacoesEvitar": "Aplicações requisitos podem gerar PIP (ou local); rotacione bem os locais."
+        "combinacoesEvitar": "Aplicações frequentes podem gerar PIP (dor local); rotacione bem os locais."
       }
     },
     {
@@ -297,7 +293,7 @@
       "liverFactor": 0,
       "aromatizationFactor": 1.05,
       "detectionEmpiricalDays": 90,
-      "detectionMetaboliteNote": "Éster Decanoato estende uma janela de detecção",
+      "detectionMetaboliteNote": "Éster Decanoato estende a janela de detecção",
       "anabolicAndrogenic": "100:100",
       "doseSugeridaMg": 250,
       "freqSugerida": "2x_week",
@@ -314,11 +310,11 @@
       ],
       "clinicalProfile": {
         "classe": "Base Hormonal (Blend 4 Ésteres)",
-        "mecanismo": "Mistura de Propionato, Fempropionato, Isocaproato e Decanoato (~70% ativo). Pico inicial rápido sustentado pelo éster Decanoato.",
+        "mecanismo": "Mistura de Propionato, Fenilpropionato, Isocaproato e Decanoato (~70% ativo). Pico inicial rápido sustentado pelo éster Decanoato.",
         "beneficios": [
           "Disponível em farmácia (alta confiabilidade de procedência)",
           "Ótima opção de 1º contato masculino",
-          "Boa opções em TRT e Bulking/Cutting"
+          "Boa opção em TRT e Bulking/Cutting"
         ],
         "doseHomem": "200–250 mg a cada 7–10d (iniciante) | 300–500 mg/sem (2x/sem)",
         "doseMulher": "PROIBIDA",
@@ -326,7 +322,7 @@
         "virilizacao": "Extrema",
         "aromatizacao": "Alta (devido à oscilação dos 4 ésteres)",
         "retencao": "Moderada",
-        "combinacoesEvitar": "Atenção à meia-vida do Decanoato ao TPC (aguardar 21–30+ dias)."
+        "combinacoesEvitar": "Atenção à meia-vida do Decanoato na TPC (aguardar 21–30+ dias)."
       }
     },
     {
@@ -345,7 +341,7 @@
       "liverFactor": 0,
       "aromatizationFactor": 0.85,
       "detectionEmpiricalDays": 180,
-      "detectionMetaboliteNote": "Liberação muito lento (éster ultralongo)",
+      "detectionMetaboliteNote": "Liberação muito lenta (éster ultralongo)",
       "anabolicAndrogenic": "100:100",
       "doseSugeridaMg": 250,
       "freqSugerida": "e14d",
@@ -365,9 +361,9 @@
         "mecanismo": "Éster de liberação ultralenta (~63% ativo), desenvolvido para reposição clínica espaçada (Nebido).",
         "beneficios": [
           "Baixíssima frequência de aplicação em TRT médica",
-          "Níveis muito úteis após saturação"
+          "Níveis muito estáveis após saturação"
         ],
-        "doseHomem": "Uso clínico TRT (1000 mg por cada). 10–14 sem ou fracionado)",
+        "doseHomem": "Uso clínico TRT (1000 mg a cada 10–14 sem ou fracionado)",
         "doseMulher": "PROIBIDA",
         "indicacaoMulher": "proibida",
         "virilizacao": "Extrema",
@@ -413,8 +409,8 @@
         "mecanismo": "Forte ligação ao receptor androgênico com ação antiestrogênica natural. Não aromatiza e promove oxidação lipídica.",
         "beneficios": [
           "Aspecto seco, densidade e vascularização (melhor com BF < 12%)",
-          "Ajuda a efeitos modulares estrogênicos sem zerar E2",
-          "Em doses baixas, citado como opção menos danos para mulheres"
+          "Ajuda a modular efeitos estrogênicos sem zerar E2",
+          "Em doses baixas, citado como opção menos danosa para mulheres"
         ],
         "doseHomem": "120–200 mg/sem (leve) | 300–500 mg/sem (interm./avanç.)",
         "doseMulher": "50–100 mg/sem (dose baixa) até 135 mg/sem (2–3x/sem)",
@@ -464,7 +460,7 @@
           "Estética seca e sinergia com Testosterona"
         ],
         "doseHomem": "200–400 mg/sem (2x/sem)",
-        "doseMulher": "Preferir Propionato (meia-vida curta interrupção facilita se houver virilização)",
+        "doseMulher": "Preferir Propionato (meia-vida curta facilita a interrupção se houver virilização)",
         "indicacaoMulher": "cautela",
         "virilizacao": "Moderada (éster longo)",
         "aromatizacao": "Zero (ação antiestrogênica)",
@@ -493,17 +489,13 @@
       "doseSugeridaMg": 200,
       "freqSugerida": "2x_week",
       "colaterais": [
-        "Pode causar alívio do Estradiol (E2) em altas proporções frente à Testosterona",
-        "Queda capilar leve a moderado em predispostos",
+        "Pode causar redução do Estradiol (E2) em altas proporções frente à Testosterona",
+        "Queda capilar leve a moderada em predispostos",
         "Alteração discreta de HDL em doses elevadas (>400mg/sem)"
       ],
-      "examesRecomendados": [
-        "Estradiol (E2)",
-        "Perfil Lipídico",
-        "Hemograma"
-      ],
+      "examesRecomendados": ["Estradiol (E2)", "Perfil Lipídico", "Hemograma"],
       "clinicalProfile": {
-        "classe": "Classe 1 — Derivado de DHT (DHB)",
+        "classe": "Classe 1 — Derivado de DHT",
         "mecanismo": "Anabólico de perfil limpo, não aromatiza, possui efeito antiestrogênico leve e baixo impacto no perfil lipídico.",
         "beneficios": [
           "Ganhos magros, limpos e consolidados sem retenção",
@@ -543,7 +535,7 @@
         "Hepatotoxicidade (mesmo injetável possui modificação 17-alfa-alquilada)",
         "Impacto severo no perfil lipídico (queda acentuada de HDL e aumento de LDL)",
         "Ressecamento articular e maior risco de lesões em tendões",
-        "Dor local / risco de abscesso estéril em suspensões úmidas"
+        "Dor local / risco de abscesso estéril em suspensões aquosas"
       ],
       "examesRecomendados": [
         "TGO (AST), TGP (ALT), GGT",
@@ -552,9 +544,9 @@
       ],
       "clinicalProfile": {
         "classe": "Classe 2 — Derivado de DHT (17-AA)",
-        "mecanismo": "Alta abrangência em vias não-genômicas, derruba SHBG significativa e confere dureza extrema, porém mantém toxicidade 17-AA.",
+        "mecanismo": "Alta afinidade em vias não-genômicas, derruba o SHBG significativamente e confere dureza extrema, porém mantém toxicidade 17-AA.",
         "beneficios": [
-          "Secura e marcantes musculares marcantes em pré-contest",
+          "Secura e densidade muscular marcantes em pré-contest",
           "Queda de SHBG eleva fração livre da Testosterona"
         ],
         "doseHomem": "150 mg/sem (3x/sem) até 50 mg EOD (máx. 6–8 sem)",
@@ -563,7 +555,7 @@
         "virilizacao": "Muito Alta",
         "aromatizacao": "Zero",
         "retencao": "Zero (ressecamento articular severo)",
-        "combinacoesEvitar": "NUNCA hidratação úmida com óleos na mesma seringa! Evitar com outros orais 17-AA."
+        "combinacoesEvitar": "NUNCA misturar base aquosa com óleos na mesma seringa! Evitar com outros orais 17-AA."
       }
     },
     {
@@ -587,7 +579,7 @@
       "doseSugeridaMg": 250,
       "freqSugerida": "2x_week",
       "colaterais": [
-        "Forte estímulo à eritropoiese: aumento do hematócrito e abundância genética",
+        "Forte estímulo à eritropoiese: aumento do hematócrito e viscosidade sanguínea",
         "Pode converter em estrona (E1) e estradiol (E2) em alguns usuários",
         "Aumento de ansiedade e elevação da pressão arterial",
         "Meia-vida muito longa (14 dias) — exige planejamento cuidadoso para TPC"
@@ -607,12 +599,12 @@
           "Ganhos sólidos e duradouros"
         ],
         "doseHomem": "300–500 mg/sem (12–16 semanas)",
-        "doseMulher": "100–150 mg/sem (apenas avançada — MV longa exigência cautela)",
+        "doseMulher": "100–150 mg/sem (apenas avançada — MV longa exige cautela)",
         "indicacaoMulher": "cautela",
         "virilizacao": "Baixa a Moderada (clearance lento)",
         "aromatizacao": "Baixa (~50% do Testo; pode converter em E1)",
         "retencao": "Mínima",
-        "combinacoesEvitar": "Monitorar hematócrito rigorosamente (>52% H / >48% M). Detectável até 1,5 ano sem doping."
+        "combinacoesEvitar": "Monitorar hematócrito rigorosamente (>52% H / >48% M). Detectável até 1,5 ano no doping."
       }
     },
     {
@@ -650,11 +642,11 @@
       ],
       "clinicalProfile": {
         "classe": "Classe 1 — 19-Nor (Progestina)",
-        "mecanismo": "Eleva síntese de colágeno, IGF-1 e retenção de tensão; converte em DHN (menos androgênico que DHT), mas eleva a prolactina.",
+        "mecanismo": "Eleva síntese de colágeno, IGF-1 e retenção de nitrogênio; converte em DHN (menos androgênico que DHT), mas eleva a prolactina.",
         "beneficios": [
           "Grande ganho de volume muscular e força",
           "Alívio e lubrificação articular em treinos pesados",
-          "Mínima alteração no perfil lipídico comparado a resultados de DHT"
+          "Mínima alteração no perfil lipídico comparado a derivados de DHT"
         ],
         "doseHomem": "200–400 mg/sem (sempre com Testosterona base)",
         "doseMulher": "50–100 mg/sem (risco moderado de virilização)",
@@ -701,7 +693,7 @@
         "mecanismo": "Mesma molécula da Deca com éster Fenilpropionato (meia-vida ~2,7d), permitindo controle mais rápido de prolactina e retenção.",
         "beneficios": [
           "Ganhos de volume com menos retenção que a Deca",
-          "Saída rápida do organismo caso ocorrem sintomas colaterais"
+          "Saída rápida do organismo caso ocorram sintomas colaterais"
         ],
         "doseHomem": "300–400 mg/sem (EOD ou 3x/sem)",
         "doseMulher": "Máx. 50 mg/sem (cautela com virilização)",
@@ -709,7 +701,7 @@
         "virilizacao": "Moderada",
         "aromatizacao": "Baixa + atividade progestogênica",
         "retencao": "Moderada",
-        "combinacoesEvitar": "Não combina com Trembolona. Sempre use com base de Testosterona em homens."
+        "combinacoesEvitar": "Não combinar com Trembolona. Sempre use com base de Testosterona em homens."
       }
     },
     {
@@ -728,7 +720,7 @@
       "liverFactor": 0.35,
       "aromatizationFactor": 0,
       "detectionEmpiricalDays": 150,
-      "detectionMetaboliteNote": "Metabólitos 19-Nem detectáveis por ~4-5 meses",
+      "detectionMetaboliteNote": "Metabólitos 19-Nor detectáveis por ~4-5 meses",
       "anabolicAndrogenic": "500:500",
       "doseSugeridaMg": 75,
       "freqSugerida": "eod",
@@ -736,7 +728,7 @@
         "Neurotoxicidade e efeitos psicológicos: insônia severa, ansiedade, irritabilidade, sudorese noturna (\"Trensomnia\")",
         "Forte impacto cardiovascular e renal: piora drástica do HDL/LDL, hipertensão e sobrecarga renal",
         "Elevação de Prolactina, queda de capacidade aeróbica (cardio) e \"Tosse da Trembo\" pós-aplicação",
-        "Supressão extrema do eixo HPT e fertilidade (19-Nor de altíssima camada)"
+        "Supressão extrema do eixo HPT e fertilidade (19-Nor de altíssima potência)"
       ],
       "examesRecomendados": [
         "Prolactina",
@@ -759,7 +751,7 @@
         "virilizacao": "Extrema",
         "aromatizacao": "Zero (porém eleva Prolactina)",
         "retencao": "Zero",
-        "combinacoesEvitar": "NUNCA combinação com Deca/NPP. Evitar aplicar à noite (insônia). Risco de neurotoxicidade (hipocampo) e disfunção erétil prolongada."
+        "combinacoesEvitar": "NUNCA combinar com Deca/NPP. Evitar aplicar à noite (insônia). Risco de neurotoxicidade (hipocampo) e disfunção erétil prolongada."
       }
     },
     {
@@ -802,13 +794,13 @@
         "beneficios": [
           "Menos aplicações (2x/sem) com mesma potência do Acetato"
         ],
-        "doseHomem": "150–300 mg/sem (apenas usuários muito experiência)",
+        "doseHomem": "150–300 mg/sem (apenas usuários muito experientes)",
         "doseMulher": "PROIBIDA",
         "indicacaoMulher": "proibida",
         "virilizacao": "Extrema",
         "aromatizacao": "Zero (eleva Prolactina)",
         "retencao": "Zero",
-        "combinacoesEvitar": "NUNCA combinação com Deca/NPP. Iniciantes em Trembolona devem preferir Acetato."
+        "combinacoesEvitar": "NUNCA combinar com Deca/NPP. Iniciantes em Trembolona devem preferir Acetato."
       }
     },
     {
@@ -849,17 +841,17 @@
         "classe": "Classe 1 — 19-Nor Ultra-Potente (7α-metil-19-nortestosterona)",
         "mecanismo": "Derivado 19-Nor com potência anabólica ~10× superior à Testosterona. Não sofre ação da 5α-redutase (não gera DHT), mas aromatiza intensamente em 7α-metil-estradiol e possui forte atividade progestogênica.",
         "beneficios": [
-          "Potência anabólica e propriedades proteicas extremas em microdoses (mg baixos)",
+          "Potência anabólica e síntese proteica extremas em microdoses (mg baixos)",
           "Não converte em DHT (menor impacto prostático relativo frente à potência muscular)",
-          "Melhora rapidez de força, volume e recuperação muscular"
+          "Melhora rápida de força, volume e recuperação muscular"
         ],
-        "doseHomem": "Reposição/Dose baixa: 2–5 mg/dia (ED) | Ciclo experiência: 10–25 mg/dia (ED)",
+        "doseHomem": "Reposição/Dose baixa: 2–5 mg/dia (ED) | Ciclo experiente: 10–25 mg/dia (ED)",
         "doseMulher": "PROIBIDA (virilização extrema)",
         "indicacaoMulher": "proibida",
         "virilizacao": "Extrema",
         "aromatizacao": "Muito Alta (converte em 7α-metil-estradiol — atenção à ginecomastia e PA)",
         "retencao": "Moderada a Alta (dependente do controle estrogênico)",
-        "combinacoesEvitar": "NUNCA combinaçãocom outros 19-Nors (Trembolona/Deca). Exige controle rigoroso de pressão arterial e estrogênio; suprime quase 100% da fertilidade."
+        "combinacoesEvitar": "NUNCA combinar com outros 19-Nors (Trembolona/Deca). Exige controle rigoroso de pressão arterial e estrogênio; suprime intensamente a fertilidade."
       }
     },
     {
@@ -931,9 +923,9 @@
       "doseSugeridaMg": 30,
       "freqSugerida": "ed",
       "colaterais": [
-        "Forte aromatização para metilestradiol: prevenção hídrica intensa, hipertensão e alto risco de ginecomastia",
+        "Forte aromatização para metilestradiol: retenção hídrica intensa, hipertensão e alto risco de ginecomastia",
         "Hepatotoxicidade relevante (17-alfa-alquilado)",
-        "Piora do colesterol (HDL/LDL) e desconforto / desconforto gástrico"
+        "Piora do colesterol (HDL/LDL) e desconforto gástrico"
       ],
       "examesRecomendados": [
         "TGO, TGP, GGT, Bilirrubinas",
@@ -943,10 +935,10 @@
       ],
       "clinicalProfile": {
         "classe": "Classe 2 — Oral 17-AA (Derivado Testo)",
-        "mecanismo": "Forte aromatização (metilestradiol), eleva glicogênio, IGF-1 e propriedades proteicas rapidamente. Clássico para Kick Start.",
+        "mecanismo": "Forte aromatização (metilestradiol), eleva glicogênio, IGF-1 e síntese proteica rapidamente. Clássico para Kick Start.",
         "beneficios": [
           "Ganhos explosivos de volume e força nas primeiras 4 semanas",
-          "Melhora de disposição e retenção de pote"
+          "Melhora de disposição e volume muscular"
         ],
         "doseHomem": "30–50 mg/dia por 4–6 semanas (Kick Start)",
         "doseMulher": "PROIBIDO (virilização extrema)",
@@ -980,7 +972,7 @@
       "colaterais": [
         "Alta hepatotoxicidade — evitar uso prolongado (>4–6 semanas)",
         "Retenção hídrica severa e picos de pressão arterial",
-        "Ginecomastia por ativação direta de receptores estrogênicos (inibidores de aromatase não bloqueados)",
+        "Ginecomastia por ativação direta de receptores estrogênicos (inibidores de aromatase não bloqueiam)",
         "Perda de apetite, letargia e elevação rápida de hematócrito"
       ],
       "examesRecomendados": [
@@ -991,7 +983,7 @@
       ],
       "clinicalProfile": {
         "classe": "Classe 2 — Oral 17-AA (Derivado DHT)",
-        "mecanismo": "Um dos orais mais potentes e hepatotóxicos. Não aromatiza via aromatase, receptores estrogênicos mas ativos e pode elevar a prolactina.",
+        "mecanismo": "Um dos orais mais potentes e hepatotóxicos. Não aromatiza via aromatase, mas ativa receptores estrogênicos e pode elevar a prolactina.",
         "beneficios": [
           "Explosão de volume e força bruta em Bulking avançado",
           "Forte efeito não-genômico em recrutamento de força"
@@ -1000,9 +992,9 @@
         "doseMulher": "DESACONSELHADO (risco alto de virilização)",
         "indicacaoMulher": "proibida",
         "virilizacao": "Alta",
-        "aromatizacao": "Atividade estrogênica direta (IA não bloquear)",
+        "aromatizacao": "Atividade estrogênica direta (IA não bloqueia)",
         "retencao": "Muito Alta",
-        "combinacoesEvitar": "Não ultrapassar 4–6 sem. Nunca misturada com outros orais 17-AA ou álcool."
+        "combinacoesEvitar": "Não ultrapassar 4–6 sem. Nunca misturar com outros orais 17-AA ou álcool."
       }
     },
     {
@@ -1038,16 +1030,14 @@
       "clinicalProfile": {
         "classe": "Classe 2 — Oral 17-AA (Derivado DHT)",
         "mecanismo": "Ação intensa na redução de SHBG e definição seca, porém com alta agressividade hepática e lipídica.",
-        "beneficios": [
-          "Secura muscular e aumento de Testosterona Livre"
-        ],
+        "beneficios": ["Secura muscular e aumento de Testosterona Livre"],
         "doseHomem": "30–50 mg/dia por máx. 6 semanas",
         "doseMulher": "DESACONSELHADO (virilização muito alta)",
         "indicacaoMulher": "proibida",
         "virilizacao": "Muito Alta",
         "aromatizacao": "Zero",
         "retencao": "Zero (ressecamento articular)",
-        "combinacoesEvitar": "Nunca combinação com Oxandrolona ou outro oral 17-AA. Monitorar HDL/LDL e GGT."
+        "combinacoesEvitar": "Nunca combinar com Oxandrolona ou outro oral 17-AA. Monitorar HDL/LDL e GGT."
       }
     },
     {
@@ -1073,12 +1063,9 @@
       "colaterais": [
         "Hepatotoxicidade moderada (17-aa)",
         "Alteração do perfil lipídico (redução de HDL)",
-        "Bombas lombares e supressão do eixo HPT"
+        "Cãibras/pumps lombares e supressão do eixo HPT"
       ],
-      "examesRecomendados": [
-        "TGO, TGP, GGT",
-        "Perfil Lipídico"
-      ],
+      "examesRecomendados": ["TGO, TGP, GGT", "Perfil Lipídico"],
       "clinicalProfile": {
         "classe": "Classe 1 — Oral 17-AA (Derivado Testo)",
         "mecanismo": "Metandrostenolona clorada que não aromatiza e não converte em DHT, oferecendo ganhos secos e moderados.",
@@ -1092,7 +1079,7 @@
         "virilizacao": "Baixa (se autêntica)",
         "aromatizacao": "Zero",
         "retencao": "Zero",
-        "combinacoesEvitar": "Alto risco de falsificação (vendido como Dianabol). Não combina com outros 17-AA."
+        "combinacoesEvitar": "Alto risco de falsificação (vendido como Dianabol). Não combinar com outros 17-AA."
       }
     },
     {
@@ -1120,11 +1107,7 @@
         "Redução significativa de SHBG (aumenta fração livre de outros hormônios)",
         "Baixíssima hepatotoxicidade (não é 17-aa)"
       ],
-      "examesRecomendados": [
-        "SHBG",
-        "Testosterona Livre",
-        "Perfil Lipídico"
-      ],
+      "examesRecomendados": ["SHBG", "Testosterona Livre", "Perfil Lipídico"],
       "clinicalProfile": {
         "classe": "Classe 1 — Oral DHT (Não 17-AA)",
         "mecanismo": "Liga-se fortemente ao SHBG liberando Testosterona Livre. Não inibe significativamente o eixo HPT e tem hepatotoxicidade quase nula.",
@@ -1175,16 +1158,14 @@
       "clinicalProfile": {
         "classe": "Classe 2 — Oral 17-AA (Toxicidade Extrema)",
         "mecanismo": "Altíssimo poder anabólico seco acompanhado de estresse hepático extremo e letargia rápida.",
-        "beneficios": [
-          "Volume denso e seco em curto prazo"
-        ],
+        "beneficios": ["Volume denso e seco em curto prazo"],
         "doseHomem": "10–20 mg/dia (máx. 3–4 semanas)",
         "doseMulher": "PROIBIDO",
         "indicacaoMulher": "proibida",
         "virilizacao": "Extrema",
         "aromatizacao": "Zero",
         "retencao": "Baixa",
-        "combinacoesEvitar": "Obrigatório TUDCA/suporte hepático e exames de TGO/TGP/GGT/Bilirubinas. Jamais combinado com outros orais."
+        "combinacoesEvitar": "Obrigatório TUDCA/suporte hepático e exames de TGO/TGP/GGT/Bilirrubinas. Jamais combinar com outros orais."
       }
     },
     {
@@ -1208,9 +1189,9 @@
       "doseSugeridaMg": 20,
       "freqSugerida": "ed",
       "colaterais": [
-        "Hepatotoxicidade EXTREMA (17-aa) — limitar a absorção a 2–4 semanas",
+        "Hepatotoxicidade EXTREMA (17-aa) — limitar o uso a 2–4 semanas",
         "Agressividade intensa, irritabilidade e elevação severa da pressão arterial",
-        "Piora drástica do perfil lipídico (HDL/LDL) e alopecia acelerada (converta-os DHT)"
+        "Piora drástica do perfil lipídico (HDL/LDL) e alopecia acelerada (ação/conversão em DHT)"
       ],
       "examesRecomendados": [
         "TGO, TGP, GGT, Bilirrubinas (obrigatório)",
@@ -1288,7 +1269,7 @@
       "freqSugerida": "1x_week",
       "colaterais": [
         "Náuseas, saciedade precoce, refluxo ou constipação (gastrointestinais)",
-        "Risco de perda de massa magra se aporte proteico por insuficiente",
+        "Risco de perda de massa magra se o aporte proteico for insuficiente",
         "Não suprime o eixo hormonal HPT"
       ],
       "examesRecomendados": [
@@ -1379,7 +1360,7 @@
       "doseSugeridaMg": 4,
       "freqSugerida": "1x_week",
       "colaterais": [
-        "Sintomas gastrointestinais (náusea, plenitude) e nível de aumento da frequência cardíaca em preservação",
+        "Sintomas gastrointestinais (náusea, plenitude) e leve aumento da frequência cardíaca em repouso",
         "Atenção à hidratação e ingestão proteica adequada"
       ],
       "examesRecomendados": [
@@ -1399,7 +1380,53 @@
         "virilizacao": "Nenhuma",
         "aromatizacao": "Nenhuma",
         "retencao": "Nenhuma",
-        "combinacoesEvitar": "Monitorar frequência cardíaca em tranquilidade, glicemia e hidratação."
+        "combinacoesEvitar": "Monitorar frequência cardíaca em repouso, glicemia e hidratação."
+      }
+    },
+    {
+      "id": "hcg",
+      "nome": "hCG (Gonadotrofina Coriônica — 1 = 100 UI na escala)",
+      "nomeCurto": "hCG",
+      "categoria": "GH & Peptídeos",
+      "via": "SubQ",
+      "halfLifeDays": 1.5,
+      "ka": 2,
+      "esterWeight": 1,
+      "is19Nor": false,
+      "isTestosteroneBase": false,
+      "isOral17aa": false,
+      "suppressionFactor": 0,
+      "liverFactor": 0,
+      "aromatizationFactor": 0,
+      "detectionEmpiricalDays": 14,
+      "detectionMetaboliteNote": "Peptídeo endógeno / mimético de LH",
+      "anabolicAndrogenic": "N/A (Peptídeo)",
+      "doseSugeridaMg": 5,
+      "freqSugerida": "2x_week",
+      "colaterais": [
+        "Pode elevar Estradiol (E2) indiretamente via estímulo intratesticular",
+        "Retenção hídrica leve ou sensibilidade mamilar em doses elevadas",
+        "Doses excessivas prolongadas podem dessensibilizar as células de Leydig"
+      ],
+      "examesRecomendados": [
+        "Estradiol (E2)",
+        "Testosterona Total e Livre",
+        "LH e FSH (pós-ciclo)"
+      ],
+      "clinicalProfile": {
+        "classe": "Peptídeo Hormonal Mimético de LH (SC / IM)",
+        "mecanismo": "Mimético de LH usado sob supervisão médica para manutenção do volume testicular e suporte à fertilidade (escala do gráfico: 1 = 100 UI; ex.: 5 = 500 UI).",
+        "beneficios": [
+          "Auxilia na preservação da função testicular durante protocolos supressivos",
+          "Suporte à transição pós-ciclo sob critério médico"
+        ],
+        "doseHomem": "Referência: 250–500 UI 2x/sem (escala 2,5–5) | Pós-ciclo: 1.000 UI 2–3x/sem por até 3–4 sem",
+        "doseMulher": "Uso estritamente médico (indução de ovulação)",
+        "indicacaoMulher": "cautela",
+        "virilizacao": "Nenhuma",
+        "aromatizacao": "Indireta (estímulo endógeno de T e E2)",
+        "retencao": "Leve (dose-dependente)",
+        "combinacoesEvitar": "Evitar doses altas e contínuas sem acompanhamento; monitorar E2."
       }
     }
   ],
@@ -1427,7 +1454,7 @@
           "id": "m-trt-dura",
           "label": "TRT / 1º Contato (Durateston)",
           "nivel": "Iniciante / Farmácia",
-          "resumo": "250 mg a cada 10 dias ou 125 mg 2x/sem — padrão de farmácia (Guia Cutting).",
+          "resumo": "250 mg a cada 10 dias ou 125 mg 2x/sem — padrão de farmácia.",
           "tipoAplicacaoSugerido": "IM",
           "itens": [
             {
@@ -1735,7 +1762,7 @@
           "id": "f-cut-mast",
           "label": "Definição Low-Dose (Masteron Propionato)",
           "nivel": "Iniciante / Intermediário",
-          "resumo": "60 mg/sem (30 mg 2x/sem) por 8 semanas. Considerado um dos menos danos em doses baixas (Guia Alê Grimaldi).",
+          "resumo": "60 mg/sem (30 mg 2x/sem) por 8 semanas. Considerado um dos menos danosos em doses baixas (Guia Alê Grimaldi).",
           "tipoAplicacaoSugerido": "SC",
           "itens": [
             {
@@ -1792,7 +1819,7 @@
         {
           "fase": "Ao Terminar / 30 Dias Pós",
           "cor": "#8b5cf6",
-          "objetivo": "Avaliar grau de supressão do eixo (LH/FSH/Testo ou E2) e intencionalmente a recuperação."
+          "objetivo": "Avaliar grau de supressão do eixo (LH/FSH/Testo ou E2) e planejar a recuperação."
         },
         {
           "fase": "60 a 90 Dias Pós-TPC",
@@ -1845,7 +1872,7 @@
           "categoria": "🫁 Fígado & Rins",
           "itens": [
             "TGO (AST) e TGP (ALT) — sobem com treino intenso",
-            "GGT — marcador mais campo de estresse hepático real (menos afetados por treino)",
+            "GGT — marcador mais fiel de estresse hepático real (menos afetado por treino)",
             "Bilirrubinas Totais/Frações e Fosfatase Alcalina",
             "Creatinina, Ureia, TFG Estimada e Cistatina C (mais precisa em atletas)",
             "Ácido Úrico e Exame de Urina"
@@ -1858,15 +1885,15 @@
             "IGF-1 (se usar GH)",
             "TSH, T4 Livre e T3 Livre",
             "PCR Ultrassensível (inflamação)",
-            "Vitamina D,Vitamina B12, Zinco e Magnésio"
+            "Vitamina D, Vitamina B12, Zinco e Magnésio"
           ]
         }
       ],
       "preparoColeta": [
         "Jejum ideal de 8 a 12 horas (não ultrapassar 14h). Água pura é liberada e recomendada — café, chá e chicletes não.",
-        "Álcool: suspender por no mínimo 72 horas (3 dias) antes (alterar significativamente GGT e Triglicerídeos). Não fumar antes da coleta.",
+        "Álcool: suspender por no mínimo 72 horas (3 dias) antes (altera significativamente GGT e Triglicerídeos). Não fumar antes da coleta.",
         "Treino físico: ficar 48 a 72 horas sem musculação intensa para evitar falsas altas de TGO, TGP e CPK.",
-        "Hidratação 100%: beber bastante água na véspera e na manhã do exame — desidratação elevada falsamente o Hematócrito (repita o hemograma antes de qualquer conduta).",
+        "Hidratação adequada: beber bastante água na véspera e na manhã do exame — desidratação eleva falsamente o Hematócrito (repita o hemograma antes de qualquer conduta).",
         "Cortisol Basal: coleta entre 7h e 9h da manhã após boa noite de sono.",
         "Prolactina: estar acordado há pelo menos 2 horas e fazer 30 minutos de repouso sentado no laboratório antes da coleta."
       ]
@@ -1887,8 +1914,8 @@
           "profundidade": "0,5 a 1,5 cm (tecido adiposo subcutâneo)",
           "agulhas": "27G (12–16 mm) ou 30G (8–12 mm — seringa de insulina)",
           "seringa": "1 mL (alta precisão 0,01 mL)",
-          "farmacocinetica": "Liberação mais lenta e prolongada (+~22% na meia-vida aparente), suavizando efeito significativo o pico-vale e redução de picos agudos de E2.",
-          "pele": "Fazer prega (beliscar suavemente) na gordura abdominal (3–4 dedos da cicatrização umbilical), flancos ou face externa da coxa. Inserção a 45°.",
+          "farmacocinetica": "Liberação mais lenta e prolongada (+~22% na meia-vida aparente), suavizando significativamente o efeito pico-vale e reduzindo picos agudos de E2.",
+          "pele": "Fazer prega (beliscar suavemente) na gordura abdominal (3–4 dedos da cicatriz umbilical), flancos ou face externa da coxa. Inserção a 45°.",
           "alerta": "Atenção do Guia de Aplicações: ideal para microdoses (≤ 0,5 mL por ponto), peptídeos, GH e HCG. Volumes oleosos grandes (> 0,5–1 mL) em SC aumentam o risco de nódulos/granulomas oleosos."
         }
       },
@@ -1931,18 +1958,18 @@
           "agulha": "27–30G x 8–13mm",
           "volMax": "0,5–1 mL",
           "nivel": "Fácil (SC)",
-          "dica": "Manter distância de 3 dedos do umbigo. Excelente para microdoses, HCG,GH e GLP-1."
+          "dica": "Manter distância de 3 dedos do umbigo. Excelente para microdoses, HCG, GH e GLP-1."
         }
       ],
       "passoAPasso": [
-        "Lave as mãos por 20 segundos com água e sabão (seque com papel toalha limpa). Evite aplicar no banheiro.",
-        "Limpe a tampa de borracha do frasco com álcool 70% (movimento único) e aguardente totalmente seca.",
+        "Lave as mãos por 20 segundos com água e sabão (seque com papel-toalha limpo). Evite aplicar no banheiro.",
+        "Limpe a tampa de borracha do frasco com álcool 70% (movimento único) e aguarde secar totalmente.",
         "Opcional (óleos): aqueça o frasco nas mãos ou em água morna por 1–2 min (nunca micro-ondas) para fluidez e menos PIP.",
         "Aspire com agulha grossa (18G) injetando ar equivalente antes; depois TROQUE obrigatoriamente para agulha nova de aplicação.",
         "Limpe a pele em movimento circular de dentro para fora com álcool 70% e aguarde 10–15s seco (álcool úmido arde).",
         "Insira firme e rápido no ângulo correto (90° IM / 45° SC). Em IM, aspire levemente 2–3s: se vier sangue, descarte e troque de local.",
         "Injete lentamente (1 mL a cada 10 segundos). Em IM com risco de refluxo, use a Técnica Z-Track (desloque a pele 2–3 cm, aguarde 10s antes de retirar).",
-        "Comprima com olhar estéril por 30–60s (evite algodão que solta fibras) e descarte a agulha direto no Descartex — nunca reutilizar."
+        "Comprima com gaze estéril por 30–60s (evite algodão que solta fibras) e descarte a agulha direto no Descarpack — nunca reutilizar."
       ],
       "rotacao8Locais": [
         "1ª: Ventroglúteo Esq.",
@@ -1957,17 +1984,17 @@
       "complicacoes": [
         {
           "tipo": "Nódulo Oleoso (Granuloma)",
-          "sinal": "Bola dura sob a pele, sem resistência forte ou febre.",
+          "sinal": "Nódulo endurecido sob a pele, sem vermelhidão forte ou febre.",
           "conduta": "Compressa morna 3x/dia (15 min) + massagem suave. Pausar o local por 2–3 sem. Comum em SC com alto volume."
         },
         {
           "tipo": "Abscesso Estéril",
-          "sinal": "Nódulo macio, doloroso, leve moderada (reação a solvente/óleo).",
+          "sinal": "Nódulo macio, doloroso, com vermelhidão leve a moderada (reação a solvente/óleo).",
           "conduta": "Compressa morna e descanso do local. Se aumentar ou persistir > 2 semanas, avaliação médica."
         },
         {
           "tipo": "Abscesso Bacteriano (URGENTE)",
-          "sinal": "Dor crescente após 48–96h, calor intenso, frequência expandindo, pus ou febre > 38°C.",
+          "sinal": "Dor crescente após 48–96h, calor intenso, vermelhidão expandindo, pus ou febre > 38°C.",
           "conduta": "PRONTO-SOCORRO imediato (antibiótico/drenagem). NUNCA esprema."
         },
         {
@@ -1983,13 +2010,13 @@
         "protocolos": {
           "oral": {
             "titulo": "Protocolo TPC — Ciclo Apenas Oral",
-            "espera": "Iniciar 1 dia após o termo do ciclo",
+            "espera": "Iniciar 1 dia após o término do ciclo",
             "duracao": "4 a 6 semanas",
             "hcg": "Não necessário para ciclos apenas orais",
             "passos": [
               "Semana 1 ao fim: Clomifeno 50 mg/dia (ou Tamoxifeno 20–40 mg/dia se opção médica)",
               "Suporte obrigatório: Vitamina E 1.000 UI/dia + Ômega 3 (2–3 g/dia, EPA ≥ 840 mg)",
-              "Suporte hepático pós-17AA: TUDCA ou Silimarina + hidratação comprovada"
+              "Suporte hepático pós-17AA: TUDCA ou Silimarina + hidratação adequada"
             ]
           },
           "curto": {
@@ -1998,7 +2025,7 @@
             "duracao": "5 a 8 semanas",
             "hcg": "Semanas 1 a 3: HCG 1.000 UI 2x/semana (= 2.000 UI/sem)",
             "passos": [
-              "Semanas 1 a 3: HCG 1.000 UI,2x/semana (mantém testículos ativos e previne atrofia)",
+              "Semanas 1 a 3: HCG 1.000 UI 2x/semana (mantém testículos ativos e previne atrofia)",
               "Semana 1 ao fim (5–8 sem): Clomifeno 50 mg/dia (ou Tamoxifeno 20–40 mg/dia)",
               "Durante toda a TPC: Vitamina E 1.000 UI/dia + Ômega 3 (2–3 g/dia)"
             ]
@@ -2007,9 +2034,9 @@
             "titulo": "Protocolo TPC — Injetáveis Meia-Vida Longa (Enantato, Cipionato, Durateston, Deca, Boldenona)",
             "espera": "Aguardar 15 a 30 dias após a última aplicação (respeitar ~4,5 meias-vidas)",
             "duracao": "6 a 10 semanas",
-            "hcg": "Semanas 1 a 4: HCG 1.000 UI 3x/semana (= 3.000 UI/sem – máx. sem)",
+            "hcg": "Semanas 1 a 4: HCG 1.000 UI 3x/semana (= 3.000 UI/sem – máx. 4 sem)",
             "passos": [
-              "Semanas 1 a 4: HCG 1.000 UI, 3x/semana (NÃO ultrapassar 4 semanas para evitar a dessensibilização das células de Leydig)",
+              "Semanas 1 a 4: HCG 1.000 UI 3x/semana (NÃO ultrapassar 4 semanas para evitar a dessensibilização das células de Leydig)",
               "Semana 1 ao fim (6–10 sem): Clomifeno 50 mg/dia (ou protocolo combinado com Tamoxifeno 20–40 mg/dia)",
               "Durante toda a TPC: Vitamina E 1.000 UI/dia + Ômega 3 (2–4 g/dia, EPA ≥ 840 mg)"
             ]
@@ -2081,14 +2108,14 @@
           },
           {
             "titulo": "3. Virilização Acumulativa",
-            "desc": "Engrossamento da voz, pelos capilares e clitoromegalia NÃO regridem ao parar e acumulam entre ciclos."
+            "desc": "Engrossamento da voz, pelos faciais/corporais e clitoromegalia NÃO regridem ao parar e acumulam entre ciclos."
           }
         ],
         "linhaDoTempo": [
           {
             "sem": "Semanas 1–2",
-            "evento": "Queda brusca dos sintéticos; possível fadiga,irritabilidade e queda de libido.",
-            "acao": "Treino leve, sono específico e início imediato dos suplementos naturais."
+            "evento": "Queda brusca dos sintéticos; possível fadiga, irritabilidade e queda de libido.",
+            "acao": "Treino leve, sono adequado e início imediato dos suplementos naturais."
           },
           {
             "sem": "Semanas 2–4",
@@ -2108,13 +2135,13 @@
         ],
         "podeFazer": [
           "Aguardar retorno natural (2–3 meses) com suporte nutricional/fitoterápico — opção padrão para ciclos curtos.",
-          "DHEA 25 mg/dia (com acompanhamento): suporte produção adrenal de estradiol durante a transição.",
+          "DHEA 25 mg/dia (com acompanhamento): suporte à produção adrenal de estradiol durante a transição.",
           "Sob prescrição médica (quando necessário): Tamoxifeno 20–30 mg/dia ou Clomifeno 25 mg/dia por 4–8 sem (ATENÇÃO: Clomifeno aumenta fortemente o risco de gravidez)."
         ],
         "nuncaFazer": [
           "NUNCA usar Anastrozol, Letrozol ou qualquer Inibidor de Aromatase (zera o único estradiol residual adrenal).",
           "NUNCA fazer protocolo masculino (HCG ou Clomifeno 50 mg/dia).",
-          "NUNCA ignorar o rebote elevando calorias históricas no pós-ciclo."
+          "NUNCA ignorar o rebote elevando calorias bruscamente no pós-ciclo."
         ],
         "suplementosNaturais": [
           {
@@ -2174,7 +2201,7 @@
           "icone": "🫘",
           "sistema": "Renal (Rins)",
           "risco": "Sobrecarga por hipertensão, retenção hídrica intensa e alto estresse metabólico.",
-          "acao": "Monitorar Creatinina, Cistatina C, TFG,Ureia e exame de urina."
+          "acao": "Monitorar Creatinina, Cistatina C, TFG, Ureia e exame de urina."
         },
         {
           "icone": "🧠",
@@ -2192,7 +2219,7 @@
       "naoMisturar": [
         {
           "combo": "Trembolona + Deca/NPP",
-          "motivo": "Duplo 19-Nor: prolactina e progesterona nas alturas com alterações severas."
+          "motivo": "Duplo 19-Nor: prolactina e atividade progestogênica nas alturas com colaterais severos."
         },
         {
           "combo": "Dois Orais 17-AA juntos (ex: Stano + Oxan)",
@@ -2208,11 +2235,11 @@
         },
         {
           "combo": "GH + Insulina sem orientação médica",
-          "motivo": "Risco real de hipoglicemia grave /fatal."
+          "motivo": "Risco real de hipoglicemia grave / fatal."
         },
         {
           "combo": "Base Oleosa + Base Aquosa na mesma seringa",
-          "motivo": "Risco de tração severa, profunda e abscesso (usar seringas separadas)."
+          "motivo": "Risco de irritação severa, inflamação profunda e abscesso (usar seringas separadas)."
         }
       ],
       "redFlagsUrgentes": [

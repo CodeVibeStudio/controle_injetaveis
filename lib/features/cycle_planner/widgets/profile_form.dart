@@ -5,7 +5,6 @@ import 'package:controle_injetaveis/i18n/translations.g.dart';
 
 import '../controllers/cycle_planner_controller.dart';
 import '../l10n/cycle_format.dart';
-import '../l10n/cycle_texts.dart';
 import '../models/cycle_plan.dart';
 
 class ProfileForm extends StatelessWidget {
@@ -71,11 +70,19 @@ class ProfileForm extends StatelessWidget {
                 segments: <ButtonSegment<InjectionRoute>>[
                   ButtonSegment<InjectionRoute>(
                     value: InjectionRoute.im,
-                    label: Text(tr.profile.im, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: Text(
+                      tr.profile.im,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   ButtonSegment<InjectionRoute>(
                     value: InjectionRoute.sc,
-                    label: Text(tr.profile.sc, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    label: Text(
+                      tr.profile.sc,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ],
                 selected: <InjectionRoute>{controller.route},
@@ -88,10 +95,16 @@ class ProfileForm extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: TextFormField(
-                    key: ValueKey<String>('weight-${controller.weightRevision}'),
-                    initialValue: CycleFormat.number(controller.weightKg, decimals: 1),
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    key: ValueKey<String>(
+                      'weight-${controller.weightRevision}',
+                    ),
+                    initialValue: CycleFormat.number(
+                      controller.weightKg,
+                      decimals: 1,
+                    ),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     inputFormatters: <TextInputFormatter>[
                       FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
                     ],
@@ -190,10 +203,14 @@ class _Banner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 if (title != null)
-                  Text(title!,
-                      style: text.labelLarge?.copyWith(color: textColor)),
-                Text(message,
-                    style: text.bodySmall?.copyWith(color: textColor)),
+                  Text(
+                    title!,
+                    style: text.labelLarge?.copyWith(color: textColor),
+                  ),
+                Text(
+                  message,
+                  style: text.bodySmall?.copyWith(color: textColor),
+                ),
               ],
             ),
           ),

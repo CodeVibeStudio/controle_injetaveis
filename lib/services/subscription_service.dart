@@ -1,7 +1,5 @@
 // Arquivo: lib/services/subscription_service.dart
 
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -49,7 +47,7 @@ class SubscriptionService extends ChangeNotifier {
       if (kDebugMode) {
         await Purchases.setLogLevel(LogLevel.debug);
       }
-      if (Platform.isAndroid) {
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
         final config = PurchasesConfiguration(_rcAndroidApiKey);
         await Purchases.configure(config);
       }

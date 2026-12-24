@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:controle_injetaveis/i18n/translations.g.dart';
+import 'package:controle_injetaveis/services/subscription_service.dart';
+import 'package:controle_injetaveis/widgets/soft_paywall_modal.dart';
 
 import '../controllers/cycle_planner_controller.dart';
 import '../l10n/cycle_texts.dart';
@@ -46,7 +48,10 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<bool> _confirm({required String title, required String message}) async {
+  Future<bool> _confirm({
+    required String title,
+    required String message,
+  }) async {
     final tr = t.cyclePlanner;
     final ok = await showDialog<bool>(
       context: context,
@@ -103,6 +108,15 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
 
   Future<void> _save(CyclePlannerController c) async {
     final tr = t.cyclePlanner;
+    if (!SubscriptionService.instance.isPro) {
+      await showSoftPaywallModal(
+        context,
+        title: t.pro.features.simulator,
+        description: t.pro.subtitle,
+        icon: Icons.save_outlined,
+      );
+      return;
+    }
     if (!(_formKey.currentState?.validate() ?? false)) {
       _snack(tr.validation.fixErrors);
       return;
@@ -124,6 +138,15 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
 
   Future<void> _openPlans(CyclePlannerController c) async {
     final tr = t.cyclePlanner;
+    if (!SubscriptionService.instance.isPro) {
+      await showSoftPaywallModal(
+        context,
+        title: t.pro.features.simulator,
+        description: t.pro.subtitle,
+        icon: Icons.folder_open_rounded,
+      );
+      return;
+    }
     final picked = await Navigator.of(context).push<CyclePlan>(
       MaterialPageRoute<CyclePlan>(
         builder: (_) => PlanListScreen(repository: _repo),
@@ -193,10 +216,16 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
       appBar: AppBar(
         title: Text(tr.title),
         actions: <Widget>[
-          IconButton(
-            tooltip: tr.actions.savedPlans,
-            icon: const Icon(Icons.folder_open),
-            onPressed: c.isBusy ? null : () => _openPlans(c),
+          ListenableBuilder(
+            listenable: SubscriptionService.instance,
+            builder: (context, _) {
+              final isPro = SubscriptionService.instance.isPro;
+              return IconButton(
+                tooltip: tr.actions.savedPlans,
+                icon: Icon(isPro ? Icons.folder_open : Icons.lock_outline),
+                onPressed: c.isBusy ? null : () => _openPlans(c),
+              );
+            },
           ),
         ],
       ),
@@ -208,9 +237,12 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Text(tr.subtitle,
-                    style: text.bodyMedium
-                        ?.copyWith(color: scheme.onSurfaceVariant)),
+                Text(
+                  tr.subtitle,
+                  style: text.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 ProfileForm(controller: c),
                 const SizedBox(height: 12),
@@ -222,8 +254,10 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        Text(tr.compounds.title(count: c.items.length),
-                            style: text.titleMedium),
+                        Text(
+                          tr.compounds.title(count: c.items.length),
+                          style: text.titleMedium,
+                        ),
                         const SizedBox(height: 12),
                         for (var i = 0; i < c.items.length; i++)
                           CompoundEditorCard(
@@ -261,17 +295,29 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
                             ),
                             const SizedBox(width: 8),
                             Expanded(
-                              child: OutlinedButton.icon(
-                                onPressed: c.isBusy ? null : () => _save(c),
-                                icon: c.isBusy
-                                    ? const SizedBox(
-                                        width: 16,
-                                        height: 16,
-                                        child: CircularProgressIndicator(
-                                            strokeWidth: 2),
-                                      )
-                                    : const Icon(Icons.save_outlined),
-                                label: Text(tr.actions.save),
+                              child: ListenableBuilder(
+                                listenable: SubscriptionService.instance,
+                                builder: (context, _) {
+                                  final isPro =
+                                      SubscriptionService.instance.isPro;
+                                  return OutlinedButton.icon(
+                                    onPressed: c.isBusy ? null : () => _save(c),
+                                    icon: c.isBusy
+                                        ? const SizedBox(
+                                            width: 16,
+                                            height: 16,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                            ),
+                                          )
+                                        : Icon(
+                                            isPro
+                                                ? Icons.save_outlined
+                                                : Icons.lock_outline,
+                                          ),
+                                    label: Text(tr.actions.save),
+                                  );
+                                },
                               ),
                             ),
                           ],
@@ -286,10 +332,13 @@ class _CyclePlannerScreenState extends State<CyclePlannerScreen> {
                   child: ResultsView(controller: c),
                 ),
                 const SizedBox(height: 16),
-                Text(tr.educationalNotice,
-                    textAlign: TextAlign.center,
-                    style: text.bodySmall
-                        ?.copyWith(color: scheme.onSurfaceVariant)),
+                Text(
+                  tr.educationalNotice,
+                  textAlign: TextAlign.center,
+                  style: text.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: 24),
               ],
             ),
@@ -310,8 +359,9 @@ class _SavePlanDialog extends StatefulWidget {
 }
 
 class _SavePlanDialogState extends State<_SavePlanDialog> {
-  late final TextEditingController _nameController =
-      TextEditingController(text: widget.initialName);
+  late final TextEditingController _nameController = TextEditingController(
+    text: widget.initialName,
+  );
 
   @override
   void dispose() {

@@ -60,17 +60,21 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
             children: <Widget>[
               Text(tr.serumTitle, style: text.titleMedium),
               const SizedBox(height: 8),
-              Text(tr.serumNoBase,
-                  style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+              Text(
+                tr.serumNoBase,
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
             ],
           ),
         ),
       );
     }
 
-    final realColor = Colors.blueAccent;
-    final ecliaColor = Colors.orangeAccent;
-    final bandColor = Colors.cyanAccent.withValues(alpha: 0.18);
+    const realColor = Color(0xFF2DD4BF);
+    const ecliaColor = Color(0xFFF59E0B);
+    final bandColor = const Color(0xFF38BDF8).withValues(alpha: 0.16);
 
     final maxBand = serum.max.isEmpty ? 1000 : serum.max.reduce(math.max);
     final maxY = math.max(1000.0, maxBand * 1.1);
@@ -107,12 +111,59 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
 
     final markers = <VerticalLine>[
       markerLine(
-          widget.result.config.maxEndWeek.toDouble(), Colors.amber, tr.endOfCycle),
+        widget.result.config.maxEndWeek.toDouble(),
+        Colors.amber,
+        tr.endOfCycle,
+      ),
     ];
     final tpcDays = widget.result.summary.daysUntilTpc;
     if (tpcDays != null) {
       markers.add(markerLine(tpcDays / 7, Colors.teal, tr.tpcStart));
     }
+
+    final copy = _SerumCopy.current();
+    final sensRounded = _dragValue.round();
+    final sensBadge = sensRounded == 0
+        ? copy.defaultSensBadge
+        : tr.sensitivityValue(pct: _signed(_dragValue));
+
+    final lcmsCard = _StatsBlock(
+      title: tr.lcms,
+      badge: copy.noCrossBadge,
+      color: realColor,
+      peak: serum.stablePeak,
+      average: serum.stableAverage,
+      trough: serum.stableTrough,
+    );
+
+    final ecliaCard = _StatsBlock(
+      title: tr.immunoassay,
+      badge: serum.hasCrossReactivity
+          ? '+${CycleFormat.number(serum.crossDiffAverage, decimals: 0)} ng/dL (+${serum.crossDiffPct}%)'
+          : copy.noCrossBadge,
+      color: ecliaColor,
+      peak: serum.peakCross,
+      average: serum.averageCross,
+      trough: serum.troughCross,
+    );
+
+    final physioLine = HorizontalLine(
+      y: 900,
+      color: const Color(0xFF10B981).withValues(alpha: 0.45),
+      strokeWidth: 1,
+      dashArray: const <int>[4, 4],
+      label: HorizontalLineLabel(
+        show: true,
+        alignment: Alignment.topRight,
+        padding: const EdgeInsets.only(right: 6, bottom: 2),
+        style: const TextStyle(
+          color: Color(0xFF34D399),
+          fontSize: 10.5,
+          fontWeight: FontWeight.w700,
+        ),
+        labelResolver: (_) => tr.physiologicalRange,
+      ),
+    );
 
     return Card(
       child: Padding(
@@ -121,56 +172,238 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(tr.serumTitle, style: text.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              '${copy.oscillationPrefix}: ${serum.oscillationPct}%',
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
             const SizedBox(height: 12),
-            Text(tr.sensitivityTitle, style: text.labelLarge),
-            Text(tr.sensitivityHelp,
-                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Slider(
-                    value: _dragValue,
-                    min: -50,
-                    max: 50,
-                    divisions: 10,
-                    label: '${_signed(_dragValue)}%',
-                    onChanged: (v) => setState(() => _dragValue = v),
-                    onChangeEnd: (v) => widget.onSensitivityChanged(v.round()),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0B1220),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFF1E293B)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              tr.sensitivityTitle,
+                              style: text.labelLarge?.copyWith(
+                                color: const Color(0xFFE2E8F0),
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              tr.sensitivityHelp,
+                              style: text.bodySmall?.copyWith(
+                                color: const Color(0xFF94A3B8),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF59E0B)
+                              .withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: const Color(0xFFF59E0B)
+                                .withValues(alpha: 0.5),
+                          ),
+                        ),
+                        child: Text(
+                          sensBadge,
+                          style: const TextStyle(
+                            color: Color(0xFFFBBF24),
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                SizedBox(
-                  width: 56,
-                  child: Text(
-                    tr.sensitivityValue(pct: _signed(_dragValue)),
-                    textAlign: TextAlign.end,
-                    style: text.labelLarge,
+                  const SizedBox(height: 8),
+                  Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Container(
+                          height: 8,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(4),
+                            gradient: const LinearGradient(
+                              colors: <Color>[
+                                Color(0xFF10B981),
+                                Color(0xFFF59E0B),
+                                Color(0xFFEF4444),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          activeTrackColor: Colors.transparent,
+                          inactiveTrackColor: Colors.transparent,
+                          activeTickMarkColor: Colors.transparent,
+                          inactiveTickMarkColor: Colors.transparent,
+                          thumbColor: Colors.white,
+                          overlayColor: const Color(0xFF2DD4BF)
+                              .withValues(alpha: 0.18),
+                        ),
+                        child: Slider(
+                          value: _dragValue,
+                          min: -50,
+                          max: 50,
+                          divisions: 10,
+                          label: '${_signed(_dragValue)}%',
+                          onChanged: (v) => setState(() => _dragValue = v),
+                          onChangeEnd: (v) =>
+                              widget.onSensitivityChanged(v.round()),
+                        ),
+                      ),
+                    ],
                   ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          copy.lessSensitive,
+                          style: const TextStyle(
+                            color: Color(0xFF34D399),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          copy.defaultShort,
+                          style: const TextStyle(
+                            color: Color(0xFF94A3B8),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          copy.moreSensitive,
+                          style: const TextStyle(
+                            color: Color(0xFFF87171),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth >= 540) {
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Expanded(child: lcmsCard),
+                        const SizedBox(width: 10),
+                        Expanded(child: ecliaCard),
+                      ],
+                    ),
+                  );
+                }
+                return Column(
+                  children: <Widget>[
+                    lcmsCard,
+                    const SizedBox(height: 8),
+                    ecliaCard,
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: serum.hasCrossReactivity
+                    ? const Color(0xFFF59E0B).withValues(alpha: 0.10)
+                    : const Color(0xFF10B981).withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: serum.hasCrossReactivity
+                      ? const Color(0xFFF59E0B).withValues(alpha: 0.45)
+                      : const Color(0xFF10B981).withValues(alpha: 0.35),
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            _StatsBlock(
-              title: tr.lcms,
-              color: realColor,
-              peak: serum.stablePeak,
-              average: serum.stableAverage,
-              trough: serum.stableTrough,
-            ),
-            const SizedBox(height: 8),
-            _StatsBlock(
-              title: tr.immunoassay,
-              color: ecliaColor,
-              peak: serum.peakCross,
-              average: serum.averageCross,
-              trough: serum.troughCross,
-              note: serum.hasCrossReactivity
-                  ? tr.crossReactivity(
-                      pct: serum.crossDiffPct,
-                      names: serum.crossCompounds
-                          .map((c) => '${c.name}: ${crossLevelLabel(c.level)}')
-                          .join(', '),
-                    )
-                  : tr.noCrossReactivity,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Icon(
+                    serum.hasCrossReactivity
+                        ? Icons.science_outlined
+                        : Icons.check_circle_outline_rounded,
+                    size: 18,
+                    color: serum.hasCrossReactivity
+                        ? const Color(0xFFFBBF24)
+                        : const Color(0xFF34D399),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        if (serum.hasCrossReactivity) ...<Widget>[
+                          Text(
+                            copy.crossAlertTitle,
+                            style: const TextStyle(
+                              color: Color(0xFFFBBF24),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                        ],
+                        Text(
+                          serum.hasCrossReactivity
+                              ? tr.crossReactivity(
+                                  pct: serum.crossDiffPct,
+                                  names: serum.crossCompounds
+                                      .map(
+                                        (c) =>
+                                            '${c.name}: ${crossLevelLabel(c.level)}',
+                                      )
+                                      .join(', '),
+                                )
+                              : tr.noCrossReactivity,
+                          style: text.bodySmall?.copyWith(
+                            color: const Color(0xFFE2E8F0),
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
             SizedBox(
@@ -194,7 +427,7 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
                       HorizontalRangeAnnotation(
                         y1: 300,
                         y2: 900,
-                        color: Colors.green.withValues(alpha: 0.12),
+                        color: const Color(0xFF10B981).withValues(alpha: 0.14),
                       ),
                     ],
                   ),
@@ -202,20 +435,27 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
                     BetweenBarsData(fromIndex: 0, toIndex: 1, color: bandColor),
                   ],
                   lineBarsData: bars,
-                  extraLinesData: ExtraLinesData(verticalLines: markers),
+                  extraLinesData: ExtraLinesData(
+                    verticalLines: markers,
+                    horizontalLines: <HorizontalLine>[physioLine],
+                  ),
                   lineTouchData: LineTouchData(
                     touchTooltipData: LineTouchTooltipData(
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
                       getTooltipItems: (spots) => spots
-                          .map<LineTooltipItem?>((s) => s.barIndex < 2
-                              ? null
-                              : LineTooltipItem(
-                                  '${s.y.round()} ng/dL',
-                                  TextStyle(
-                                    color: s.bar.color ?? Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 12,
+                          .map<LineTooltipItem?>(
+                            (s) => s.barIndex < 2
+                                ? null
+                                : LineTooltipItem(
+                                    '${s.y.round()} ng/dL',
+                                    TextStyle(
+                                      color: s.bar.color ?? Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ))
+                          )
                           .toList(),
                     ),
                   ),
@@ -229,10 +469,16 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
               runSpacing: 4,
               children: <Widget>[
                 _LegendDot(color: realColor, label: tr.lcms),
-                _LegendDot(color: Colors.cyanAccent, label: tr.variability),
+                _LegendDot(
+                  color: const Color(0xFF38BDF8),
+                  label: tr.variability,
+                ),
                 if (serum.hasCrossReactivity)
                   _LegendDot(color: ecliaColor, label: tr.immunoassay),
-                _LegendDot(color: Colors.green, label: tr.physiologicalRange),
+                _LegendDot(
+                  color: const Color(0xFF10B981),
+                  label: tr.physiologicalRange,
+                ),
               ],
             ),
           ],
@@ -242,27 +488,83 @@ class _SerumTestosteroneCardState extends State<SerumTestosteroneCard> {
   }
 }
 
+class _SerumCopy {
+  const _SerumCopy({
+    required this.oscillationPrefix,
+    required this.defaultSensBadge,
+    required this.lessSensitive,
+    required this.defaultShort,
+    required this.moreSensitive,
+    required this.noCrossBadge,
+    required this.crossAlertTitle,
+  });
+
+  final String oscillationPrefix;
+  final String defaultSensBadge;
+  final String lessSensitive;
+  final String defaultShort;
+  final String moreSensitive;
+  final String noCrossBadge;
+  final String crossAlertTitle;
+
+  static _SerumCopy current() {
+    switch (LocaleSettings.currentLocale.languageCode) {
+      case 'en':
+        return const _SerumCopy(
+          oscillationPrefix: 'Steady peak-trough oscillation',
+          defaultSensBadge: '0% • Average',
+          lessSensitive: '-50% (Lower)',
+          defaultShort: '0% (Default)',
+          moreSensitive: '+50% (Higher)',
+          noCrossBadge: 'No cross-reactivity',
+          crossAlertTitle:
+              'Lab Assay Cross-Reactivity Alert (ECLIA vs LC-MS/MS)',
+        );
+      case 'es':
+        return const _SerumCopy(
+          oscillationPrefix: 'Oscilación pico-valle estable',
+          defaultSensBadge: '0% • Media',
+          lessSensitive: '-50% (Menor)',
+          defaultShort: '0% (Estándar)',
+          moreSensitive: '+50% (Mayor)',
+          noCrossBadge: 'Sin reacción cruzada',
+          crossAlertTitle: 'Atención a la Reacción Cruzada (ECLIA vs LC-MS/MS)',
+        );
+      default:
+        return const _SerumCopy(
+          oscillationPrefix: 'Oscilação pico-vale estável',
+          defaultSensBadge: '0% • Padrão',
+          lessSensitive: '-50% (Menos)',
+          defaultShort: '0% (Padrão)',
+          moreSensitive: '+50% (Mais)',
+          noCrossBadge: 'Sem reação cruzada',
+          crossAlertTitle:
+              'Atenção à Reação Cruzada em Exames (ECLIA vs LC-MS/MS)',
+        );
+    }
+  }
+}
+
 class _StatsBlock extends StatelessWidget {
   const _StatsBlock({
     required this.title,
+    required this.badge,
     required this.color,
     required this.peak,
     required this.average,
     required this.trough,
-    this.note,
   });
 
   final String title;
+  final String badge;
   final Color color;
   final int peak;
   final int average;
   final int trough;
-  final String? note;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
     final tr = t.cyclePlanner.charts;
 
     Widget tile(String label, int value) {
@@ -270,9 +572,18 @@ class _StatsBlock extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(label, style: text.labelSmall),
-            Text('~${CycleFormat.number(value, decimals: 0)} ng/dL',
-                style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              label,
+              style: text.labelSmall?.copyWith(color: const Color(0xFF94A3B8)),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              '~${CycleFormat.number(value, decimals: 0)} ng/dL',
+              style: text.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFFE2E8F0),
+              ),
+            ),
           ],
         ),
       );
@@ -281,14 +592,43 @@ class _StatsBlock extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border.all(color: color.withValues(alpha: 0.6)),
-        borderRadius: BorderRadius.circular(10),
+        color: const Color(0xFF0B1220),
+        border: Border.all(color: color.withValues(alpha: 0.45)),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(title, style: text.labelLarge?.copyWith(color: color)),
-          const SizedBox(height: 6),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  title,
+                  style: text.labelLarge?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  badge,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Row(
             children: <Widget>[
               tile(tr.peak, peak),
@@ -296,11 +636,6 @@ class _StatsBlock extends StatelessWidget {
               tile(tr.trough, trough),
             ],
           ),
-          if (note != null) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(note!,
-                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-          ],
         ],
       ),
     );
