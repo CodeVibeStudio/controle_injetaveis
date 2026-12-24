@@ -40,7 +40,19 @@ class CompoundEditorCard extends StatelessWidget {
     final tr = t.cyclePlanner;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final compound = catalog.compoundById(item.compoundId);
+    final hasCompound =
+        item.compoundId.isNotEmpty && catalog.hasCompound(item.compoundId);
+    final compound = hasCompound ? catalog.compoundById(item.compoundId) : null;
+    final hasFrequency =
+        item.frequencyId.isNotEmpty &&
+        catalog.frequencies.any((f) => f.id == item.frequencyId);
+    final lang = LocaleSettings.currentLocale.languageCode;
+    final selectHint = lang == 'en'
+        ? 'Select...'
+        : (lang == 'es' ? 'Seleccionar...' : 'Selecione...');
+    final requiredMsg = lang == 'en'
+        ? 'Required'
+        : (lang == 'es' ? 'Obligatorio' : 'Obrigatório');
 
     // Agrupa por categoria preservando a ordem do catálogo.
     final grouped = <String, List<Compound>>{};
@@ -72,15 +84,21 @@ class CompoundEditorCard extends StatelessWidget {
       }
     });
 
-    final viaLabel = compound.isIm ? route.code : compound.via;
-    final effHalfLife = compound.multiEsters.isNotEmpty
-        ? compound.multiEsters
-              .map((e) => e.halfLifeDays)
-              .reduce((a, b) => a > b ? a : b)
-        : compound.halfLifeDays;
-    final halfLife = compound.isIm && route == InjectionRoute.sc
-        ? effHalfLife * subqHalfLifeMultiplier
-        : effHalfLife;
+    String chipTitle = tr.compounds.itemTitle(index: index + 1);
+    if (compound != null) {
+      final viaLabel = compound.isIm ? route.code : compound.via;
+      final effHalfLife = compound.multiEsters.isNotEmpty
+          ? compound.multiEsters
+                .map((e) => e.halfLifeDays)
+                .reduce((a, b) => a > b ? a : b)
+          : compound.halfLifeDays;
+      final halfLife = compound.isIm && route == InjectionRoute.sc
+          ? effHalfLife * subqHalfLifeMultiplier
+          : effHalfLife;
+      chipTitle =
+          '$chipTitle • $viaLabel • '
+          '${tr.compounds.halfLife(days: CycleFormat.number(halfLife))}';
+    }
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -100,21 +118,18 @@ class CompoundEditorCard extends StatelessWidget {
                     children: <Widget>[
                       Chip(
                         visualDensity: VisualDensity.compact,
-                        label: Text(
-                          '${tr.compounds.itemTitle(index: index + 1)} • $viaLabel • '
-                          '${tr.compounds.halfLife(days: CycleFormat.number(halfLife))}',
-                          style: text.labelSmall,
-                        ),
+                        label: Text(chipTitle, style: text.labelSmall),
                       ),
-                      Chip(
-                        visualDensity: VisualDensity.compact,
-                        label: Text(
-                          tr.compounds.ratio(
-                            ratio: compound.anabolicAndrogenic,
+                      if (compound != null)
+                        Chip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text(
+                            tr.compounds.ratio(
+                              ratio: compound.anabolicAndrogenic,
+                            ),
+                            style: text.labelSmall,
                           ),
-                          style: text.labelSmall,
                         ),
-                      ),
                     ],
                   ),
                 ),
@@ -132,14 +147,22 @@ class CompoundEditorCard extends StatelessWidget {
               key: ValueKey<String>(
                 '${item.uiKey}-compound-${item.compoundId}',
               ),
-              initialValue: item.compoundId,
+              initialValue: hasCompound ? item.compoundId : null,
               isExpanded: true,
+              hint: Text(selectHint, overflow: TextOverflow.ellipsis),
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               items: items,
               selectedItemBuilder: (_) => selectedBuilders,
               decoration: InputDecoration(
                 labelText: tr.compounds.substance,
                 border: const OutlineInputBorder(),
               ),
+              validator: (value) =>
+                  (value == null ||
+                      value.isEmpty ||
+                      value.startsWith(_headerPrefix))
+                  ? requiredMsg
+                  : null,
               onChanged: (value) {
                 if (value == null || value.startsWith(_headerPrefix)) return;
                 onCompoundChanged(value);
@@ -148,8 +171,10 @@ class CompoundEditorCard extends StatelessWidget {
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               key: ValueKey<String>('${item.uiKey}-freq-${item.frequencyId}'),
-              initialValue: item.frequencyId,
+              initialValue: hasFrequency ? item.frequencyId : null,
               isExpanded: true,
+              hint: Text(selectHint, overflow: TextOverflow.ellipsis),
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               items: <DropdownMenuItem<String>>[
                 for (final f in catalog.frequencies)
                   DropdownMenuItem<String>(
@@ -164,6 +189,8 @@ class CompoundEditorCard extends StatelessWidget {
                 labelText: tr.compounds.frequency,
                 border: const OutlineInputBorder(),
               ),
+              validator: (value) =>
+                  (value == null || value.isEmpty) ? requiredMsg : null,
               onChanged: (value) {
                 if (value != null) onChanged(item.copyWith(frequencyId: value));
               },
@@ -178,7 +205,9 @@ class CompoundEditorCard extends StatelessWidget {
                     key: ValueKey<String>(
                       '${item.uiKey}-dose-${item.compoundId}',
                     ),
-                    initialValue: CycleFormat.number(item.doseMg),
+                    initialValue: item.doseMg > 0
+                        ? CycleFormat.number(item.doseMg)
+                        : '',
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
@@ -198,8 +227,9 @@ class CompoundEditorCard extends StatelessWidget {
                     },
                     onChanged: (value) {
                       final v = CycleFormat.parseDecimal(value);
-                      if (v != null && v > 0)
-                        onChanged(item.copyWith(doseMg: v));
+                      onChanged(
+                        item.copyWith(doseMg: (v != null && v > 0) ? v : 0),
+                      );
                     },
                   ),
                 ),
@@ -208,7 +238,9 @@ class CompoundEditorCard extends StatelessWidget {
                   flex: 2,
                   child: TextFormField(
                     key: ValueKey<String>('${item.uiKey}-start'),
-                    initialValue: item.startWeek.toString(),
+                    initialValue: item.startWeek > 0
+                        ? item.startWeek.toString()
+                        : '',
                     keyboardType: TextInputType.number,
                     inputFormatters: <TextInputFormatter>[
                       FilteringTextInputFormatter.digitsOnly,
@@ -226,9 +258,9 @@ class CompoundEditorCard extends StatelessWidget {
                     },
                     onChanged: (value) {
                       final v = int.tryParse(value);
-                      if (v != null && v >= 1) {
-                        onChanged(item.copyWith(startWeek: v));
-                      }
+                      onChanged(
+                        item.copyWith(startWeek: (v != null && v >= 1) ? v : 0),
+                      );
                     },
                   ),
                 ),
@@ -237,7 +269,9 @@ class CompoundEditorCard extends StatelessWidget {
                   flex: 2,
                   child: TextFormField(
                     key: ValueKey<String>('${item.uiKey}-end'),
-                    initialValue: item.endWeek.toString(),
+                    initialValue: item.endWeek > 0
+                        ? item.endWeek.toString()
+                        : '',
                     keyboardType: TextInputType.number,
                     inputFormatters: <TextInputFormatter>[
                       FilteringTextInputFormatter.digitsOnly,
@@ -249,16 +283,19 @@ class CompoundEditorCard extends StatelessWidget {
                     ),
                     validator: (value) {
                       final v = int.tryParse(value ?? '');
-                      if (v == null || v < 1) return tr.validation.integer;
-                      if (v < item.startWeek)
+                      if (v == null || v < 1) {
+                        return tr.validation.integer;
+                      }
+                      if (item.startWeek > 0 && v < item.startWeek) {
                         return tr.validation.endBeforeStart;
+                      }
                       return null;
                     },
                     onChanged: (value) {
                       final v = int.tryParse(value);
-                      if (v != null && v >= 1) {
-                        onChanged(item.copyWith(endWeek: v));
-                      }
+                      onChanged(
+                        item.copyWith(endWeek: (v != null && v >= 1) ? v : 0),
+                      );
                     },
                   ),
                 ),
@@ -272,8 +309,10 @@ class CompoundEditorCard extends StatelessWidget {
               title: Text(tr.compounds.frontload, style: text.bodySmall),
               onChanged: (v) => onChanged(item.copyWith(frontload: v ?? false)),
             ),
-            const SizedBox(height: 8),
-            _CompoundProfilePanel(compound: compound),
+            if (compound != null) ...<Widget>[
+              const SizedBox(height: 8),
+              _CompoundProfilePanel(compound: compound),
+            ],
           ],
         ),
       ),

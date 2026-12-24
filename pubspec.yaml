@@ -42,6 +42,9 @@ flutter:
     - assets/google_play_badge.png
     - assets/regiao/
     - assets/cycle_planner/
+    - assets/cycle_planner/compound_catalog.json
+    - assets/cycle_planner/body_male_anatomy.png
+    - assets/cycle_planner/body_female_anatomy.png
   fonts:
     - family: PlusJakartaSans
       fonts:

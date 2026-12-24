@@ -61,12 +61,16 @@ class CyclePlannerController extends ChangeNotifier {
   }
 
   CycleItem _newItem({String? compoundId}) {
-    final id =
-        compoundId ??
-        (catalog.hasCompound('test-cipionato')
-            ? 'test-cipionato'
-            : catalog.compounds.first.id);
-    final compound = catalog.compoundById(id);
+    if (compoundId == null || compoundId.isEmpty) {
+      return CycleItem(
+        compoundId: '',
+        doseMg: 0,
+        frequencyId: '',
+        startWeek: 0,
+        endWeek: 0,
+      );
+    }
+    final compound = catalog.compoundById(compoundId);
     return CycleItem(
       compoundId: compound.id,
       doseMg: compound.suggestedDoseMg,
@@ -183,17 +187,10 @@ class CyclePlannerController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Ao trocar a substância, dose e frequência recebem os valores sugeridos.
+  /// Ao trocar a substância, mantém dose e frequência como estão (sem auto-preencher).
   void changeCompound(String uiKey, String compoundId) {
     final compound = catalog.compoundById(compoundId);
-    _replaceItem(
-      uiKey,
-      (i) => i.copyWith(
-        compoundId: compound.id,
-        doseMg: compound.suggestedDoseMg,
-        frequencyId: compound.suggestedFrequencyId,
-      ),
-    );
+    _replaceItem(uiKey, (i) => i.copyWith(compoundId: compound.id));
   }
 
   void updateItem(CycleItem updated) {
